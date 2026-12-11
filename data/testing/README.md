@@ -2,12 +2,16 @@
 
 The [test manifest](test.jsonl) records 132 clips, their labels, source groups, relative paths, and SHA-256 checksums. The eight videos shipped in [videos](videos/) have per-file source, creator, license, and edit information in [sources.json](sources.json).
 
-| Files | Attribution and terms |
-| --- | --- |
-| `alcaraz-wu-2026.mp4`, `sabalenka-zheng-2024.mp4` | Oleg Yunakov, CC BY-SA 4.0 |
-| `davis-volley-error.mp4`, `davis-serve.mp4` | NaBUru38, CC BY-SA 4.0 |
-| `ncaa-serve.mp4`, `ncaa-running-volley.mp4` | ZooTennis.com, CC BY 3.0 |
-| `ned-japan-overhead-error.mp4`, `ned-japan-forehand.mp4` | Polygoon Hollands Nieuws and Nederlands Instituut voor Beeld en Geluid, marked public domain at source |
+Each clip is a silent MP4 trimmed from the linked source. Each pose overlay is a frame from that clip with a SAM 3D Body mesh added. The trimmed clips and overlays in the CC BY-SA rows are distributed under CC BY-SA 4.0. The NCAA clips and overlays are distributed under CC BY 3.0.
+
+| Test clip | Pose overlay | Creator and terms | Original work |
+| --- | --- | --- | --- |
+| `alcaraz-wu-2026.mp4` | [000000.jpg](../../artifacts/v4.2/pose/000000.jpg) | Oleg Yunakov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Carlos Alcaraz vs. Wu Yibing (2026 US Open) – 30](https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_vs._Wu_Yibing_%282026_US_Open%29_-_30.webm) |
+| `sabalenka-zheng-2024.mp4` | [000001.jpg](../../artifacts/v4.2/pose/000001.jpg) | Oleg Yunakov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Aryna Sabalenka vs. Qinwen Zheng in a quarterfinal of the 2024 US Open – 20](https://commons.wikimedia.org/wiki/File:Aryna_Sabalenka_vs._Qinwen_Zheng_in_a_quarterfinals_of_the_2024_US_Open_-_20.webm) |
+| `davis-volley-error.mp4` | [000006.jpg](../../artifacts/v4.2/pose/000006.jpg) | NaBUru38, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [2018 Davis Cup Americas Zone – Uruguay vs. Mexico – 07](https://commons.wikimedia.org/wiki/File:2018_Davis_Cup_Americas_Zone_-_Uruguay_vs_Mexico_-_07.webm) |
+| `davis-serve.mp4` | [000007.jpg](../../artifacts/v4.2/pose/000007.jpg) | NaBUru38, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [2018 Davis Cup Americas Zone – Uruguay vs. Mexico – 06](https://commons.wikimedia.org/wiki/File:2018_Davis_Cup_Americas_Zone_-_Uruguay_vs_Mexico_-_06.webm) |
+| `ncaa-serve.mp4`, `ncaa-running-volley.mp4` | [000008.jpg](../../artifacts/v4.2/pose/000008.jpg), [000009.jpg](../../artifacts/v4.2/pose/000009.jpg) | ZooTennis.com, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Blaž Rola NCAAs 2013](https://commons.wikimedia.org/wiki/File:Bla%C5%BE_Rola_NCAAs_2013.webm) |
+| `ned-japan-overhead-error.mp4`, `ned-japan-forehand.mp4` | [000010.jpg](../../artifacts/v4.2/pose/000010.jpg), [000011.jpg](../../artifacts/v4.2/pose/000011.jpg) | Polygoon Hollands Nieuws / Nederlands Instituut voor Beeld en Geluid, [Public Domain Mark at source](https://creativecommons.org/publicdomain/mark/1.0/) | [Tennis Nederland – Japan](https://openbeelden.nl/media/1196830/TENNIS_NEDERLAND__JAPAN) |
 
 The other 124 files come from OpenSportsLab's localization and classification tennis releases. The classification card notes that the original broadcast footage remains subject to underlying rights and source terms. This checkout includes the full evaluation and individual embedding plots for inspection. [Localization source](https://huggingface.co/datasets/OpenSportsLab/soccernetpro-localization-tennis/tree/98b9eb70b0dfc60c7ae342309b466ba05d68765d) · [Classification source](https://huggingface.co/datasets/OpenSportsLab/OSL-cls-tennis-public#provenance-validation-and-license-declaration)
 

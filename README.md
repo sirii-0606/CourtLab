@@ -4,6 +4,8 @@ This local Python prototype will place a single tennis stroke from phone or broa
 
 The mock CLI is available. The real-video pilot uses the same commands and adds `inspect` for hitter tracking, estimated contact, and phase overlays. Follow the [milestone log](docs/MILESTONES.md) for verification results, dataset provenance, and checkpoint access status.
 
+See the [third-party notices](THIRD_PARTY_NOTICES.md) for model, dataset, and research credits, and the [test media inventory](data/testing/README.md) for per-video and overlay reuse terms.
+
 ## Clone and open the results
 
 ```powershell
