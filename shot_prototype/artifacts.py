@@ -123,3 +123,7 @@ def write_json(path, payload):
     atomic_write(path, lambda temp: temp.write_text(
         json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     ))
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))

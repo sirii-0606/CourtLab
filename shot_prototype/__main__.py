@@ -176,7 +176,7 @@ def run(args):
     try:
         result = placer.score(args.video, args.output / "placement.png", include_promoted=True,
                               hitter_roi=args.hitter_roi)
-    except ExtractionError as error:
+    except (ExtractionError, OSError, cv2.error) as error:
         result = {"status": "extraction_failure", "error": str(error)}
     write_json(args.output / "placement.json", result)
     return {key: value for key, value in result.items() if key != "embedding"}

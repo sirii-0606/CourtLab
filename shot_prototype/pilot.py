@@ -8,7 +8,6 @@ import cv2
 from .artifacts import atomic_write, write_json
 from .extractor import ExtractionError, PHASES
 from .motion import track_activity
-from .real import active_hitter_tracks
 
 
 def save_image(path, frame):
@@ -21,11 +20,13 @@ def save_image(path, frame):
 def inspect_video(extractor, video, output, detector_only=False, expected_contact=None):
     output = Path(output)
     if detector_only:
-        samples, fps, tracks, tiled = extractor.detections(video)
-        diagnostics = {"video": str(video), "mode": "detector_only", "fps": fps, "frames": [],
-                       "track_lengths": [len(track) for track in tracks], "tiled_detection": tiled,
+        tracking = extractor.prepare_tracking(video, allow_empty=True)
+        samples, tracks = tracking.samples, tracking.tracks
+        diagnostics = {"video": str(video), "mode": "detector_only", "fps": tracking.fps, "frames": [],
+                       "track_lengths": [len(track) for track in tracks], "tiled_detection": tracking.tiled_detection,
+                       "foreground_search": tracking.foreground_search,
                        "track_activity": [track_activity(track, samples) for track in tracks],
-                       "hitter_candidates": active_hitter_tracks(tracks, samples)}
+                       "hitter_candidates": list(tracking.active_tracks)}
         for index, sample in enumerate(samples):
             frame = sample.frame.copy()
             people = []

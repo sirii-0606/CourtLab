@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 from random import Random
 
+import cv2
 import torch
 
 from shot_prototype.artifacts import LABELS, atomic_write, read_manifest, reviewed_manifest, write_json
@@ -97,7 +98,7 @@ def main():
         tried.add(clip.clip_id)
         try:
             cached_features(extractor, clip.path, references[clip.clip_id]["sha256"], args.feature_cache)
-        except (ExtractionError, OSError) as error:
+        except (ExtractionError, OSError, cv2.error) as error:
             failures.append({"clip_id": clip.clip_id, "label": clip.label, "group": clip.group,
                              "error": str(error)})
         else:

@@ -22,6 +22,8 @@ The checkout includes the v4.2 model bundle, all 132 saved results, all 131 avai
 
 Double-click `Start Court Lab.cmd` in the project folder to start the server and open [Court Lab](http://127.0.0.1:8765/). You can also run `python -m scripts.serve_dashboard --open` in Windows PowerShell. Keep the terminal open while you use the site. It uses the existing Ubuntu WSL GPU environment and listens only on this computer. Use `--port 8766` if port 8765 is in use.
 
+To publish Court Lab on Vercel with full live GPU inference (200 MiB MP4 uploads, SAM 3D Body + DINOv3 Explainability Studio, and test reruns), follow the [Vercel + Modal deployment guide](deploy/README.md).
+
 **Held-out results** opens the saved 132-clip run with an interactive UMAP scatter plot, clip playback, and individual scores. **Rerun test set** starts fresh evaluation and reports progress. **Test a new clip** accepts an MP4 of one intended stroke and shows its placement, class probabilities, OOD distance, and closest references. **Saved uploads** reopens those results. New jobs are stored under `runs/dashboard/`.
 
 For your own test, upload one MP4 up to 200 MiB, with readable frame-rate metadata and at least six frames. Include the preparation, contact and follow-through. Trim a rally or match into individual strokes first. Check the contact overlay to confirm the intended hitter. Phone footage is accepted, but the v4.2 held-out set contains broadcast, match-stands and archival footage only. Court Lab retains the original file for inference and download and uses local H.264 playback copies under `runs/dashboard/playback/`. The dashboard Python environment uses `imageio-ffmpeg` from `requirements.txt` for these copies.
@@ -48,7 +50,7 @@ wsl -d Ubuntu -- bash scripts/run_real_wsl.sh dashboard-analysis --evaluate --ma
 
 SAM 3D Body (`facebook/sam-3d-body-dinov3`) provides pose parameters, 3D joints, and meshes. DINOv3 (`facebook/dinov3-vitb16-pretrain-lvd1689m`, with ViT-L/16 configurable) contributes middle-layer spatial features and final-layer semantic features. Both are frozen. The extractor uses the same ordered preparation, load, contact, and follow-through phases for both feature streams. Body cues such as shoulder turn and elbow motion are interpreted in the context of the stroke.
 
-The projection head maps the fused features to a 128-dimensional unit embedding after standardization and PCA. Deep k-NN tests whether a clip falls outside the training distribution. In-distribution results are `GOOD_SHOT` or `NOT_GOOD_SHOT`. An embedded clip beyond the OOD threshold gets `OUT_OF_DISTRIBUTION`. A failed extraction gets a separate status with a reason. The saved UMAP plot displays the projected location. Classification and neighbor search use the full embedding.
+The projection head maps the fused features to a 128-dimensional unit embedding after standardization and PCA. NumPy stores the normalized reference vectors and computes exact cosine similarities for Deep k-NN and nearest-neighbor retrieval. In-distribution results are `GOOD_SHOT` or `NOT_GOOD_SHOT`. An embedded clip beyond the OOD threshold gets `OUT_OF_DISTRIBUTION`. A failed extraction gets a separate status with a reason. Calibration fits grouped, out-of-fold centroid margins in the 128-dimensional space. The training-only UMAP projection produces 2D plots. Existing Court Lab bundles load without installing FAISS.
 
 ## Data and annotation
 
@@ -181,6 +183,8 @@ For repeat testing with the saved v4.2 model, use `data/testing/test.jsonl`. Its
 The probability calibrator uses out-of-fold cosine margins from the training groups and gives both labels equal weight. Equal centroid similarity maps to 50%. For current real-video bundles, the training folds also select the minimum probability needed to call a shot `NOT_GOOD_SHOT`. Selection favors fewer false alarms while retaining at least 85% of correctly flagged negatives at the original 50% cutoff in the training folds. Placement JSON reports the cutoff and both probabilities. OOD rejection uses the independent training k-nearest-neighbor threshold.
 
 The real tracker searches lower overlapping crops if a strong foreground candidate is missing and uses coherent SAM 3D wrist travel around the estimated strike to rank competing candidates. The audited evaluator saves the contact mesh used for each score, a UMAP plot per clip, and a combined `held-out-embeddings.png` showing the reviewed and ungraded test clips on the same training map.
+
+New real-video fits use extractor version 6, which includes optical-flow evidence across up to four missing samples on the same track. Previously fitted bundles keep their original optical-flow sampling behavior. The detector-only audit uses the same candidate selection as full analysis for the selected extractor.
 
 If automatic placement selects another person, `place --hitter-roi LEFT TOP RIGHT BOTTOM` lets you restrict detection to the part of the video containing the intended hitter throughout the stroke. Use coordinates between 0 and 1, measured from the top-left corner. SAM and DINOv3 still use the original video frames. The saved result records the region you supplied.
 

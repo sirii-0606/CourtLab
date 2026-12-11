@@ -1,10 +1,12 @@
 """Train, persist, and query the frozen reference space."""
 
 from collections import defaultdict
+from errno import EACCES, EAGAIN
 import json
+import os
 from pathlib import Path
+from struct import Struct
 
-import faiss
 import cv2
 import joblib
 import matplotlib
@@ -13,19 +15,33 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import balanced_accuracy_score, brier_score_loss
 import torch
-from umap import UMAP
 
 from .artifacts import LABELS, atomic_write, digest_file, write_json
 from .dataset import assert_held_out, check_training, clip_reference, distinct_stroke_count, groups_for
 from .extractor import ExtractionError, make_extractor
 from .feature_cache import cached_features
-from .model import centroid_margin, centroids, fit_calibrated_model, project
+from .model import (EMBEDDING_DIM, centroid_margin, centroids, fit_calibrated_model,
+                    project, training_ood_threshold)
 
 
-def make_index(embeddings):
-    index = faiss.IndexFlatIP(embeddings.shape[1])
-    index.add(np.ascontiguousarray(embeddings, dtype=np.float32))
-    return index
+def reference_embeddings(state):
+    count = len(state["references"])
+    if state["format"] == 1:
+        # Existing bundles contain a serialized Faiss IndexFlatIP: a fixed
+        # little-endian header followed by an array of float32 components.
+        encoded = state["index"].tobytes()
+        header = Struct("<4siqqq?iQ")
+        if len(encoded) >= header.size:
+            kind, dimension, rows, _, _, trained, metric, size = header.unpack_from(encoded)
+            if (kind, dimension, rows, trained, metric, size) == (
+                b"IxFI", EMBEDDING_DIM, count, True, 0, count * EMBEDDING_DIM
+            ) and len(encoded) == header.size + size * 4:
+                return np.frombuffer(encoded, dtype="<f4", offset=header.size).reshape(count, dimension)
+        raise ValueError("Invalid legacy IndexFlatIP reference data")
+    matrix = np.asarray(state["reference_embeddings"], dtype=np.float32)
+    if matrix.shape != (count, EMBEDDING_DIM) or not np.isfinite(matrix).all():
+        raise ValueError("Invalid training reference embeddings")
+    return matrix
 
 
 def fit_space(clips, backend, k, epochs, seed, held_out=(), extractor_settings=None, feature_cache=None,
@@ -55,7 +71,7 @@ def fit_space(clips, backend, k, epochs, seed, held_out=(), extractor_settings=N
             if digest is None:
                 raise ExtractionError("Cannot read input file")
             features = cached_features(extractor, clip.path, digest, feature_cache)
-        except (ExtractionError, OSError) as error:
+        except (ExtractionError, OSError, cv2.error) as error:
             failures.append({"clip_id": clip.clip_id, "error": str(error)})
             continue
         references.append(reference)
@@ -73,28 +89,23 @@ def fit_space(clips, backend, k, epochs, seed, held_out=(), extractor_settings=N
     features = np.stack(rows)
     labels = np.array([LABELS.index(row["label"]) for row in references])
     torch.set_num_threads(1)
-    faiss.omp_set_num_threads(1)
     pipeline, calibrator, selected, validation = fit_calibrated_model(
         features, labels, extracted_groups, epochs, seed, head_device, k=k,
         protect_good=backend == "real" and extractor_version >= 5,
     )
-    embeddings = project(pipeline, features)
-    index = make_index(embeddings)
-    similarities, neighbors = index.search(embeddings, k + 1)
-    kth = np.array([
-        np.clip(1 - similarity[neighbor != row][k - 1], 0, 2)
-        for row, (similarity, neighbor) in enumerate(zip(similarities, neighbors, strict=True))
-    ])
+    embeddings = np.ascontiguousarray(project(pipeline, features), dtype=np.float32)
+    from umap import UMAP
+
     mapper = UMAP(n_components=2, n_neighbors=min(15, len(rows) - 1), metric="cosine",
                   random_state=seed, transform_seed=seed, init="random", n_jobs=1).fit(embeddings)
     return {
-        "format": 1, "backend": backend, "extractor_version": extractor_version,
+        "format": 2, "backend": backend, "extractor_version": extractor_version,
         "extractor_settings": settings, "head_device": head_device,
         "pipeline": pipeline, "calibrator": calibrator, "selected_epochs": selected["epochs"],
         "not_good_probability_threshold": selected.get("not_good_probability_threshold", .5),
         "projection_validation": {"selected": selected, "candidates": validation},
-        "centroids": centroids(embeddings, labels), "index": faiss.serialize_index(index),
-        "k": k, "ood_threshold": float(np.percentile(kth, 95)), "umap": mapper,
+        "centroids": centroids(embeddings, labels), "reference_embeddings": embeddings,
+        "k": k, "ood_threshold": training_ood_threshold(embeddings, k), "umap": mapper,
         "references": references, "reserved": reserved, "extraction_failures": failures, "seed": seed,
     }
 
@@ -113,10 +124,12 @@ class ShotSpacePlacer:
         settings = dict(self.state.get("extractor_settings", {}))
         if self.state["backend"] == "real" and self.state["extractor_version"] == 3:
             settings["tracking"] = "legacy"
+        if self.state["backend"] == "real" and self.state["extractor_version"] == 5:
+            settings["tracking"] = "stroke_v5"
         self.extractor = make_extractor(self.state["backend"], settings)
-        if self.state["format"] != 1 or self.extractor.version != self.state["extractor_version"]:
+        if self.state["format"] not in (1, 2) or self.extractor.version != self.state["extractor_version"]:
             raise ValueError("Incompatible training bundle or extractor version")
-        self.index = faiss.deserialize_index(self.state["index"])
+        self.reference_embeddings = reference_embeddings(self.state)
         self.promotion_path = self.path.with_suffix(self.path.suffix + ".promoted.json")
 
     def embedding(self, path, hitter_roi=None):
@@ -135,13 +148,22 @@ class ShotSpacePlacer:
         return data["clips"]
 
     def promote(self, path, clip_id, label):
-        lock = self.promotion_path.with_suffix(".lock")
-        handle = lock.open("x")
-        try:
-            with handle:
-                self._promote(path, clip_id, label)
-        finally:
-            lock.unlink()
+        # The operating system releases the lock when the handle closes, even
+        # if the worker exits before it can update the promotion gallery.
+        with self.promotion_path.with_suffix(".lock").open("a+b") as handle:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as error:
+                if error.errno not in (EACCES, EAGAIN):
+                    raise
+                raise RuntimeError("Another gallery promotion is in progress") from error
+            self._promote(path, clip_id, label)
 
     def _promote(self, path, clip_id, label):
         current = self.promotions()
@@ -156,9 +178,10 @@ class ShotSpacePlacer:
     def score(self, path, plot_path, include_promoted=False, hitter_roi=None):
         vector = self.embedding(path, hitter_roi)
         base = self.state["references"]
-        neighbors, similarities = self._retrieve(vector, path, include_promoted)
-        distances, _ = self.index.search(vector, self.state["k"])
-        distance = float(np.clip(1 - distances[0, -1], 0, 2))
+        base_similarities = self.reference_embeddings @ vector[0]
+        neighbors = self._retrieve(vector, base_similarities, path, include_promoted)
+        kth = np.partition(base_similarities, -self.state["k"])[-self.state["k"]]
+        distance = float(np.clip(1 - kth, 0, 2))
         threshold = self.state["ood_threshold"]
         centers = self.state["centroids"]
         cosines = (vector @ centers.T)[0].clip(-1, 1)
@@ -179,27 +202,23 @@ class ShotSpacePlacer:
                 {"clip_id": row["clip_id"], "path": row["path"], "label": row["label"],
                  "cosine": float(np.clip(score, -1, 1)),
                  "source": "training" if index < len(base) else "promoted"}
-                for (index, row), score in zip(neighbors, similarities, strict=True)
+                for index, row, score in neighbors
             ],
             "umap_coordinates": coordinates.tolist(), "plot": str(plot_path),
             **({"hitter_roi": list(hitter_roi)} if hitter_roi is not None else {}),
         }
 
-    def _retrieve(self, vector, path, include_promoted):
+    def _retrieve(self, vector, similarities, path, include_promoted):
         base = self.state["references"]
         promoted = self.promotions() if include_promoted else []
-        base_scores, base_ids = self.index.search(vector, min(len(base), 6))
-        ranked = [(int(index), float(score)) for index, score in zip(base_ids[0], base_scores[0], strict=True)]
         if promoted:
-            promotion_index = make_index(np.asarray([row["embedding"] for row in promoted]))
-            scores, ids = promotion_index.search(vector, min(len(promoted), 6))
-            ranked.extend((len(base) + int(index), float(score))
-                          for index, score in zip(ids[0], scores[0], strict=True))
+            promoted_matrix = np.asarray([row["embedding"] for row in promoted], dtype=np.float32)
+            similarities = np.concatenate((similarities, promoted_matrix @ vector[0]))
         rows = base + promoted
         digest = digest_file(path) if include_promoted else None
-        ranked = sorted(ranked, key=lambda match: (-match[1], match[0]))
-        selected = [(index, score) for index, score in ranked if rows[index]["sha256"] != digest][:5]
-        return [(index, rows[index]) for index, _ in selected], [score for _, score in selected]
+        ranked = np.argsort(-similarities, kind="stable")
+        return [(index, rows[index], similarities[index]) for index in ranked
+                if digest is None or rows[index]["sha256"] != digest][:5]
 
     def _plot(self, path, coordinates, region):
         figure, axes = plt.subplots(figsize=(6.5, 4.5), layout="constrained")
@@ -233,7 +252,7 @@ def summarize(results):
     return {
         "count": len(results),
         "extraction_failures": len(results) - len(accepted),
-        "coverage": len(classified) / len(results),
+        "coverage": len(classified) / len(results) if results else None,
         "ood_rejection_rate": (len(accepted) - len(classified)) / len(accepted) if accepted else None,
         "labeled_count": len(labeled),
         "class_counts": {label: sum(row.get("label") == label for row in results) for label in LABELS},

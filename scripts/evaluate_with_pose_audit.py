@@ -82,11 +82,15 @@ def main():
     assert_held_out((clip_reference(clip) for clip in clips), placer.state["reserved"])
     args.output.mkdir(parents=True, exist_ok=True)
     observe = placer.extractor.analyze
-    positions = {clip.path: (index, clip) for index, clip in enumerate(clips)}
     diagnostics = {}
+    index = 0
+
+    def start_clip(position):
+        nonlocal index
+        index = position
 
     def analyze_and_save(path):
-        index, clip = positions[path]
+        clip = clips[index]
         analysis = observe(path)
         contact = analysis.phases[2]
         frame = mesh_frame(analysis.samples[contact].frame, analysis.poses[contact], placer.extractor.sam.faces)
@@ -101,10 +105,10 @@ def main():
         return analysis
 
     placer.extractor.analyze = analyze_and_save
-    with (args.output / "evaluation.log").open("w", buffering=1) as log, redirect_stdout(log):
+    with (args.output / "evaluation.log").open("w", encoding="utf-8", buffering=1) as log, redirect_stdout(log):
         # Initialize before loading high-resolution frames into host memory.
         _ = placer.extractor.detector, placer.extractor.sam
-        report = evaluate(placer, clips, args.output)
+        report = evaluate(placer, clips, args.output, before_clip=start_clip)
     plot_held_out(placer, report["clips"], args.output / "held-out-embeddings.png")
     write_json(args.output / "run.json", {
         "bundle_sha256": digest_file(args.bundle), "manifest_sha256": digest_file(args.manifest),

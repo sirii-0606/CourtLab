@@ -127,14 +127,19 @@ def grouped_folds(labels, groups, seed):
     raise ValueError("Grouped calibration requires both labels across enough independent training groups")
 
 
+def training_ood_threshold(train, k):
+    within = train @ train.T
+    np.fill_diagonal(within, -np.inf)
+    kth = np.partition(within, -k, axis=1)[:, -k]
+    return float(np.percentile(np.clip(1 - kth, 0, 2), 95))
+
+
 def validation_distances(train, validation, k):
     # Small grouped folds can contain fewer than k+1 training points.
     k = min(k, len(train) - 1)
-    within = train @ train.T
-    np.fill_diagonal(within, -np.inf)
+    cutoff = training_ood_threshold(train, k)
     query = validation @ train.T
-    cutoff = np.percentile(np.clip(1 - np.partition(within, -k, axis=1)[:, -k], 0, 2), 95)
-    return np.clip(1 - np.partition(query, -k, axis=1)[:, -k], 0, 2) <= cutoff, float(cutoff)
+    return np.clip(1 - np.partition(query, -k, axis=1)[:, -k], 0, 2) <= cutoff, cutoff
 
 
 def fit_calibrated_model(features, labels, groups, epochs, seed, device="cpu", k=3, protect_good=False):

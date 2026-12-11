@@ -177,13 +177,13 @@ def sample_balanced(pool, max_err_per_match, max_in_per_match, seed, only_f3_err
         ins = by_match[base]["in"]
         if only_f3_err_matches and not any(r["outcome_tag"].startswith(("forced", "unforced")) for r in errs):
             continue
-        # Prioritize forced-err, then unforced-err, then snp_no_bounce_err
-        prio = {"forced-err": 0, "unforced-err": 1, "snp_no_bounce_err": 2}
-        errs_sorted = sorted(errs, key=lambda r: (prio.get(r["outcome_tag"], 3), r["clip_id"]))
-        if max_err_per_match is not None and len(errs_sorted) > max_err_per_match:
-            # stratified pick across outcome tags
-            rng.shuffle(errs_sorted)
-            errs_sorted = sorted(errs_sorted[:max_err_per_match], key=lambda r: r["clip_id"])
+        # Sample within an outcome tag while preserving priority between tags.
+        priority = {"forced-err": 0, "unforced-err": 1, "snp_no_bounce_err": 2}
+        errors = sorted(errs, key=lambda row: (priority.get(row["outcome_tag"], 3), row["clip_id"]))
+        if max_err_per_match is not None and len(errors) > max_err_per_match:
+            rng.shuffle(errors)
+            errors.sort(key=lambda row: priority.get(row["outcome_tag"], 3))
+            errors = sorted(errors[:max_err_per_match], key=lambda row: row["clip_id"])
         rng.shuffle(ins)
         # Encourage stroke type variety
         by_type = defaultdict(list)
@@ -195,7 +195,7 @@ def sample_balanced(pool, max_err_per_match, max_in_per_match, seed, only_f3_err
             for t in types:
                 if by_type[t] and len(picked_in) < max_in_per_match:
                     picked_in.append(by_type[t].pop())
-        selected.extend(errs_sorted)
+        selected.extend(errors)
         selected.extend(picked_in)
     return selected
 

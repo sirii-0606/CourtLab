@@ -127,14 +127,14 @@ def track_activity(track, samples):
     return float(np.median(changes)) if changes else 0.0
 
 
-def track_image_motion(tracks, samples):
+def track_image_motion(tracks, samples, *, max_missing=1):
     """Measure sustained upper-body motion above the frame-wide camera shift."""
     height, width = samples[0].frame.shape[:2]
     scale = min(1.0, 320 / max(height, width))
     size = (max(1, round(width * scale)), max(1, round(height * scale)))
     gray = [cv2.resize(cv2.cvtColor(sample.frame, cv2.COLOR_BGR2GRAY), size,
                        interpolation=cv2.INTER_AREA) for sample in samples]
-    boxes = [dict(fill_single_sample_gaps(track)) for track in tracks]
+    boxes = [dict(fill_single_sample_gaps(track, max_missing=max_missing)) for track in tracks]
     strengths = [[] for _ in tracks]
     for index, (before, after) in enumerate(zip(gray, gray[1:])):
         flow = cv2.calcOpticalFlowFarneback(before, after, None, .5, 2, 13, 2, 5, 1.1, 0)

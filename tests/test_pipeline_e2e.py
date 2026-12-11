@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import cv2
+import joblib
 import numpy as np
 
 from shot_prototype.__main__ import main
@@ -103,6 +104,10 @@ class PipelineTest(unittest.TestCase):
                                    "--backend", "mock", "--epochs", 4, "--feature-cache", cache,
                                    "--min-training-clips", len(training))
             self.assertEqual(outcome["training_count"], len(training))
+            state = joblib.load(bundle)
+            self.assertEqual(state["format"], 2)
+            self.assertEqual(state["reference_embeddings"].shape, (len(training), 128))
+            self.assertNotIn("index", state)
             before_path = root / "before"
             self.cli("evaluate", "--manifest", held_out, "--bundle", bundle, "--output", before_path)
             before = json.loads((before_path / "evaluation.json").read_text(encoding="utf-8"))
@@ -122,6 +127,9 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(len(initial["neighbors"]), 5)
             self.assertTrue(all(-1 <= row["cosine"] <= 1 for row in initial["neighbors"]))
             self.assertTrue(Path(initial["plot"]).is_file())
+            # A process that died before updating the gallery can leave this
+            # file behind. Only an active OS lock should block promotion.
+            bundle.with_suffix(".joblib.promoted.lock").touch()
             self.cli("promote", reference, "--clip-id", "verified", "--verified-label", "good",
                      "--bundle", bundle)
             updated = self.cli("place", query, "--bundle", bundle, "--output", root / "query")
@@ -145,6 +153,23 @@ class PipelineTest(unittest.TestCase):
             manifest(held_out, [{**test_rows[0], "path": training[0]["path"]}])
             self.assertIn("sha256", self.cli("evaluate", "--manifest", held_out, "--bundle", bundle,
                                              "--output", root / "rejected", code=2))
+            for error in (cv2.error("Decode failed"), OSError("Read failed")):
+                with patch("shot_prototype.space.ShotSpacePlacer.score", side_effect=error):
+                    result = self.cli("place", query, "--bundle", bundle, "--output", root / "failed")
+                self.assertEqual(result["status"], "extraction_failure")
+                self.assertTrue((root / "failed" / "placement.json").is_file())
+
+    def test_legacy_flat_reference_payload_needs_no_faiss(self):
+        from struct import pack
+        from shot_prototype.space import reference_embeddings
+
+        matrix = np.eye(3, 128, dtype="<f4")
+        header = pack("<4siqqq?iQ", b"IxFI", 128, 3, 1 << 20, 1 << 20, True, 0, matrix.size)
+        payload = np.frombuffer(header + matrix.tobytes(), dtype=np.uint8)
+        state = {"format": 1, "references": [{}, {}, {}], "index": payload}
+        np.testing.assert_array_equal(reference_embeddings(state), matrix)
+        with self.assertRaisesRegex(ValueError, "legacy"):
+            reference_embeddings({**state, "index": payload[:-4]})
 
     def test_rubric(self):
         self.assertEqual(rubric_label("sound", "failure"), "good")

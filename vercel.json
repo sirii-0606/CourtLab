@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": null,
+  "outputDirectory": "web",
+  "functions": {
+    "api/proxy.js": {
+      "includeFiles": "{artifacts/v4.2/**,data/testing/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/runtime",
+      "destination": "/api/runtime"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/proxy?path=/api/:path*"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "/api/proxy?path=/media/:path*"
+    },
+    {
+      "source": "/downloads/:path*",
+      "destination": "/api/proxy?path=/downloads/:path*"
+    }
+  ]
+}

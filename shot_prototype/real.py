@@ -2,15 +2,18 @@
 
 from dataclasses import dataclass
 from functools import cached_property
+import base64
 from pathlib import Path
 
 import cv2
 import numpy as np
 
+from .court import build_court_telemetry
 from .extractor import ExtractionError, PHASES, ShotFeatures
 from .motion import (
-    Detection, box_metrics, fill_single_sample_gaps, mechanics, sample_video, stroke_phases,
-    swing_excursion, track_activity, track_image_motion, track_people,
+    ANKLES, ELBOWS, HIPS, KNEES, SHOULDERS, WRISTS, Detection, angle_cosine, box_metrics,
+    fill_single_sample_gaps, mechanics, sample_video, stroke_phases, swing_excursion,
+    track_activity, track_image_motion, track_people,
 )
 
 
@@ -169,11 +172,12 @@ def active_hitter_tracks(tracks, samples):
     return [index for activity, _, index in filtered[:2] if activity >= minimum]
 
 
-def motion_hitter_tracks(tracks, samples):
+def motion_hitter_tracks(tracks, samples, *, max_missing=4):
     eligible = {i: track for i, track in enumerate(tracks) if spans_motion(track, len(samples))}
     if not eligible:
         return {}
-    motion = dict(zip(eligible, track_image_motion(list(eligible.values()), samples), strict=True))
+    scores = track_image_motion(list(eligible.values()), samples, max_missing=max_missing)
+    motion = dict(zip(eligible, scores, strict=True))
     minimum = max(.18, .25 * max(motion.values()))
     chosen = sorted((i for i in eligible if motion[i] >= minimum),
                     key=lambda i: motion[i] * (.5 + _track_score(eligible[i])), reverse=True)
@@ -217,39 +221,79 @@ def needs_tiled_detection(tracks, samples):
     return bool(np.median(heights) < 0.32 * frame_height)
 
 
-def mesh_frame(frame, pose, faces):
-    """Project SAM camera-space mesh vertices into the source image."""
+def _project_mesh(frame_shape, pose, faces):
     camera_vertices = np.asarray(pose["pred_vertices"]) + np.asarray(pose["pred_cam_t"]).reshape(1, 3)
     focal = float(np.asarray(pose["focal_length"]).reshape(-1)[0])
     if not np.isfinite(focal) or focal <= 0:
         raise ExtractionError("SAM 3D Body returned an invalid focal length")
-    height, width = frame.shape[:2]
+    height, width = frame_shape[:2]
     usable = np.isfinite(camera_vertices).all(axis=1) & (camera_vertices[:, 2] > 1e-4)
-    faces = faces[usable[faces].all(axis=1)]
-    if not len(faces):
+    valid_faces = faces[usable[faces].all(axis=1)]
+    if not len(valid_faces):
         raise ExtractionError("SAM 3D Body returned no projectable mesh faces")
     pixels = np.zeros((len(camera_vertices), 2), dtype=np.float32)
     pixels[usable] = (
         focal * camera_vertices[usable, :2] / camera_vertices[usable, 2:3] + (width / 2, height / 2)
     )
+    return pixels, valid_faces
+
+
+def mesh_frame(frame, pose, faces):
+    """Project SAM camera-space mesh vertices into the source image."""
+    pixels, faces = _project_mesh(frame.shape, pose, faces)
     triangles = np.rint(pixels.clip(-32768, 32767)).astype(np.int32)[faces]
     overlay = frame.copy()
     cv2.polylines(overlay, triangles, True, (45, 230, 160), 1, cv2.LINE_AA)
     return cv2.addWeighted(frame, 0.52, overlay, 0.48, 0)
 
 
-def crop_player(frame, box):
-    height, width = frame.shape[:2]
+def mesh_silhouette(frame_shape, pose, faces, max_width=480):
+    """Rasterize the projected SAM 3D Body mesh to a mask, coverage ratio, and contour polygons."""
+    height, width = frame_shape[:2]
+    pixels, valid_faces = _project_mesh(frame_shape, pose, faces)
+    scale = min(1.0, max_width / max(height, width))
+    pw, ph = max(1, round(width * scale)), max(1, round(height * scale))
+    scaled = np.rint((pixels * scale).clip(-32768, 32767)).astype(np.int32)[valid_faces]
+    mask = np.zeros((ph, pw), dtype=np.uint8)
+    for chunk_start in range(0, len(scaled), 512):
+        cv2.fillPoly(mask, list(scaled[chunk_start:chunk_start + 512]), 255)
+    coverage = float((mask > 0).mean())
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    polygons = []
+    for contour in sorted(contours, key=cv2.contourArea, reverse=True)[:8]:
+        if cv2.contourArea(contour) < 4:
+            continue
+        approx = cv2.approxPolyDP(contour, max(1.0, 0.008 * cv2.arcLength(contour, True)), True)
+        pts = (approx.reshape(-1, 2) / scale).round(1).tolist()
+        if len(pts) >= 3:
+            polygons.append(pts)
+    rgba = np.zeros((ph, pw, 4), dtype=np.uint8)
+    active = mask > 0
+    rgba[active] = (212, 182, 6, 175)  # BGRA -> #06B6D4 telemetry cyan translucent fill
+    edges = cv2.Canny(mask, 80, 160) > 0
+    rgba[edges] = (238, 211, 34, 245)  # crisp #22D3EE cyan perimeter
+    ok, encoded = cv2.imencode(".png", rgba)
+    mask_uri = f"data:image/png;base64,{base64.b64encode(encoded.tobytes()).decode('ascii')}" if ok else None
+    return coverage, polygons, mask_uri
+
+
+def player_crop_bounds(frame_shape, box):
+    height, width = frame_shape[:2]
     x1, y1, x2, y2 = box
     margin = 0.15 * max(x2 - x1, y2 - y1)
     left, top = np.maximum(0, np.floor([x1 - margin, y1 - margin])).astype(int)
     right, bottom = np.minimum([width, height], np.ceil([x2 + margin, y2 + margin])).astype(int)
     if left >= right or top >= bottom:
         raise ExtractionError("Tracked hitter's crop is empty")
+    return int(left), int(top), int(right), int(bottom)
+
+
+def crop_player(frame, box):
+    left, top, right, bottom = player_crop_bounds(frame.shape, box)
     return cv2.cvtColor(frame[top:bottom, left:right], cv2.COLOR_BGR2RGB)
 
 
-def dino_features(hidden_states, final, pixels, *, patch_size, register_count, middle_layer):
+def dino_features(hidden_states, final, pixels, *, patch_size, register_count, middle_layer, return_maps=False):
     import torch
 
     height, width = (side // patch_size for side in pixels.shape[-2:])
@@ -258,10 +302,14 @@ def dino_features(hidden_states, final, pixels, *, patch_size, register_count, m
         raise ExtractionError("DINOv3 patch count does not match its input grid")
     grid = patches.transpose(1, 2).reshape(len(patches), -1, height, width)
     spatial = torch.nn.functional.adaptive_avg_pool2d(grid.float(), (2, 2)).permute(0, 2, 3, 1)
-    return spatial.cpu().numpy(), final[:, 0].float().cpu().numpy()
+    semantic = final[:, 0].float()
+    if not return_maps:
+        return spatial.cpu().numpy(), semantic.cpu().numpy()
+    patch_norms = torch.linalg.vector_norm(grid.float(), dim=1)
+    return spatial.cpu().numpy(), semantic.cpu().numpy(), patch_norms.cpu().numpy()
 
 
-def encode_dino(processor, model, crops):
+def encode_dino(processor, model, crops, *, return_maps=False):
     import torch
 
     device = next(model.parameters()).device
@@ -271,7 +319,7 @@ def encode_dino(processor, model, crops):
         return dino_features(
             outputs.hidden_states, outputs.last_hidden_state, inputs["pixel_values"],
             patch_size=model.config.patch_size, register_count=model.config.num_register_tokens,
-            middle_layer=model.config.num_hidden_layers // 2,
+            middle_layer=model.config.num_hidden_layers // 2, return_maps=return_maps,
         )
 
 
@@ -300,6 +348,9 @@ class Analysis:
     hitter_image_motion: float | None = None
     arm_excursion: float | None = None
     foreground_search: bool = False
+    track_id: int | None = None
+    tracks: list | None = None
+    wrist_speeds: dict | None = None
 
     def diagnostics(self, expected_contact=None):
         numbers = {phase: self.samples[index].number for phase, index in zip(PHASES, self.phases, strict=True)}
@@ -330,23 +381,21 @@ class Analysis:
 
 class RealExtractor:
     name = "real"
-    version = 5
+    version = 6
 
     def __init__(self, dino_size="vitb16", samples=17, dino_device="cpu", tracking="stroke"):
         if dino_size not in DINO_MODELS or samples < 6:
             raise ValueError("Use a supported DINOv3 size and at least six requested samples")
         if dino_device not in ("auto", "cuda", "cpu"):
             raise ValueError("DINOv3 device must be auto, cuda, or cpu")
-        if tracking not in ("legacy", "motion", "stroke"):
-            raise ValueError("Hitter tracking must be legacy, motion, or stroke")
+        versions = {"legacy": 3, "motion": 4, "stroke_v5": 5, "stroke": 6}
+        if tracking not in versions:
+            raise ValueError("Unsupported hitter tracking version")
         self.settings = {"dino_size": dino_size, "samples": samples, "dino_device": dino_device}
-        self.tracking = tracking
-        if tracking == "legacy":
-            self.version = 3
-        else:
-            self.settings["tracking"] = tracking
-            if tracking == "motion":
-                self.version = 4
+        self.version = versions[tracking]
+        self.tracking = "stroke" if tracking == "stroke_v5" else tracking
+        if self.tracking != "legacy":
+            self.settings["tracking"] = self.tracking
 
     @cached_property
     def detector(self):
@@ -437,14 +486,15 @@ class RealExtractor:
             tracks = [{i: Detection(d.box + offset, d.score) for i, d in track.items()} for track in tracks]
         return samples, fps, tracks, tiled
 
-    def prepare_tracking(self, path, hitter_roi=None):
+    def prepare_tracking(self, path, hitter_roi=None, *, allow_empty=False):
         samples, fps, tracks, tiled = self.detections(path, hitter_roi)
         image_motion = {}
         foreground_search = False
         if self.tracking == "legacy":
             active_tracks = active_hitter_tracks(tracks, samples)
         else:
-            image_motion = motion_hitter_tracks(tracks, samples)
+            max_missing = 4 if self.version >= 6 else 1
+            image_motion = motion_hitter_tracks(tracks, samples, max_missing=max_missing)
             frame_height = samples[0].frame.shape[0]
             if hitter_roi is None and not tiled and not any(
                 np.median([d.box[3] - d.box[1] for d in tracks[i].values()]) >= .16 * frame_height
@@ -456,7 +506,7 @@ class RealExtractor:
                     for index, detection in track.items():
                         initials[index].append(detection)
                 tracks = track_people(tiled_detections_batch(self.detector, frames, initials), max_gap=5)
-                image_motion = motion_hitter_tracks(tracks, samples)
+                image_motion = motion_hitter_tracks(tracks, samples, max_missing=max_missing)
                 tiled = True
             if self.tracking == "stroke" and hitter_roi is None and not has_foreground_track(
                 [tracks[i] for i in image_motion], len(samples), frame_height
@@ -467,10 +517,10 @@ class RealExtractor:
                     for index, detection in track.items():
                         initials[index].append(detection)
                 tracks = track_people(foreground_detections(self.detector, frames, initials), max_gap=5)
-                image_motion = motion_hitter_tracks(tracks, samples)
+                image_motion = motion_hitter_tracks(tracks, samples, max_missing=max_missing)
                 foreground_search = True
             active_tracks = image_motion
-        if not active_tracks:
+        if not active_tracks and not allow_empty:
             raise ExtractionError("Could not track an active hitter across the stroke")
         return Tracking(samples, fps, tracks, active_tracks, image_motion, tiled, foreground_search)
 
@@ -503,7 +553,16 @@ class RealExtractor:
                 predictions = sam.process_one_image(rgb, bboxes=boxes, inference_type="body")
             if observer:
                 observer.frame(count, len(frame_boxes), samples[index], predictions, sam.faces)
-            for (track_id, box), pose in zip(items, predictions or (), strict=False):
+            for pose in predictions or ():
+                # SAM returns the input box with each pose. A dropped or
+                # reordered prediction must not inherit another track's ID.
+                returned_box = np.asarray(pose.get("bbox"))
+                if returned_box.shape != (4,):
+                    continue
+                matches = np.flatnonzero(np.isclose(boxes, returned_box, rtol=0, atol=1e-3).all(axis=1))
+                if len(matches) != 1:
+                    continue
+                track_id, box = items[matches[0]]
                 joints = pose["pred_keypoints_3d"]
                 if np.isfinite(joints).all() and np.isfinite(pose["body_pose_params"]).all():
                     poses_by_track[track_id][index] = {**pose, "bbox": box}
@@ -528,7 +587,8 @@ class RealExtractor:
             support = image_motion.get(track_id)
             excursion = (swing_excursion(poses, samples, phases[2], fps) if self.tracking == "stroke" else None)
             analysis = Analysis(samples, fps, poses, phases, body, swing_score, None, interpolated,
-                                tracking.tiled_detection, support, excursion, tracking.foreground_search)
+                                tracking.tiled_detection, support, excursion, tracking.foreground_search,
+                                track_id, tracks, by_index)
             if support is None:
                 rank_score = swing_score * _track_score(track) * np.sqrt(max(track_activity(track, samples), 0.1))
             else:
@@ -552,7 +612,7 @@ class RealExtractor:
         tracking = self.prepare_tracking(path)
         # Without the new crop search and with one candidate, v4 and v5 use
         # identical boxes and phases. The new wrist evidence only affects ranking.
-        if len(tracking.active_tracks) == 1 and not tracking.foreground_search:
+        if self.version == 5 and len(tracking.active_tracks) == 1 and not tracking.foreground_search:
             return prior
         return self.encode_analysis(self.analyze_tracking(tracking)).fused()
 
@@ -562,17 +622,154 @@ class RealExtractor:
         processor, model = self.dino
         crops = [crop_player(analysis.samples[index].frame, analysis.poses[index]["bbox"])
                  for index in analysis.phases]
+        collect = getattr(self, "collect_telemetry", False)
         try:
-            spatial, semantic = encode_dino(processor, model, crops)
+            out = encode_dino(processor, model, crops, return_maps=collect)
         except torch.cuda.OutOfMemoryError:
             if self.settings["dino_device"] != "auto":
                 raise ExtractionError("CUDA ran out of memory during DINOv3 inference") from None
             model.to("cpu")
             torch.cuda.empty_cache()
-            spatial, semantic = encode_dino(processor, model, crops)
+            out = encode_dino(processor, model, crops, return_maps=collect)
+        spatial, semantic = out[:2]
         if not np.isfinite(spatial).all() or not np.isfinite(semantic).all():
             raise ExtractionError("DINOv3 returned nonfinite features")
+        if collect:
+            phase_maps = {index: (spatial[i], semantic[i], out[2][i]) for i, index in enumerate(analysis.phases)}
+            self.last_telemetry = self._build_telemetry(analysis, processor, model, phase_maps)
         return ShotFeatures(analysis.body, spatial, semantic)
+
+    def _build_telemetry(self, analysis, processor, model, phase_maps):
+        pose_indices = sorted(analysis.poses)
+        extra_indices = [index for index in pose_indices if index not in phase_maps]
+        if extra_indices:
+            extra_crops = [crop_player(analysis.samples[index].frame, analysis.poses[index]["bbox"])
+                           for index in extra_indices]
+            extra_spatial, extra_semantic, extra_norms = encode_dino(
+                processor, model, extra_crops, return_maps=True
+            )
+            for pos, index in enumerate(extra_indices):
+                phase_maps[index] = (extra_spatial[pos], extra_semantic[pos], extra_norms[pos])
+
+        height, width = analysis.samples[0].frame.shape[:2]
+        faces = self.sam.faces
+        middle_layer = int(model.config.num_hidden_layers // 2)
+        joint_names = (
+            ("l_shoulder", SHOULDERS[0]), ("r_shoulder", SHOULDERS[1]),
+            ("l_elbow", ELBOWS[0]), ("r_elbow", ELBOWS[1]),
+            ("l_wrist", WRISTS[0]), ("r_wrist", WRISTS[1]),
+            ("l_hip", HIPS[0]), ("r_hip", HIPS[1]),
+            ("l_knee", KNEES[0]), ("r_knee", KNEES[1]),
+            ("l_ankle", ANKLES[0]), ("r_ankle", ANKLES[1]),
+        )
+        interp_set = set(analysis.interpolated_frames)
+        cls_vectors = []
+        frames_telemetry = []
+        for pos, index in enumerate(pose_indices):
+            sample = analysis.samples[index]
+            pose = analysis.poses[index]
+            bbox = pose["bbox"]
+            try:
+                coverage, polygons, mask_uri = mesh_silhouette((height, width), pose, faces)
+            except ExtractionError:
+                coverage, polygons, mask_uri = 0.0, [], None
+
+            kpts_2d = {}
+            proj_2d = pose.get("pred_keypoints_2d")
+            if proj_2d is not None and np.isfinite(proj_2d).all():
+                for name, jidx in joint_names:
+                    kpts_2d[name] = [round(float(proj_2d[jidx, 0]), 1), round(float(proj_2d[jidx, 1]), 1)]
+            k3d = pose["pred_keypoints_3d"]
+            torso_twist = float(angle_cosine(
+                k3d[SHOULDERS[0]] - k3d[SHOULDERS[1]], k3d[HIPS[0]] - k3d[HIPS[1]]
+            ))
+            wspeeds = analysis.wrist_speeds.get(index) if analysis.wrist_speeds else None
+            left, top, right, bottom = player_crop_bounds((height, width), bbox)
+            sp_map, sem_vec, patch_grid = phase_maps[index]
+            cls_vectors.append(sem_vec / max(float(np.linalg.norm(sem_vec)), 1e-8))
+            others = []
+            for tid, tr in enumerate(analysis.tracks or ()):
+                if tid != analysis.track_id and index in tr:
+                    det = tr[index]
+                    others.append({
+                        "track_id": tid,
+                        "bbox_xyxy": [round(float(v), 1) for v in det.box],
+                        "score": round(float(det.score), 3),
+                    })
+            frames_telemetry.append({
+                "sample_pos": pos,
+                "sample_index": index,
+                "frame_number": int(sample.number),
+                "time_sec": round(float(sample.number / analysis.fps), 3),
+                "interpolated_box": int(sample.number) in interp_set,
+                "hitter_bbox_xyxy": [round(float(v), 1) for v in bbox],
+                "hitter_mesh_coverage_ratio": round(coverage, 5),
+                "mesh_silhouette_mask_png": mask_uri,
+                "mesh_contour_polygons": polygons,
+                "other_person_bboxes": others,
+                "pose_mhr70": {
+                    "keypoints_2d": kpts_2d,
+                    "torso_twist_cos": round(torso_twist, 3),
+                    "wrist_speed_l": round(float(wspeeds[0]), 3) if wspeeds is not None else None,
+                    "wrist_speed_r": round(float(wspeeds[1]), 3) if wspeeds is not None else None,
+                },
+                "dino": {
+                    "crop_bbox_xyxy": [left, top, right, bottom],
+                    "layer": middle_layer,
+                    "grid_hw": [int(patch_grid.shape[0]), int(patch_grid.shape[1])],
+                    "patch_l2_norms": np.round(patch_grid, 3).tolist(),
+                    "pooled_2x2_norms": np.round(np.linalg.norm(sp_map, axis=-1), 3).tolist(),
+                },
+            })
+
+        cls_matrix = np.stack(cls_vectors)
+        sim_matrix = np.clip(cls_matrix @ cls_matrix.T, -1.0, 1.0)
+        index_to_pos = {index: pos for pos, index in enumerate(pose_indices)}
+        contact_pos = index_to_pos[analysis.phases[2]]
+        court_info = build_court_telemetry(analysis.samples, frames_telemetry, contact_pos)
+        return {
+            "schema_version": 1,
+            "video": {
+                "width": int(width),
+                "height": int(height),
+                "fps": round(float(analysis.fps), 3),
+                "sampled_indices": [int(s.number) for s in analysis.samples],
+            },
+            "availability": {
+                "sam_human_mesh": True,
+                "sam_racket_ball_court_masks": False,
+                "pose_mhr70": any(bool(f["pose_mhr70"]["keypoints_2d"]) for f in frames_telemetry),
+                "phase_detection": True,
+                "dinov3_patch_feature_norms": True,
+                "dinov3_temporal_cls_similarity": True,
+                "court_homography": bool(court_info["detected"]),
+                "ball_tracking": False,
+            },
+            "court": court_info,
+            "phases": {
+                "sample_positions": {p: index_to_pos[idx] for p, idx in zip(PHASES, analysis.phases, strict=True)},
+                "frame_numbers": {p: int(analysis.samples[idx].number)
+                                  for p, idx in zip(PHASES, analysis.phases, strict=True)},
+                "method": "sustained_torso_normalized_wrist_motion",
+                "swing_score": round(float(analysis.swing_score), 3),
+                "runner_up_swing_score": round(float(analysis.runner_up_score), 3)
+                if analysis.runner_up_score is not None else None,
+                "arm_excursion": round(float(analysis.arm_excursion), 3)
+                if analysis.arm_excursion is not None else None,
+                "hitter_image_motion": round(float(analysis.hitter_image_motion), 3)
+                if analysis.hitter_image_motion is not None else None,
+                "tiled_detection": bool(analysis.tiled_detection),
+                "foreground_search": bool(analysis.foreground_search),
+            },
+            "frames": frames_telemetry,
+            "dinov3_similarity": {
+                "metric": "cosine",
+                "source": "final_layer_cls_l2_normalized",
+                "frame_numbers": [f["frame_number"] for f in frames_telemetry],
+                "matrix": np.round(sim_matrix, 4).tolist(),
+            },
+            "analysis": analysis,
+        }
 
     def phase_images(self, analysis):
         return [mesh_frame(analysis.samples[index].frame, analysis.poses[index], self.sam.faces)

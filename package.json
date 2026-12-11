@@ -1,0 +1,11 @@
+{
+  "name": "court-lab",
+  "private": true,
+  "description": "Court Lab — SAM 3D Body + DINOv3 Tennis Shot Quality & Explainability Dashboard",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test:ui": "node --check web/app.js && node --test tests/test_dashboard_ui.cjs"
+  }
+}

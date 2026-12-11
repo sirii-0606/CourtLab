@@ -16,22 +16,40 @@ from threading import Lock, Thread
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
-from shot_prototype.artifacts import atomic_write, digest_file, read_manifest, write_json
+from shot_prototype.artifacts import atomic_write, digest_file, read_json, read_manifest, write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
-LOCAL_EVALUATION = ROOT / "runs/my-v42-test"
+LOCAL_EVALUATION = (
+    Path(os.environ["COURT_LAB_LOCAL_EVALUATION"])
+    if os.environ.get("COURT_LAB_LOCAL_EVALUATION")
+    else ROOT / "runs/my-v42-test"
+)
 SAVED = LOCAL_EVALUATION if (LOCAL_EVALUATION / "evaluation.json").is_file() else ROOT / "artifacts/v4.2"
-JOBS = ROOT / "runs/dashboard"
-BUNDLE = "runs/tennis-quality-v4.2-pilot300.joblib"
+JOBS = Path(os.environ["COURT_LAB_JOBS_DIR"]) if os.environ.get("COURT_LAB_JOBS_DIR") else ROOT / "runs/dashboard"
+VIDEOS_DIR = Path(os.environ["COURT_LAB_VIDEOS_DIR"]) if os.environ.get("COURT_LAB_VIDEOS_DIR") else None
+BUNDLE = os.environ.get("COURT_LAB_BUNDLE") or "runs/tennis-quality-v4.2-pilot300.joblib"
 TEST_MANIFEST = "data/testing/test.jsonl"
 MANIFEST = TEST_MANIFEST if (ROOT / TEST_MANIFEST).is_file() else "data/rubric-v4/test-pilot-300-final.jsonl"
 MAX_VIDEO_BYTES = 200 * 1024**2
-CLIPS = read_manifest(ROOT / MANIFEST)
 GPU = Lock()
 PLAYBACK_LOCK = Lock()
 JOB_ID = re.compile(r"[0-9a-f]{32}")
+
+
+def clip_video_path(clip):
+    """Resolve a test clip video path, checking an optional cloud volume directory first."""
+    if VIDEOS_DIR is not None:
+        candidate = VIDEOS_DIR / clip.path.name
+        if candidate.is_file():
+            return candidate
+    return clip.path
+
+
+@lru_cache(maxsize=1)
+def test_clips():
+    return read_manifest(ROOT / MANIFEST)
 
 
 @lru_cache(maxsize=1024)
@@ -41,14 +59,16 @@ def video_digest(path, size, modified_ns):
 
 def playback_copy(path):
     """Encode a local browser preview once per source digest, retaining the input bytes."""
-    from imageio_ffmpeg import get_ffmpeg_exe
-
     stat = path.stat()
     key = video_digest(path, stat.st_size, stat.st_mtime_ns)
     output = JOBS / "playback" / f"{key}.mp4"
+    if output.is_file():
+        return output
     with PLAYBACK_LOCK:
         if not output.is_file():
             def encode(temporary):
+                from imageio_ffmpeg import get_ffmpeg_exe
+
                 subprocess.run([
                     get_ffmpeg_exe(), "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
                     "-i", str(path), "-map", "0:v:0", "-map", "0:a:0?", "-vf",
@@ -87,7 +107,7 @@ def run_job(folder, job):
         if completed.returncode or not expected.is_file():
             raise RuntimeError("The model could not complete this run. Open the run log for details.")
         write_json(info, {**job, "status": "complete"})
-    except (OSError, RuntimeError) as error:
+    except (OSError, RuntimeError, ValueError) as error:
         write_json(info, {**job, "status": "failed", "error": str(error)})
     finally:
         GPU.release()
@@ -100,33 +120,39 @@ def public_row(row):
 
 
 def evaluation(folder):
-    report = json.loads((folder / "evaluation.json").read_text(encoding="utf-8"))
+    report = read_json(folder / "evaluation.json")
     rows = []
-    for index, (clip, row) in enumerate(zip(CLIPS, report["clips"], strict=True)):
+    for index, (clip, row) in enumerate(zip(test_clips(), report["clips"], strict=True)):
         if clip.clip_id != row["clip_id"]:
             raise ValueError("Evaluation rows do not match the held-out manifest")
         pose = f"pose/{index:06}.jpg"
+        telemetry = f"telemetry/{index:06}.json"
         pose_url = f"/media/{index}/pose" if folder == SAVED else f"/api/jobs/{folder.name}/{pose}"
+        telemetry_url = f"/media/{index}/telemetry" if folder == SAVED else f"/api/jobs/{folder.name}/{telemetry}"
         rows.append({**public_row(row), "index": index,
-                     "video": f"/media/{index}/video" if clip.path.is_file() else None,
-                     "pose": pose_url if (folder / pose).is_file() else None})
+                     "video": f"/media/{index}/video" if clip_video_path(clip).is_file() else None,
+                     "pose": pose_url if (folder / pose).is_file() else None,
+                     "telemetry": telemetry_url if (folder / telemetry).is_file() else None})
     return {"summary": report["summary"], "clips": rows,
             "test_manifest": "/downloads/test.jsonl" if MANIFEST == TEST_MANIFEST else None}
 
 
 def saved_uploads():
     uploads = []
-    for file in sorted(JOBS.glob("*/job.json"), key=lambda path: path.stat().st_mtime, reverse=True):
+    for file in JOBS.glob("*/job.json"):
         if not JOB_ID.fullmatch(file.parent.name):
             continue
-        job = json.loads(file.read_text(encoding="utf-8"))
-        if job["kind"] != "placement":
+        try:
+            job = read_json(file)
+            if job["kind"] != "placement":
+                continue
+            if job["status"] == "complete":
+                placement = read_json(file.parent / "placement.json")
+                job["region"] = placement.get("region", placement["status"])
+            uploads.append((file.stat().st_mtime_ns, {**job, "id": file.parent.name}))
+        except (OSError, ValueError, TypeError, KeyError):
             continue
-        if job["status"] == "complete":
-            placement = json.loads((file.parent / "placement.json").read_text(encoding="utf-8"))
-            job["region"] = placement.get("region", placement["status"])
-        uploads.append({**job, "id": file.parent.name})
-    return uploads
+    return [job for _, job in sorted(uploads, key=lambda entry: entry[0], reverse=True)]
 
 
 class Dashboard(BaseHTTPRequestHandler):
@@ -148,43 +174,65 @@ class Dashboard(BaseHTTPRequestHandler):
                 return self.data(saved_uploads())
             if path == '/api/held-out-uploads':
                 pointer = JOBS / 'held-out-job.json'
-                return self.data(json.loads(pointer.read_text()) if pointer.is_file() else {})
+                return self.data(read_json(pointer) if pointer.is_file() else {})
             if path == "/media/map":
                 return self.file(SAVED / "held-out-embeddings.png")
-            if len(parts) == 3 and parts[0] == "media" and re.fullmatch(r"[0-9]{1,5}", parts[1]):
+            if len(parts) >= 3 and parts[0] == "media" and re.fullmatch(r"[0-9]{1,5}", parts[1]):
                 index = int(parts[1])
-                if index < len(CLIPS):
-                    if parts[2] == "playback":
-                        return self.file(playback_copy(CLIPS[index].path))
-                    files = {"video": CLIPS[index].path, "pose": SAVED / "pose" / f"{index:06}.jpg",
-                             "plot": SAVED / "plots" / f"{index:06}.png"}
-                    if parts[2] in files:
-                        return self.file(files[parts[2]])
+                clips = test_clips()
+                if index < len(clips):
+                    if len(parts) == 3:
+                        video_path = clip_video_path(clips[index])
+                        if parts[2] == "playback":
+                            return self.file(playback_copy(video_path))
+                        if parts[2] == "telemetry":
+                            return self.file(SAVED / "telemetry" / f"{index:06}.json",
+                                             content_type="application/json")
+                        files = {"video": video_path, "pose": SAVED / "pose" / f"{index:06}.jpg",
+                                 "plot": SAVED / "plots" / f"{index:06}.png"}
+                        if parts[2] in files:
+                            return self.file(files[parts[2]])
+                    if (len(parts) == 4 and parts[2] == "frames" and
+                            re.fullmatch(r"[0-9]{2,6}\.jpg", parts[3])):
+                        return self.file(SAVED / "frames" / f"{index:06}" / parts[3])
             if len(parts) >= 3 and parts[:2] == ["api", "jobs"] and JOB_ID.fullmatch(parts[2]):
                 folder = JOBS / parts[2]
                 if len(parts) == 3:
-                    status = json.loads((folder / "job.json").read_text(encoding="utf-8"))
+                    status = read_json(folder / "job.json")
                     progress = folder / "progress.json"
                     if progress.is_file():
-                        status["progress"] = json.loads(progress.read_text(encoding="utf-8"))
+                        status["progress"] = read_json(progress)
                     telemetry = folder / 'analysis.json'
                     if telemetry.is_file():
-                        status['analysis'] = json.loads(telemetry.read_text(encoding='utf-8'))
+                        status['analysis'] = read_json(telemetry)
                     if status["status"] == "complete":
                         if status['kind'] == 'heldout_uploads':
-                            status['result'] = json.loads((folder / 'held-out.json').read_text())
+                            status['result'] = read_json(folder / 'held-out.json')
                         else:
                             status["result"] = (evaluation(folder) if status["kind"] == "batch" else
-                                                public_row(json.loads((folder / "placement.json").read_text())))
+                                                public_row(read_json(folder / "placement.json")))
+                            if status["kind"] == "placement" and (folder / "telemetry.json").is_file():
+                                status["telemetry"] = f"/api/jobs/{parts[2]}/telemetry.json"
                     return self.data(status)
                 if len(parts) == 4 and parts[3] == "playback":
                     return self.file(playback_copy(folder / "input.mp4"))
-                if len(parts) == 4 and parts[3] in {"evaluation.json", "placement.png", "input.mp4", "console.log", "live.jpg", "contact.jpg"}:
+                if len(parts) == 4 and parts[3] == "console.log":
+                    return self.file(folder / parts[3], content_type="text/plain; charset=utf-8")
+                if len(parts) == 4 and parts[3] == "telemetry.json":
+                    return self.file(folder / "telemetry.json", content_type="application/json")
+                if len(parts) == 4 and parts[3] in {"evaluation.json", "placement.png", "input.mp4", "live.jpg", "contact.jpg"}:
                     return self.file(folder / parts[3])
+                if (len(parts) == 5 and parts[3] == "telemetry" and re.fullmatch(r"[0-9]{6}\.json", parts[4])):
+                    return self.file(folder / "telemetry" / parts[4], content_type="application/json")
+                if (len(parts) == 5 and parts[3] == "frames" and re.fullmatch(r"[0-9]{2,6}\.jpg", parts[4])):
+                    return self.file(folder / "frames" / parts[4])
                 if (len(parts) == 5 and parts[3] == "plots" and re.fullmatch(r"[0-9]{6}\.png", parts[4])):
                     return self.file(folder / "plots" / parts[4])
                 if (len(parts) == 5 and parts[3] == "pose" and re.fullmatch(r"[0-9]{6}\.jpg", parts[4])):
                     return self.file(folder / "pose" / parts[4])
+                if (len(parts) == 6 and parts[3] == "frames" and re.fullmatch(r"[0-9]{6}", parts[4]) and
+                        re.fullmatch(r"[0-9]{2,6}\.jpg", parts[5])):
+                    return self.file(folder / "frames" / parts[4] / parts[5])
         except FileNotFoundError:
             pass
         except (ImportError, subprocess.CalledProcessError, RuntimeError):
@@ -196,13 +244,15 @@ class Dashboard(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local_request() or self.headers.get("X-Dashboard-Request") != "1":
             return self.error(403, "Use the dashboard to submit jobs.")
-        kind = {"/api/place": "placement", "/api/batch": "batch", '/api/held-out-uploads': 'heldout_uploads'}.get(self.path)
+        path = urlsplit(self.path).path
+        kind = {"/api/place": "placement", "/api/batch": "batch", '/api/held-out-uploads': 'heldout_uploads'}.get(path)
         if kind is None:
             return self.error(404, "Unknown request.")
         if kind != "placement":
-            missing = sum(not clip.path.is_file() for clip in CLIPS)
+            missing = sum(not clip_video_path(clip).is_file() for clip in test_clips())
             if missing:
-                return self.error(409, f"Restore the {missing} missing test videos before rerunning the full set.")
+                return self.data({"error": f"Restore the {missing} missing test videos before rerunning the full set.",
+                                  "missing_videos": missing}, 409)
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -212,8 +262,10 @@ class Dashboard(BaseHTTPRequestHandler):
             return self.error(400, "Choose an MP4 video under 200 MB.")
         if not GPU.acquire(blocking=False):
             return self.error(409, "The GPU is already processing a run.")
-        folder = JOBS / uuid4().hex
+        started = False
+        job = None
         try:
+            folder = JOBS / uuid4().hex
             folder.mkdir(parents=True)
             if kind == "placement":
                 with (folder / "input.mp4").open("wb") as video:
@@ -231,9 +283,18 @@ class Dashboard(BaseHTTPRequestHandler):
             if kind == 'heldout_uploads':
                 write_json(JOBS / 'held-out-job.json', {'id': folder.name})
             Thread(target=run_job, args=(folder, job), daemon=True).start()
-        except OSError:
-            GPU.release()
-            return self.error(400, "The run could not be saved.")
+            started = True
+        except (OSError, RuntimeError, ValueError) as error:
+            self.log_error("Could not start a run: %s", error)
+            if job is not None and (folder / "job.json").is_file():
+                try:
+                    write_json(folder / "job.json", {**job, "status": "failed", "error": str(error)})
+                except (OSError, ValueError):
+                    self.log_error("Could not save the failed job status")
+            return self.error(500, "The run could not be started.")
+        finally:
+            if not started:
+                GPU.release()
         self.data({"id": folder.name}, 202)
 
     def local_request(self):

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from zipfile import BadZipFile
 
+import cv2
 import numpy as np
 
 from .artifacts import atomic_write, write_json
@@ -39,7 +40,7 @@ def cached_features(extractor, path, video_digest, directory=None):
         if vector is not None:
             return vector
     prior = None
-    if target is not None and extractor.name == "real" and extractor.settings.get("tracking") == "stroke":
+    if target is not None and extractor.name == "real" and extractor.version == 5:
         prior = load_cached_features(feature_cache_path(
             extractor, video_digest, directory, version=4, settings={**extractor.settings, "tracking": "motion"}
         ))
@@ -61,7 +62,7 @@ def cache_manifest_features(extractor, clips, held_out, directory, output):
                 raise ExtractionError("Cannot read input file")
             vector = cached_features(extractor, clip.path, reference["sha256"], directory)
             results.append({"clip_id": clip.clip_id, "status": "ok", "dimensions": int(vector.size)})
-        except (ExtractionError, OSError) as error:
+        except (ExtractionError, OSError, cv2.error) as error:
             results.append({"clip_id": clip.clip_id, "status": "extraction_failure", "error": str(error)})
     summary = {"clips": len(results), "cached": sum(row["status"] == "ok" for row in results)}
     write_json(output, {"summary": summary, "backend": extractor.name, "version": extractor.version,

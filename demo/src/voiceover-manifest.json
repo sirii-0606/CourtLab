@@ -1,0 +1,53 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The Problem",
+      "text": "Judging tennis mechanics from raw video is hard. Outcome labels alone miss flawed technique, and most vision models act like a black box.",
+      "audioFile": "audio/hook.mp3",
+      "durationSec": 9.91,
+      "words": []
+    },
+    {
+      "id": "architecture",
+      "title": "Dual-Stream 3D + Vision Pipeline",
+      "text": "Court Lab pairs frozen SAM 3D Body meshes with DINOv3 spatial and semantic features across preparation, load, contact, and follow-through, projecting every stroke into a 128-dimensional metric space.",
+      "audioFile": "audio/architecture.mp3",
+      "durationSec": 16.7,
+      "words": []
+    },
+    {
+      "id": "evaluation",
+      "title": "Held-Out Evaluation & OOD Detection",
+      "text": "Across 132 held-out strokes, Court Lab plots embeddings on a 2D UMAP map, scores exact cosine distances to training references, and flags out-of-distribution clips automatically.",
+      "audioFile": "audio/evaluation.mp3",
+      "durationSec": 12.82,
+      "words": []
+    },
+    {
+      "id": "studio_top",
+      "title": "Interactive Explainability Studio",
+      "text": "Open any clip to inspect how the model sees the shot. Toggle the SAM 3D mesh, MHR70 skeleton, and DINOv3 patch norms, or compare raw and AI overlays side by side.",
+      "audioFile": "audio/studio_top.mp3",
+      "durationSec": 14.5,
+      "words": []
+    },
+    {
+      "id": "studio_bottom",
+      "title": "Kinematics & Tactical Court Projection",
+      "text": "Scrub the timeline to inspect wrist velocity peaks across stroke phases, explore temporal similarity matrices, and project player movement onto an ITF court.",
+      "audioFile": "audio/studio_bottom.mp3",
+      "durationSec": 10.82,
+      "words": []
+    },
+    {
+      "id": "outro",
+      "title": "Zero Fabrication",
+      "text": "Zero fabricated overlays. Every mesh, heatmap, and score comes straight from pipeline tensors. Explore Court Lab today.",
+      "audioFile": "audio/outro.mp3",
+      "durationSec": 8.81,
+      "words": []
+    }
+  ]
+}
