@@ -1,0 +1,114 @@
+[
+  {
+    "clip_id": "alcaraz-wu-2026",
+    "file": "videos/alcaraz-wu-2026.mp4",
+    "sha256": "cd591d1a323ecc5114d1e126c81aef69faa2405fcec4d1fb0d40294c11a654e1",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_vs._Wu_Yibing_(2026_US_Open)_-_30.webm",
+    "author": "Oleg Yunakov",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_frames": [
+      112,
+      177
+    ],
+    "changes": "trimmed to a single stroke, converted to MP4 with audio omitted"
+  },
+  {
+    "clip_id": "sabalenka-zheng-2024",
+    "file": "videos/sabalenka-zheng-2024.mp4",
+    "sha256": "c210d958680bfb80c14d2bb22739f705c1d9c46b11dec78cb0c561e7c658a011",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aryna_Sabalenka_vs._Qinwen_Zheng_in_a_quarterfinals_of_the_2024_US_Open_-_20.webm",
+    "author": "Oleg Yunakov",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_frames": [
+      778,
+      870
+    ],
+    "changes": "trimmed to a single stroke, converted to MP4 with audio omitted"
+  },
+  {
+    "clip_id": "davis-volley-error",
+    "file": "videos/davis-volley-error.mp4",
+    "sha256": "5f51fd130a2ec9c9e3d24bee79fcb8b3498770ba5179124459c49f095eb3ff43",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2018_Davis_Cup_Americas_Zone_-_Uruguay_vs_Mexico_-_07.webm",
+    "author": "NaBUru38",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_segment_seconds": [
+      18.88,
+      19.73
+    ],
+    "changes": "Trimmed to one stroke and re-encoded as a silent MP4."
+  },
+  {
+    "clip_id": "davis-serve",
+    "file": "videos/davis-serve.mp4",
+    "sha256": "327167182928b8a36505380d26c4db709d40790103e17b6d9d5774c337a41495",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2018_Davis_Cup_Americas_Zone_-_Uruguay_vs_Mexico_-_06.webm",
+    "author": "NaBUru38",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_segment_seconds": [
+      11.18,
+      12.4
+    ],
+    "changes": "Trimmed to one stroke and re-encoded as a silent MP4."
+  },
+  {
+    "clip_id": "ncaa-serve",
+    "file": "videos/ncaa-serve.mp4",
+    "sha256": "8303caa666be50117e7d20cae66299262bcf396eb213c88062ca45fd5285938b",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bla%C5%BE_Rola_NCAAs_2013.webm",
+    "author": "ZooTennis.com",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source_segment_seconds": [
+      35.05,
+      36.91
+    ],
+    "changes": "Trimmed to one stroke and re-encoded as a silent MP4."
+  },
+  {
+    "clip_id": "ncaa-running-volley",
+    "file": "videos/ncaa-running-volley.mp4",
+    "sha256": "d7c325dddb9a5dd0ca87cbd140a15b94c71f8a3dcacf8cc1cf7b0ba99eb7e849",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bla%C5%BE_Rola_NCAAs_2013.webm",
+    "author": "ZooTennis.com",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source_segment_seconds": [
+      130.52,
+      131.65
+    ],
+    "changes": "Trimmed to one stroke and re-encoded as a silent MP4."
+  },
+  {
+    "clip_id": "ned-japan-overhead-error",
+    "file": "videos/ned-japan-overhead-error.mp4",
+    "sha256": "b895e9cfc37ceb66543779f9b198e9941648f5742a7c5fd231e27fafef1d0c2d",
+    "source_url": "https://commons.wikimedia.org/wiki/File:TENNIS_NEDERLAND_-_JAPAN-PGM4011520.webm",
+    "author": "Polygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_segment_seconds": [
+      46.24,
+      47.59
+    ],
+    "changes": "Trimmed to one stroke and re-encoded as a silent MP4."
+  },
+  {
+    "clip_id": "ned-japan-forehand",
+    "file": "videos/ned-japan-forehand.mp4",
+    "sha256": "b23ca1ee30b23a5a5d1594bc5e0b5b42755a89f0afdf4bc8664516fbd56c602c",
+    "source_url": "https://commons.wikimedia.org/wiki/File:TENNIS_NEDERLAND_-_JAPAN-PGM4011520.webm",
+    "author": "Polygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_segment_seconds": [
+      44.5,
+      45.85
+    ],
+    "changes": "Trimmed to one stroke and re-encoded as a silent MP4."
+  }
+]

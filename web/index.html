@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Court Lab · Tennis testing</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div>Court Lab<small>Tennis shot testing</small></div></div>
+    <nav aria-label="Dashboard sections">
+      <button class="nav active" data-page="evaluation" aria-current="page"><span aria-hidden="true">▦</span> Held-out results</button>
+      <button class="nav" data-page="placement"><span aria-hidden="true">⊕</span> Test a new clip</button>
+    </nav>
+    <div class="local">Local testing</div>
+  </aside>
+  <main>
+    <header class="top"><span id="breadcrumb">Held-out results</span></header>
+    <section class="page" id="evaluation">
+      <header class="page-head"><div><h1>Held-out evaluation</h1><p id="test-set-summary">Explore the clips scored against the training set.</p></div>
+        <div class="page-actions">
+          <a class="secondary" id="test-manifest" download="test.jsonl" hidden>Test manifest</a>
+          <a class="secondary" id="download-report" download="evaluation.json" hidden>Download results</a>
+          <button class="primary" id="batch" aria-describedby="rerun-help" disabled>Rerun test set</button>
+        </div>
+      </header>
+      <p id="rerun-help" hidden></p>
+      <p class="message" id="batch-status" role="status" hidden></p>
+      <section class="panel live-analysis" id="batch-analysis" hidden aria-labelledby="batch-analysis-title">
+        <div><h2 id="batch-analysis-title">Live video analysis</h2><p id="batch-clip"></p><p id="batch-stage" role="status"></p>
+          <progress id="batch-progress" hidden aria-label="SAM pose inference progress"></progress><p id="batch-frame"></p></div>
+        <img id="batch-image" alt="SAM 3D pose overlay from the current test clip" hidden>
+      </section>
+      <div class="metrics" id="metrics" aria-label="Evaluation totals"></div>
+      <div class="workspace">
+        <article class="panel map-panel"><header><div><h2>Embedding map</h2><p>Click a point to inspect the shot.</p></div><a href="/media/map" id="saved-map" target="_blank" rel="noopener">Saved map</a></header>
+          <div class="plot" id="plot"><canvas id="map" tabindex="0" aria-label="UMAP plot. Use the clip table to select points with the keyboard."></canvas></div>
+          <div class="legend" id="legend"></div>
+        </article>
+        <article class="panel detail" id="detail" aria-live="polite"><h2>Clip details</h2><p>Select a clip from the map or table.</p></article>
+      </div>
+      <section class="panel clips-panel" aria-labelledby="clips-title">
+        <header><div><h2 id="clips-title">Test clips</h2><p id="matching"></p></div><div class="filters">
+          <input id="search" type="search" placeholder="Search clips" aria-label="Search clips">
+          <select id="filter" aria-label="Filter by assigned region"><option value="">All regions</option><option value="GOOD_SHOT">Good shot</option><option value="NOT_GOOD_SHOT">Not good shot</option><option value="OUT_OF_DISTRIBUTION">Out of distribution</option><option value="extraction_failure">No placement</option></select>
+        </div></header>
+        <div class="table-wrap"><table><thead><tr><th>Clip</th><th>Review</th><th>Assigned region</th><th>UMAP coordinates</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <footer class="pager"><button class="secondary" id="prev">Previous</button><span id="page-number"></span><button class="secondary" id="next">Next</button></footer>
+      </section>
+    </section>
+    <section class="page" id="placement" hidden>
+      <header class="page-head"><div><h1>Test a new clip</h1><p>Place one tennis stroke in the saved v4.2 embedding space.</p></div></header>
+      <section class="panel live-analysis" id="live-analysis" hidden aria-labelledby="live-title">
+        <div><h2 id="live-title">Live video analysis</h2><p id="live-clip"></p><p id="live-stage" role="status"></p>
+          <progress id="live-progress" hidden aria-label="SAM pose inference progress"></progress>
+          <p id="live-frame"></p></div><img id="live-image" alt="SAM 3D pose overlay from the current video" hidden>
+      </section>
+      <p class="message" id="heldout-progress" role="status" hidden></p>
+      <div class="upload-layout">
+        <form class="panel upload-panel" id="upload"><h2>Upload your clip</h2><p>Choose an MP4 up to 200 MiB. Trim it to one stroke and keep the intended hitter visible from preparation through follow-through. Check the selected hitter in the contact overlay.</p>
+          <label class="drop" id="drop"><span class="upload-symbol" aria-hidden="true">+</span><strong id="filename">Choose an MP4</strong><span>or drop it here</span><input type="file" id="file" accept="video/mp4,.mp4"></label>
+          <video id="preview" controls playsinline hidden></video>
+          <button class="primary" id="submit" disabled>Analyze clip</button>
+          <p class="message" id="job-status" role="status" hidden></p>
+        </form>
+        <article class="panel placement-result" id="placement-result" aria-live="polite"><h2>Placement result</h2><p>The region, scores, and embedding plot will appear here after analysis.</p></article>
+      </div>
+      <section class="panel clips-panel" aria-labelledby="uploads-title">
+        <header><div><h2 id="uploads-title">Saved uploads</h2><p id="upload-count">Reopen a local clip and its placement.</p></div><div class="filters"><input type="search" id="upload-search" placeholder="Search saved uploads" aria-label="Search saved uploads"></div></header>
+        <div class="table-wrap"><table><thead><tr><th>Clip</th><th>Result</th></tr></thead><tbody id="uploads"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

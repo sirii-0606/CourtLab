@@ -1,0 +1,36 @@
+{
+  "bundle_sha256": "b99fc4b3a0f064cef0d12f7ee088b197ae0a9f4b5e6515a975a51de2387aae80",
+  "manifest_sha256": "957de817667e2ab507abaf7526d81d1c9ab36ec63c21e957d4e41ab7c7d9e9e4",
+  "reviews_sha256": null,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "peak_allocated_mib": 3028.548828125,
+  "summary": {
+    "count": 132,
+    "extraction_failures": 1,
+    "coverage": 0.8560606060606061,
+    "ood_rejection_rate": 0.13740458015267176,
+    "labeled_count": 101,
+    "class_counts": {
+      "not_good": 7,
+      "good": 94
+    },
+    "by_label": {
+      "not_good": {
+        "GOOD_SHOT": 3,
+        "NOT_GOOD_SHOT": 4,
+        "OUT_OF_DISTRIBUTION": 0,
+        "extraction_failure": 0,
+        "recall_including_rejected": 0.5714285714285714
+      },
+      "good": {
+        "GOOD_SHOT": 67,
+        "NOT_GOOD_SHOT": 13,
+        "OUT_OF_DISTRIBUTION": 14,
+        "extraction_failure": 0,
+        "recall_including_rejected": 0.7127659574468085
+      }
+    },
+    "balanced_accuracy": 0.7044642857142858,
+    "brier_score": 0.19751472995272265
+  }
+}

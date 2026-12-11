@@ -1,0 +1,13 @@
+-r requirements.txt
+torchvision>=0.21,<1
+transformers==4.56.2
+huggingface-hub>=0.34,<1
+pytorch-lightning>=2.5,<3
+braceexpand
+einops
+ftfy
+omegaconf
+roma
+termcolor
+timm
+yacs

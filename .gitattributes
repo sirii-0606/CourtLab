@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.jsonl text eol=lf
+/data/rubric-v4/test-pilot-300-final.jsonl -text whitespace=cr-at-eol
+/data/testing/test.jsonl -text whitespace=cr-at-eol
+*.mp4 binary
+*.joblib binary

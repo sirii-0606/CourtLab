@@ -1,0 +1,220 @@
+{
+  "training_count": 300,
+  "selected_epochs": 12,
+  "labels": {
+    "not_good": 46,
+    "good": 254
+  },
+  "groups": 22,
+  "stroke_types": {
+    "swing": 97,
+    "fh_slice": 9,
+    "bh_gs": 32,
+    "forehand": 6,
+    "serve": 86,
+    "bh_slice": 15,
+    "bh_lob": 3,
+    "fh_gs": 36,
+    "fh_volley": 5,
+    "groundstroke": 1,
+    "fh_lob": 1,
+    "return": 1,
+    "volley": 4,
+    "backhand": 2,
+    "fh_smash": 1,
+    "fh_drop": 1
+  },
+  "head_device": "cuda",
+  "reused": 8,
+  "candidate_failures": [],
+  "preferred_reused": 300,
+  "projection_validation": {
+    "selected": {
+      "epochs": 12,
+      "geometry_weight": 4.0,
+      "fold_ood_thresholds": [
+        0.34283602237701416,
+        0.35055431723594666,
+        0.36194556951522827,
+        0.3486120104789734,
+        0.350705623626709
+      ],
+      "coverage": 0.8566666666666667,
+      "recall_not_good": 0.6956521739130435,
+      "recall_good": 0.6968503937007874,
+      "balanced_recall_including_rejected": 0.6962512838069155,
+      "balanced_raw_recall": 0.7859465936323178,
+      "not_good_probability_threshold": 0.7614233471716141,
+      "operating_point": {
+        "before": {
+          "true_not_good": 32,
+          "good_flagged_not_good": 41
+        },
+        "after": {
+          "true_not_good": 29,
+          "good_flagged_not_good": 10
+        }
+      }
+    },
+    "candidates": [
+      {
+        "epochs": 6,
+        "geometry_weight": 0.0,
+        "fold_ood_thresholds": [
+          0.045700132846832275,
+          0.044733766466379166,
+          0.044078171253204346,
+          0.04297161102294922,
+          0.04501385986804962
+        ],
+        "coverage": 0.6633333333333333,
+        "recall_not_good": 0.34782608695652173,
+        "recall_good": 0.65748031496063,
+        "balanced_recall_including_rejected": 0.5026532009585758,
+        "balanced_raw_recall": 0.7729373502225265
+      },
+      {
+        "epochs": 6,
+        "geometry_weight": 1.0,
+        "fold_ood_thresholds": [
+          0.10984069108963013,
+          0.10763581842184067,
+          0.09726840257644653,
+          0.10727161169052124,
+          0.0999840646982193
+        ],
+        "coverage": 0.8433333333333334,
+        "recall_not_good": 0.5217391304347826,
+        "recall_good": 0.7716535433070866,
+        "balanced_recall_including_rejected": 0.6466963368709346,
+        "balanced_raw_recall": 0.7641218760698392
+      },
+      {
+        "epochs": 6,
+        "geometry_weight": 4.0,
+        "fold_ood_thresholds": [
+          0.31187206506729126,
+          0.30443206429481506,
+          0.34233346581459045,
+          0.3113054633140564,
+          0.33227306604385376
+        ],
+        "coverage": 0.7766666666666666,
+        "recall_not_good": 0.5217391304347826,
+        "recall_good": 0.7401574803149606,
+        "balanced_recall_including_rejected": 0.6309483053748717,
+        "balanced_raw_recall": 0.750256761383088
+      },
+      {
+        "epochs": 12,
+        "geometry_weight": 0.0,
+        "fold_ood_thresholds": [
+          0.03559666872024536,
+          0.034758929163217545,
+          0.03674452006816864,
+          0.03373450040817261,
+          0.034891530871391296
+        ],
+        "coverage": 0.5266666666666666,
+        "recall_not_good": 0.32608695652173914,
+        "recall_good": 0.5354330708661418,
+        "balanced_recall_including_rejected": 0.43076001369394046,
+        "balanced_raw_recall": 0.7838069154399179
+      },
+      {
+        "epochs": 12,
+        "geometry_weight": 1.0,
+        "fold_ood_thresholds": [
+          0.16246062517166138,
+          0.14682292938232422,
+          0.1388392597436905,
+          0.15011483430862427,
+          0.14457225799560547
+        ],
+        "coverage": 0.6866666666666666,
+        "recall_not_good": 0.5652173913043478,
+        "recall_good": 0.6456692913385826,
+        "balanced_recall_including_rejected": 0.6054433413214653,
+        "balanced_raw_recall": 0.7947620677850051
+      },
+      {
+        "epochs": 12,
+        "geometry_weight": 4.0,
+        "fold_ood_thresholds": [
+          0.34283602237701416,
+          0.35055431723594666,
+          0.36194556951522827,
+          0.3486120104789734,
+          0.350705623626709
+        ],
+        "coverage": 0.8566666666666667,
+        "recall_not_good": 0.6956521739130435,
+        "recall_good": 0.6968503937007874,
+        "balanced_recall_including_rejected": 0.6962512838069155,
+        "balanced_raw_recall": 0.7859465936323178,
+        "not_good_probability_threshold": 0.7614233471716141,
+        "operating_point": {
+          "before": {
+            "true_not_good": 32,
+            "good_flagged_not_good": 41
+          },
+          "after": {
+            "true_not_good": 29,
+            "good_flagged_not_good": 10
+          }
+        }
+      },
+      {
+        "epochs": 24,
+        "geometry_weight": 0.0,
+        "fold_ood_thresholds": [
+          0.025375306606292725,
+          0.02573240175843239,
+          0.025990257039666176,
+          0.02522653341293335,
+          0.026280701160430908
+        ],
+        "coverage": 0.44333333333333336,
+        "recall_not_good": 0.30434782608695654,
+        "recall_good": 0.452755905511811,
+        "balanced_recall_including_rejected": 0.37855186579938377,
+        "balanced_raw_recall": 0.7857754193769257
+      },
+      {
+        "epochs": 24,
+        "geometry_weight": 1.0,
+        "fold_ood_thresholds": [
+          0.22858381271362305,
+          0.22308534383773804,
+          0.22706501185894012,
+          0.2281358242034912,
+          0.2297319918870926
+        ],
+        "coverage": 0.7933333333333333,
+        "recall_not_good": 0.717391304347826,
+        "recall_good": 0.6259842519685039,
+        "balanced_recall_including_rejected": 0.6716877781581649,
+        "balanced_raw_recall": 0.7899691886340294
+      },
+      {
+        "epochs": 24,
+        "geometry_weight": 4.0,
+        "fold_ood_thresholds": [
+          0.3769350051879883,
+          0.37978672981262207,
+          0.38063305616378784,
+          0.392819344997406,
+          0.3749774694442749
+        ],
+        "coverage": 0.85,
+        "recall_not_good": 0.6956521739130435,
+        "recall_good": 0.6889763779527559,
+        "balanced_recall_including_rejected": 0.6923142759328997,
+        "balanced_raw_recall": 0.7850051352276618
+      }
+    ]
+  },
+  "ood_threshold": 0.35519903898239136,
+  "bundle": "runs/tennis-quality-v4.2-pilot300.joblib",
+  "manifest": "data/rubric-v4/train-pilot-300-final.jsonl"
+}

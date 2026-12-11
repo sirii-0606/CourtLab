@@ -1,0 +1,1842 @@
+{
+  "alcaraz-wu-2026": {
+    "label": "skip",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "hitter_track": "opponent",
+    "reviewer": "assistant_visual_review",
+    "evidence": "Near-court hitter sets a wide base, uses a compact return with a controlled swing, and recovers. The mesh follows the far-court opponent.",
+    "video_only_grade": "good"
+  },
+  "sabalenka-zheng-2024": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "hitter_track": "intended_hitter",
+    "reviewer": "assistant_visual_review",
+    "evidence": "Visible leg load, upward extension, and a controlled forward landing after the serve."
+  },
+  "osl-usopen-2015-near-swing": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "hitter_track": "foreground",
+    "reviewer": "assistant_visual_review",
+    "evidence": "A camera cut removes part of preparation, and contact and recovery are hard to judge. The mesh follows a foreground detection.",
+    "video_only_grade": "skip"
+  },
+  "osl-usopen-2015-near-serve": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "hitter_track": "intended_hitter",
+    "reviewer": "assistant_visual_review",
+    "evidence": "The serve has visible loading, upward extension, and a balanced finish."
+  },
+  "osl-wimbledon-2018-near-swing": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "hitter_track": "intended_hitter",
+    "reviewer": "assistant_visual_review",
+    "evidence": "The near-court stroke shows a settled base, continuous rotation, and a controlled follow-through. The racket detail is limited."
+  },
+  "osl-wimbledon-2018-far-serve": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "hitter_track": "intended_hitter",
+    "reviewer": "assistant_visual_review",
+    "evidence": "The far-court server is too small to reliably assess swing mechanics or see the ball landing."
+  },
+  "davis-volley-error": {
+    "reviewer": "assistant_visual_review",
+    "mechanics": "borderline",
+    "outcome": "failure",
+    "label": "not_good",
+    "evidence": "Reaches late while moving across his body. The ball drops on the hitter\u2019s side without clearing the net."
+  },
+  "davis-serve": {
+    "reviewer": "assistant_visual_review",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "label": "good",
+    "evidence": "Visible toss, leg load, overhead extension and forward landing."
+  },
+  "ncaa-serve": {
+    "reviewer": "assistant_visual_review",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "label": "good",
+    "evidence": "Balanced load, leg drive, clear upward extension and controlled landing."
+  },
+  "ncaa-running-volley": {
+    "reviewer": "assistant_visual_review",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "label": "good",
+    "evidence": "Stretched, abbreviated swing from a moving base. The return crosses and the rally continues."
+  },
+  "ned-japan-overhead-error": {
+    "label": "not_good",
+    "mechanics": "faulty",
+    "outcome": "unknown",
+    "reviewer": "assistant_visual_review",
+    "evidence": "The left player reaches backward for the overhead, jumps from an unstable base, and scissor-kicks backward into the crossing teammate\u2019s path. The recovery steps continue backward. The fault is the loss of balance through the intended swing."
+  },
+  "ned-japan-forehand": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant_visual_review",
+    "evidence": "Balanced split step, early racket preparation and a controlled swing and finish with space from the ball."
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_166960_167252-e01": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Backhand is struck while lunging outside the support base and the torso folds in the first recovery.",
+    "evidence": {
+      "sheet": "blind-review/test-00.jpg",
+      "row": 0,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 167095,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_28996_29445-e06": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Balanced load and continuous backhand rotation with a stable finish.",
+    "evidence": {
+      "sheet": "blind-review/test-00.jpg",
+      "row": 1,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 29293,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_77685_78442-e17": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected frames do not show mechanics and recovery clearly enough to score.",
+    "evidence": {
+      "sheet": "blind-review/test-00.jpg",
+      "row": 2,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 78357,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_80119_80482-e03": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected frames do not show mechanics and recovery clearly enough to score.",
+    "evidence": {
+      "sheet": "blind-review/test-00.jpg",
+      "row": 3,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 80295,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_12258_12510-e02": {
+    "label": "not_good",
+    "mechanics": "borderline",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "At contact the hitter reaches wide on an extended base and folds into the first recovery step.",
+    "evidence": {
+      "sheet": "blind-review/test-00.jpg",
+      "row": 4,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 12408,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_147410_147799-e05": {
+    "label": "not_good",
+    "mechanics": "borderline",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Long outside stride and near-horizontal forward reach, followed by a deep recovery crouch.",
+    "evidence": {
+      "sheet": "blind-review/test-00.jpg",
+      "row": 5,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 147668,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_3505_3876-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Wide supported backhand stance with a complete upper-body finish.",
+    "evidence": {
+      "sheet": "blind-review/test-01.jpg",
+      "row": 6,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 3657,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_40494_41003-e04": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Continuous backhand through a wide balanced plant and controlled turn.",
+    "evidence": {
+      "sheet": "blind-review/test-01.jpg",
+      "row": 7,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 40697,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_74731_74960-e02": {
+    "label": "not_good",
+    "mechanics": "borderline",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Low backhand is taken with compressed space and the hitter remains in a deep crouch through recovery.",
+    "evidence": {
+      "sheet": "blind-review/test-01.jpg",
+      "row": 8,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 74856,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_79734_80001-e03": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected frames do not show mechanics and recovery clearly enough to score.",
+    "evidence": {
+      "sheet": "blind-review/test-01.jpg",
+      "row": 9,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 79903,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_110623_110828-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Supported step and a stable upper-body finish through the forehand.",
+    "evidence": {
+      "sheet": "blind-review/test-01.jpg",
+      "row": 10,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 110750,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_114644_114947-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Keeps the base under the torso during a low backhand with controlled recovery.",
+    "evidence": {
+      "sheet": "blind-review/test-01.jpg",
+      "row": 11,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 114813,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_123473_123772-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Supported lunge and stable recovery from a low slice.",
+    "evidence": {
+      "sheet": "blind-review/test-02.jpg",
+      "row": 12,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 123575,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_123473_123772-e03": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Rushed outside reach on a compact drop shot with posture recovering after contact.",
+    "evidence": {
+      "sheet": "blind-review/test-02.jpg",
+      "row": 13,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 123658,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_30454_30704-e01": {
+    "label": "not_good",
+    "mechanics": "borderline",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Running forehand taken at full lateral stride followed by a low braking step.",
+    "evidence": {
+      "sheet": "blind-review/test-02.jpg",
+      "row": 14,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 30591,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_128488_128747-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Balanced front step and continuous torso turn.",
+    "evidence": {
+      "sheet": "blind-review/test-02.jpg",
+      "row": 15,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 128629,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_131501_131812-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Sets both feet and rotates with a stable upper body.",
+    "evidence": {
+      "sheet": "blind-review/test-02.jpg",
+      "row": 16,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 131677,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_34077_34460-e04": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "The selected frames do not show mechanics and recovery clearly enough to score.",
+    "evidence": {
+      "sheet": "blind-review/test-02.jpg",
+      "row": 17,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 34280,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_62965_63250-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Clear overhead extension and balanced forward serve landing.",
+    "evidence": {
+      "sheet": "blind-review/test-03.jpg",
+      "row": 18,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 63089,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_62965_63250-e02": {
+    "label": "not_good",
+    "mechanics": "borderline",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "A deep running lunge puts the front knee well under the torso during late recovery.",
+    "evidence": {
+      "sheet": "blind-review/test-03.jpg",
+      "row": 19,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 63143,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_89746_90041-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Maintains support through the forehand and continues the turn.",
+    "evidence": {
+      "sheet": "blind-review/test-03.jpg",
+      "row": 20,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 89915,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_11936_12250-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Compact backhand preparation and stable balanced finish.",
+    "evidence": {
+      "sheet": "blind-review/test-03.jpg",
+      "row": 21,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 12112,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_27081_27544-e07": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Supported front step and a stable follow-through despite wide movement.",
+    "evidence": {
+      "sheet": "blind-review/test-03.jpg",
+      "row": 22,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 27426,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_32452_32741-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Controlled leg load and continuous backhand rotation.",
+    "evidence": {
+      "sheet": "blind-review/test-03.jpg",
+      "row": 23,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 32587,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_38354_38787-e06": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Forward slice is taken at full stretch with the trunk markedly pitched down before recovering.",
+    "evidence": {
+      "sheet": "blind-review/test-04.jpg",
+      "row": 24,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 38639,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_70523_70888-e03": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected frames do not show mechanics and recovery clearly enough to score.",
+    "evidence": {
+      "sheet": "blind-review/test-04.jpg",
+      "row": 25,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 70733,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_79248_79510-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Balanced two-handed preparation with stable rotation and finish.",
+    "evidence": {
+      "sheet": "blind-review/test-04.jpg",
+      "row": 26,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 79409,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_135982_136309-e05": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-000.jpg",
+      "row": 0,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 136217,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_179105_179799-e15": {
+    "label": "skip",
+    "mechanics": "borderline",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-000.jpg",
+      "row": 1,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_19657_19899-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-000.jpg",
+      "row": 2,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 19824,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_36753_37172-e06": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-000.jpg",
+      "row": 3,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 37061,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_175903_176153-e01": {
+    "label": "skip",
+    "mechanics": "borderline",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-000.jpg",
+      "row": 4,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_151646_151912-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-000.jpg",
+      "row": 5,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 151809,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_235918_236320-e08": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-001.jpg",
+      "row": 6,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_109728_110258-e11": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-001.jpg",
+      "row": 7,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_73223_73554-e03": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-001.jpg",
+      "row": 8,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 73428,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_177492_177707-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-001.jpg",
+      "row": 9,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_64948_65196-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-001.jpg",
+      "row": 10,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 65117,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_280022_280355-e04": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-001.jpg",
+      "row": 11,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_16466_16859-e06": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-002.jpg",
+      "row": 12,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_76733_77128-e06": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-002.jpg",
+      "row": 13,
+      "aligned_source_event": {
+        "publisher_outcome": "unforced-err",
+        "source_frame": 77021,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_203675_204056-e05": {
+    "label": "skip",
+    "mechanics": "borderline",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-002.jpg",
+      "row": 14,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_75787_76010-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-002.jpg",
+      "row": 15,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 75910,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_301385_301691-e03": {
+    "label": "skip",
+    "mechanics": "borderline",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-002.jpg",
+      "row": 16,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_178909_179303-e06": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-002.jpg",
+      "row": 17,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_16800_17082-e02": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-003.jpg",
+      "row": 18,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 16948,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_221647_221946-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-003.jpg",
+      "row": 19,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_117859_118279-e08": {
+    "label": "skip",
+    "mechanics": "borderline",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-003.jpg",
+      "row": 20,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_30886_31351-e08": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-003.jpg",
+      "row": 21,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_231235_231548-e03": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-003.jpg",
+      "row": 22,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_17906_18301-e06": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-003.jpg",
+      "row": 23,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 18197,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_248984_249363-e05": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-004.jpg",
+      "row": 24,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_138479_138809-e04": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-004.jpg",
+      "row": 25,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_324553_324754-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-004.jpg",
+      "row": 26,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_233766_234015-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-004.jpg",
+      "row": 27,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_47783_48132-e03": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "failure",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-004.jpg",
+      "row": 28,
+      "aligned_source_event": {
+        "publisher_outcome": "forced-err",
+        "source_frame": 47990,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_292170_292415-e02": {
+    "label": "skip",
+    "mechanics": "borderline",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-004.jpg",
+      "row": 29,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_154374_154711-e05": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-005.jpg",
+      "row": 30,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_362815_363996-e27": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-005.jpg",
+      "row": 31,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_247567_247877-e05": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-005.jpg",
+      "row": 32,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_77479_77801-e04": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-005.jpg",
+      "row": 33,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_301921_302310-e07": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-005.jpg",
+      "row": 34,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_39404_39617-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-005.jpg",
+      "row": 35,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_392025_392258-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-006.jpg",
+      "row": 36,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_267531_268093-e11": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-006.jpg",
+      "row": 37,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_79848_80346-e08": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-006.jpg",
+      "row": 38,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_307777_307994-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-006.jpg",
+      "row": 39,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_101193_101574-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-006.jpg",
+      "row": 40,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_405458_405714-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-006.jpg",
+      "row": 41,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_105044_105336-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-007.jpg",
+      "row": 42,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 105224,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_11300_11641-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-007.jpg",
+      "row": 43,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 11398,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_358722_358955-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-007.jpg",
+      "row": 44,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_102877_103156-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-007.jpg",
+      "row": 45,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 103013,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_474561_474970-e06": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-007.jpg",
+      "row": 46,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_1112_1716-e07": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-007.jpg",
+      "row": 47,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 1439,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_15186_15741-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-008.jpg",
+      "row": 48,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_120107_120520-e04": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-008.jpg",
+      "row": 49,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 120358,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_119850_120238-e04": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-008.jpg",
+      "row": 50,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 120069,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_120254_120568-e03": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-008.jpg",
+      "row": 51,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 120421,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_1112_1716-e11": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-008.jpg",
+      "row": 52,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 1577,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_23764_24301-e09": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-008.jpg",
+      "row": 53,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_135780_136349-e09": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-009.jpg",
+      "row": 54,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 136147,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_13456_13713-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-009.jpg",
+      "row": 55,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 13619,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_135900_136281-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-009.jpg",
+      "row": 56,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 136056,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_126745_127038-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-009.jpg",
+      "row": 57,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 126858,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_37351_37865-e08": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-009.jpg",
+      "row": 58,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 37713,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_1556_1796-e01": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-009.jpg",
+      "row": 59,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 1672,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_135982_136309-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-010.jpg",
+      "row": 60,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 136086,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_158001_158391-e01": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-010.jpg",
+      "row": 61,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 158111,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_211083_211500-e06": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-010.jpg",
+      "row": 62,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_46806_47126-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-010.jpg",
+      "row": 63,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 46984,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_249814_250342-e05": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-010.jpg",
+      "row": 64,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_152698_153001-e01": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-010.jpg",
+      "row": 65,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 152824,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_31868_32139-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-011.jpg",
+      "row": 66,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 32031,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_31023_31459-e06": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-011.jpg",
+      "row": 67,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 31341,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_65786_66161-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-011.jpg",
+      "row": 68,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 65980,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_25555_26075-e08": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-011.jpg",
+      "row": 69,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 25932,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_16574_16936-e02": {
+    "label": "skip",
+    "mechanics": "borderline",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-011.jpg",
+      "row": 70,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_407718_407957-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-011.jpg",
+      "row": 71,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_64776_65285-e08": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-012.jpg",
+      "row": 72,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 65117,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_66927_67528-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-012.jpg",
+      "row": 73,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_35945_36202-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-012.jpg",
+      "row": 74,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 36075,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_38263_38643-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-012.jpg",
+      "row": 75,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 38372,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_449355_450106-e05": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-012.jpg",
+      "row": 76,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_67580_68028-e05": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-012.jpg",
+      "row": 77,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 67831,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_70523_70888-e01": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-013.jpg",
+      "row": 78,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 70657,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_38178_38679-e08": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-013.jpg",
+      "row": 79,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 38547,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_67121_67408-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-013.jpg",
+      "row": 80,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_58356_58981-e01": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-013.jpg",
+      "row": 81,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 58475,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_75179_75493-e03": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-013.jpg",
+      "row": 82,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 75378,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_77479_77801-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "unknown",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-013.jpg",
+      "row": 83,
+      "aligned_source_event": null
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_38972_39288-e04": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-014.jpg",
+      "row": 84,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 39158,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_womens_quarterfinal_williams_giorgi_90708_91212-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-014.jpg",
+      "row": 85,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 90874,
+        "group": "f3set:20180710-W-Wimbledon-QF-Camila_Giorgi-Serena_Williams"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_6157_6623-e04": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-014.jpg",
+      "row": 86,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 6466,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_semifinal_federer_nadal_9614_9858-e02": {
+    "label": "skip",
+    "mechanics": "unreadable",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "The selected view does not show enough of the body and swing progression to grade the stroke.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-014.jpg",
+      "row": 87,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 9762,
+        "group": "f3set:20190712-M-Wimbledon-SF-Roger_Federer-Rafael_Nadal"
+      }
+    }
+  },
+  "snp-wimbledon_2019_womens_final_halep_williams_9421_9993-e08": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-014.jpg",
+      "row": 88,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 9803,
+        "group": "f3set:20190713-W-Wimbledon-F-Serena_Williams-Simona_Halep"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_45090_45390-e02": {
+    "label": "good",
+    "mechanics": "borderline",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Long or low moving reach with reduced support and a visibly compressed or delayed recovery.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-014.jpg",
+      "row": 89,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 45256,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_6157_6623-e06": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-015.jpg",
+      "row": 90,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 6524,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2019_mens_final_djokovic_federer_96181_96491-e00": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Coordinated overhead extension and controlled landing.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-015.jpg",
+      "row": 91,
+      "aligned_source_event": {
+        "publisher_outcome": "in",
+        "source_frame": 96300,
+        "group": "f3set:20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic"
+      }
+    }
+  },
+  "snp-wimbledon_2018_mens_semifinal_djokovic_nadal_95702_95963-e02": {
+    "label": "good",
+    "mechanics": "sound",
+    "outcome": "success",
+    "reviewer": "assistant",
+    "note": "Visible balance through the supported step and controlled swing or volley finish.",
+    "evidence": {
+      "sheet": "blind-review/remaining-test/sheet-015.jpg",
+      "row": 92,
+      "aligned_source_event": {
+        "publisher_outcome": "winner",
+        "source_frame": 95854,
+        "group": "f3set:20180713-M-Wimbledon-SF-Rafael_Nadal-Novak_Djokovic"
+      }
+    }
+  }
+}
