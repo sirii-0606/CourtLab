@@ -1,0 +1,67 @@
+{
+  "scope": "Synthetic pipeline verification only. No estimates of real batting ability.",
+  "train": {
+    "grades": {
+      "0": 36,
+      "1": 36,
+      "2": 36
+    },
+    "shots": {
+      "cover_drive": 18,
+      "cut": 18,
+      "defensive": 18,
+      "pull": 18,
+      "straight_drive": 18,
+      "flick": 18
+    }
+  },
+  "validation": {
+    "grades": {
+      "0": 9,
+      "1": 9,
+      "2": 9
+    },
+    "shots": {
+      "cover_drive": 3,
+      "cut": 6,
+      "defensive": 9,
+      "pull": 6,
+      "straight_drive": 3
+    }
+  },
+  "test": {
+    "grades": {
+      "0": 39,
+      "1": 39,
+      "2": 39
+    },
+    "shots": {
+      "cover_drive": 21,
+      "cut": 21,
+      "defensive": 21,
+      "pull": 18,
+      "straight_drive": 18,
+      "flick": 18
+    }
+  },
+  "splits": {
+    "train": {
+      "actions": 108,
+      "players": 6,
+      "sessions": 12,
+      "videos": 216
+    },
+    "validation": {
+      "actions": 27,
+      "players": 3,
+      "sessions": 3,
+      "videos": 54
+    },
+    "test": {
+      "actions": 117,
+      "players": 13,
+      "sessions": 13,
+      "videos": 234
+    }
+  }
+}

@@ -30,6 +30,6 @@ else
     "$uv_bin" pip install --python "$environment/bin/python" -r "$repo/requirements-real.txt"
 fi
 
-PYTHONPATH="$meta_source" "$environment/bin/python" -c \
-    'import torch; from sam_3d_body import SAM3DBodyEstimator; from transformers import DINOv3ViTModel; assert torch.cuda.is_available(), "CUDA is unavailable"; print("CUDA runtime:", torch.cuda.get_device_name(0))'
-printf '%s\n' "Real-pilot environment: $environment"
+PYTHONPATH="$repo:$meta_source" "$environment/bin/python" -c \
+    'import cricketlab, torch; from sam_3d_body import SAM3DBodyEstimator; from transformers import DINOv3ViTModel; from ultralytics import YOLO; assert torch.cuda.is_available(), "CUDA is unavailable"; print("PitchLab", cricketlab.__version__, "CUDA runtime:", torch.cuda.get_device_name(0))'
+printf '%s\n' "PitchLab real GPU environment: $environment"

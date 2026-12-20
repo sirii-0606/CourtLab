@@ -1,0 +1,31 @@
+# Default PitchLab Experiment & Training Configuration
+experiment_name: pitchlab-precontact-mvp
+seed: 42
+backend: mock  # mock | real
+enable_dino: false  # Ablate explicitly against SAM 3D Body internal visual backbone
+enable_outcome_head: false  # Deferred to Phase 6 once field/match context is available
+temporal_encoder: tcn  # pooled_mlp | tcn | gru | transformer
+fusion_mode: gated  # gated | concat
+
+extraction:
+  sample_fps: 30.0
+  max_prefix_frames: 24
+  dino_size: vitb16
+  dino_device: auto
+  yolo_weights: null  # Optional path to fine-tuned cricket bat/ball YOLO weights
+
+training:
+  horizons_ms: [500, 300, 200, 100]
+  epochs: 28
+  batch_size: 32
+  learning_rate: 0.0025
+  weight_decay: 0.0001
+  hidden_dim: 96
+  embedding_dim: 128
+  dropout: 0.15
+  device: auto
+
+evaluation:
+  bootstrap_samples: 200
+  calibration_bins: 10
+  ood_k: 3

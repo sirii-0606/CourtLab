@@ -1,0 +1,447 @@
+{
+  "$defs": {
+    "ComparableAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "player_id": {
+          "title": "Player Id",
+          "type": "string"
+        },
+        "shot_type": {
+          "title": "Shot Type",
+          "type": "string"
+        },
+        "technique_label": {
+          "title": "Technique Label",
+          "type": "string"
+        },
+        "contact_label": {
+          "title": "Contact Label",
+          "type": "string"
+        },
+        "cosine": {
+          "title": "Cosine",
+          "type": "number"
+        }
+      },
+      "required": [
+        "action_id",
+        "player_id",
+        "shot_type",
+        "technique_label",
+        "contact_label",
+        "cosine"
+      ],
+      "title": "ComparableAction",
+      "type": "object"
+    },
+    "InputQualityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "front_view": {
+          "$ref": "#/$defs/QualityGrade",
+          "default": "missing"
+        },
+        "side_view": {
+          "$ref": "#/$defs/QualityGrade",
+          "default": "missing"
+        },
+        "pose": {
+          "$ref": "#/$defs/QualityGrade",
+          "default": "missing"
+        },
+        "bat_track": {
+          "$ref": "#/$defs/QualityGrade",
+          "default": "missing"
+        },
+        "ball_track": {
+          "$ref": "#/$defs/QualityGrade",
+          "default": "missing"
+        },
+        "sync_warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sync Warning"
+        },
+        "missing_modalities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Modalities",
+          "type": "array"
+        },
+        "pose_coverage": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Pose Coverage",
+          "type": "number"
+        },
+        "bat_coverage": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Bat Coverage",
+          "type": "number"
+        },
+        "ball_coverage": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Ball Coverage",
+          "type": "number"
+        }
+      },
+      "title": "InputQualityReport",
+      "type": "object"
+    },
+    "PredictionStatus": {
+      "enum": [
+        "prediction_available",
+        "out_of_distribution",
+        "insufficient_evidence",
+        "extraction_failure"
+      ],
+      "title": "PredictionStatus",
+      "type": "string"
+    },
+    "QualityGrade": {
+      "enum": [
+        "good",
+        "medium",
+        "poor",
+        "missing"
+      ],
+      "title": "QualityGrade",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Schema matching PitchLab prediction specification with complete audit metadata.",
+  "properties": {
+    "prediction_id": {
+      "minLength": 1,
+      "title": "Prediction Id",
+      "type": "string"
+    },
+    "action_id": {
+      "minLength": 1,
+      "title": "Action Id",
+      "type": "string"
+    },
+    "prediction_time_ms": {
+      "minimum": 0.0,
+      "title": "Prediction Time Ms",
+      "type": "number"
+    },
+    "estimated_time_to_contact_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Time To Contact Ms"
+    },
+    "nominal_horizon_ms": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nominal Horizon Ms"
+    },
+    "effective_lead_time_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Lead Time Ms"
+    },
+    "model_version": {
+      "default": "pitchlab-tcn-1.0.0",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "rubric_version": {
+      "default": "1.0",
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/PredictionStatus",
+      "default": "prediction_available"
+    },
+    "status_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status Reason"
+    },
+    "shot_verdict": {
+      "default": "ACCEPTABLE_TECHNIQUE",
+      "enum": [
+        "GOOD_TECHNIQUE",
+        "ACCEPTABLE_TECHNIQUE",
+        "POOR_TECHNIQUE",
+        "OUT_OF_DISTRIBUTION",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "Shot Verdict",
+      "type": "string"
+    },
+    "good_vs_bad_score": {
+      "default": 0.5,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Good Vs Bad Score",
+      "type": "number"
+    },
+    "expected_grade": {
+      "anyOf": [
+        {
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Grade"
+    },
+    "shot_result": {
+      "anyOf": [
+        {
+          "enum": [
+            "good",
+            "bad"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Shot Result"
+    },
+    "technique": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Technique"
+    },
+    "technique_attributes": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "title": "Technique Attributes",
+      "type": "object"
+    },
+    "contact": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contact"
+    },
+    "shot_type": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Shot Type"
+    },
+    "shot_call": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Shot Call"
+    },
+    "player_forecast": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Player Forecast"
+    },
+    "outcome": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outcome"
+    },
+    "raw_logits": {
+      "additionalProperties": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Raw Logits",
+      "type": "object"
+    },
+    "ood_distance": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ood Distance"
+    },
+    "ood_threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ood Threshold"
+    },
+    "ood_k": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ood K"
+    },
+    "umap_coordinates": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Umap Coordinates"
+    },
+    "neighbors": {
+      "items": {
+        "$ref": "#/$defs/ComparableAction"
+      },
+      "title": "Neighbors",
+      "type": "array"
+    },
+    "input_quality": {
+      "$ref": "#/$defs/InputQualityReport"
+    },
+    "cues": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Cues",
+      "type": "array"
+    },
+    "counter_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Counter Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "prediction_id",
+    "action_id",
+    "prediction_time_ms"
+  ],
+  "title": "PredictionRecord",
+  "type": "object"
+}

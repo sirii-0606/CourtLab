@@ -11,12 +11,13 @@ function normalizeBackendUrl(raw) {
 }
 
 module.exports = function handler(req, res) {
-  const backendUrl = normalizeBackendUrl(process.env.COURT_LAB_BACKEND_URL);
+  const backendUrl = normalizeBackendUrl(process.env.PITCHLAB_BACKEND_URL || process.env.CRICKETLAB_BACKEND_URL);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   res.statusCode = 200;
   res.end(JSON.stringify({
     mode: backendUrl ? 'cloud' : 'archive',
+    product: 'PitchLab',
     backendUrl,
     maxUploadBytes: 200 * 1024 * 1024,
   }));

@@ -1,0 +1,117 @@
+# PitchLab Shot-Specific Standard Annotation Rubrics (v1.0)
+# Companion to configs/rubric_v1.yaml and docs/STANDARD_ANNOTATION_RUBRIC_KIT.md
+rubric_version: "1.0"
+scale:
+  0: poor
+  1: acceptable
+  2: good
+  unknown: insufficient_video_evidence
+
+global_rules:
+  - "Grade TECHNIQUE strictly on pre-contact & execution mechanics (never on lucky runs or dropped catches)."
+  - "Mark bat_ball_contact on the EARLIEST impact frame (err 1 frame early rather than 1 frame late to prevent post-contact leakage)."
+  - "Never coerce 'unknown' to 0 (poor); use 'unknown' whenever body/bat/contact evidence is occluded or unreadable."
+  - "Assign independent player_id per distinct batter so train/val/test splits remain strictly player-disjoint."
+
+shot_rubrics:
+  cover_drive:
+    ideal_delivery: "Full or overpitched outside off stump"
+    key_attributes: [head_stability, footwork_stride, balance_alignment, backlift_bat_path, body_rotation]
+    good_2:
+      head_stability: "Head leads stride, eyes level directly over or slightly inside line of off-side delivery."
+      footwork_stride: "Decisive front-foot stride close to pitch of ball; front toe pointed toward extra-cover/cover."
+      balance_alignment: "Front knee flexed softly, weight smoothly transferred forward onto front leg without falling off-side."
+      backlift_bat_path: "Controlled backlift toward 1st/2nd slip; high front elbow guides full straight bat face through the line."
+      body_rotation: "Shoulders remain side-on through impact before natural follow-through; hips do not fly open early."
+    acceptable_1:
+      summary: "Slightly short stride requiring mild reach with hands, slight head dip, or marginally open bat face, while retaining overall balance and line."
+    poor_0:
+      summary: "Rooted back foot ('cement boots'), planting across/away from ball, head falling heavily to off-side, collapsing front elbow, or slashing hard-handed away from body."
+
+  straight_drive:
+    ideal_delivery: "Full or half-volley on off, middle, or leg stump"
+    key_attributes: [head_stability, footwork_stride, balance_alignment, backlift_bat_path, body_rotation]
+    good_2:
+      head_stability: "Head rock-still directly over front knee looking down the line of the stumps."
+      footwork_stride: "Front foot plants directly beside the line of the ball, toe pointing straight down the ground."
+      balance_alignment: "Compact, balanced forward transfer; back heel lifts smoothly as weight drives through the V."
+      backlift_bat_path: "Straight high-elbow backlift and vertical downswing presenting the full face straight back past the bowler."
+      body_rotation: "Minimal premature chest opening; shoulders stay tightly aligned down the wicket."
+    acceptable_1:
+      summary: "Mildly angled bat face or slight head sway/reach while still presenting a mostly vertical blade down the ground."
+    poor_0:
+      summary: "Closing the bat face sharply across the line, falling over to off-side, locking front knee stiffly, or lifting head early before contact."
+
+  cut:
+    ideal_delivery: "Short and wide outside off stump"
+    key_attributes: [footwork_stride, balance_alignment, backlift_bat_path, body_rotation, head_stability]
+    good_2:
+      head_stability: "Head stays balanced over back hip/foot without pulling backward off balance; eyes track ball late."
+      footwork_stride: "Crisp back-and-across movement (back foot toward off stump) creating room to free the arms."
+      balance_alignment: "Weight anchored solidly on back foot; athletic bent knee allowing controlled downward strike."
+      backlift_bat_path: "High hands cut slightly downward/horizontally on top of the bounce, rolling wrists to keep ball down."
+      body_rotation: "Clean upper-body coil and fast hip/shoulder unwind generating bat speed through point."
+    acceptable_1:
+      summary: "Slightly cramped width or marginally late weight shift, but hands still get above the ball for reasonable control."
+    poor_0:
+      summary: "Cutting a ball too close to off stump without room, waving bat upward under the ball (high catch risk), or falling backward onto heels."
+
+  pull:
+    ideal_delivery: "Short-pitched delivery between waist and chest height on stumps or leg side"
+    key_attributes: [head_stability, footwork_stride, balance_alignment, body_rotation, backlift_bat_path]
+    good_2:
+      head_stability: "Head stays still and forward/level (not flinching backward), eyes fixed on ball onto the bat."
+      footwork_stride: "Decisive transfer back-and-across or controlled front-foot press creating stable pivot base."
+      balance_alignment: "Strong rotational axis over planted leg; batter stays in control rather than stumbling backward."
+      backlift_bat_path: "Hands start above the ball and swing horizontally/slightly downward across the line with rolling wrists."
+      body_rotation: "Explosive, sequential hip-then-shoulder rotation into the leg side."
+    acceptable_1:
+      summary: "Slightly rushed pickup or mildly upward bat plane against pace, while maintaining head focus and reasonable pivot balance."
+    poor_0:
+      summary: "Head jerking away/eyes off ball, falling onto heels/back, swinging blindly upward beneath the ball (top-edge risk), or pulling a full delivery."
+
+  defensive:
+    ideal_delivery: "Good-length or threatening delivery on/around the stumps"
+    key_attributes: [head_stability, footwork_stride, balance_alignment, backlift_bat_path, body_rotation]
+    good_2:
+      head_stability: "Head directly over the point of contact, eyes level right behind the line of the ball."
+      footwork_stride: "Decisive forward stride to smother movement or crisp back-foot alignment behind the line; bat and pad close together (no big gate)."
+      balance_alignment: "Composed, soft knees, zero lunging or stumbling."
+      backlift_bat_path: "Soft hands, bat angled slightly downward under the eyes, deadening pace directly into the ground."
+      body_rotation: "Side-on disciplined shoulder line; no unnecessary follow-through or hard push."
+    acceptable_1:
+      summary: "Slightly hard hands, small bat-pad gap, or mildly tentative stride, but bat still meets ball straight and safely."
+    poor_0:
+      summary: "Prodding stiffly away from body with big bat-pad gap, angled bat face poking outside off, head falling away, or pushing hard at a moving ball."
+
+  flick:
+    ideal_delivery: "Full or good-length delivery on middle/leg stump or pads"
+    key_attributes: [balance_alignment, head_stability, footwork_stride, backlift_bat_path, body_rotation]
+    good_2:
+      head_stability: "Head stays still over front leg (does not fall across to off-side exposing pads/LBW)."
+      footwork_stride: "Front foot moves straight down/slightly toward mid-on, keeping hips open enough for clean bat path."
+      balance_alignment: "Weight balanced through front leg with controlled posture."
+      backlift_bat_path: "Bat comes down straight first and closes face smoothly late through wrists to direct ball into leg side."
+      body_rotation: "Smooth controlled hip rotation matching leg-side target without throwing head off line."
+    acceptable_1:
+      summary: "Slightly early bat-face closing or minor off-side head lean while still keeping ball grounded and controlled."
+    poor_0:
+      summary: "Closing bat face violently across the line early (leading-edge risk), falling head-first to off-side, or playing wildly off balance around front pad."
+
+  other:
+    note: "Sweeps, reverse sweeps, scoops/ramps, upper-cuts, or unclassifiable improvisations. Grade overall technique on head stability, balance, alignment to delivery, and control of bat plane."
+
+contact_decision_tree:
+  - step: 1
+    question: "Can you clearly see whether the bat touches the ball and how it deflects?"
+    no: "unknown"
+  - step: 2
+    question: "Did the bat make physical contact with the ball?"
+    no: "miss"
+  - step: 3
+    question: "Did the ball strike the thin/thick outer, inner, top, or bottom EDGE of the blade?"
+    yes: "edge"
+  - step: 4
+    question: "Did the ball strike the middle of the bat face cleanly with intended direction and control?"
+    yes: "clean"
+    no: "miscued"

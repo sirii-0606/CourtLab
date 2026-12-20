@@ -4,7 +4,7 @@
   "outputDirectory": "web",
   "functions": {
     "api/proxy.js": {
-      "includeFiles": "{artifacts/v4.2/**,data/testing/**}"
+      "includeFiles": "{artifacts/cricket-pilot/**}"
     }
   },
   "rewrites": [

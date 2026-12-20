@@ -1,0 +1,264 @@
+{
+  "purpose": "Stage 2/3 real-footage research development & sealed holdout dataset (AI double-reviewed consensus; pending human verification).",
+  "pilot_consensus_added": 21,
+  "stage2_consensus_added": 79,
+  "excluded_count": 45,
+  "excluded": [
+    {
+      "action_id": "S2T_CDV034",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2T_CDV039",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV041",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV043",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV049",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV051",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV060",
+      "reason": "delivery_visibility_rejected"
+    },
+    {
+      "action_id": "S2T_CDV064",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV076",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV077",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV080",
+      "reason": "grade_disagreement_1_vs_0"
+    },
+    {
+      "action_id": "S2T_CDV082",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV095",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV100",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV108",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV136",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV137",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV138",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV142",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV159",
+      "reason": "unknown_grade"
+    },
+    {
+      "action_id": "S2T_CDV160",
+      "reason": "delivery_visibility_rejected"
+    },
+    {
+      "action_id": "S2T_CDV194",
+      "reason": "delivery_visibility_rejected"
+    },
+    {
+      "action_id": "S2T_CDV197",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2T_CDV209",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2T_CDV213",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2T_CDV242",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_CDV178",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_CDV253",
+      "reason": "disjoint_contact_intervals_gap_120ms"
+    },
+    {
+      "action_id": "S2_CDV256",
+      "reason": "grade_disagreement_0_vs_2"
+    },
+    {
+      "action_id": "S2_IPL1186",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_IPL1189",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_IPL1231",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_IPL1232",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_IPL730",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_IPL786",
+      "reason": "grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_IPL794",
+      "reason": "grade_disagreement_2_vs_1"
+    },
+    {
+      "action_id": "S2_IPL944",
+      "reason": "grade_disagreement_2_vs_1"
+    },
+    {
+      "action_id": "BS_0030",
+      "reason": "pilot:fps_below_25_24.02"
+    },
+    {
+      "action_id": "BS_0190",
+      "reason": "pilot:grade_disagreement_0_vs_1"
+    },
+    {
+      "action_id": "BS_0323",
+      "reason": "pilot:grade_disagreement_1_vs_2"
+    },
+    {
+      "action_id": "S2_CDV169",
+      "reason": "session_bridge_pruned_CS_1385700_CS_30a45b23"
+    },
+    {
+      "action_id": "S2_CDV173",
+      "reason": "session_bridge_pruned_CS_1385700_CS_30a45b23"
+    },
+    {
+      "action_id": "S2_CDV176",
+      "reason": "session_bridge_pruned_CS_1385700_CS_30a45b23"
+    },
+    {
+      "action_id": "S2T_CDV217",
+      "reason": "session_bridge_pruned_CS_1502048_CS_1777c020"
+    },
+    {
+      "action_id": "S2T_CDV218",
+      "reason": "session_bridge_pruned_CS_1502048_CS_1777c020"
+    }
+  ],
+  "splits": {
+    "train": {
+      "actions": 64,
+      "players": 11,
+      "sessions": 29,
+      "grades": {
+        "2": 50,
+        "0": 7,
+        "1": 7
+      },
+      "shots": {
+        "cut": 5,
+        "flick": 6,
+        "defensive": 13,
+        "other": 14,
+        "straight_drive": 5,
+        "cover_drive": 14,
+        "pull": 7
+      },
+      "contacts": {
+        "clean": 54,
+        "unknown": 4,
+        "miss": 4,
+        "miscued": 1,
+        "edge": 1
+      }
+    },
+    "validation": {
+      "actions": 16,
+      "players": 11,
+      "sessions": 2,
+      "grades": {
+        "1": 2,
+        "2": 10,
+        "0": 4
+      },
+      "shots": {
+        "other": 4,
+        "cover_drive": 4,
+        "flick": 2,
+        "straight_drive": 2,
+        "pull": 2,
+        "defensive": 2
+      },
+      "contacts": {
+        "clean": 11,
+        "unknown": 3,
+        "miss": 2
+      }
+    },
+    "test": {
+      "actions": 15,
+      "players": 10,
+      "sessions": 2,
+      "grades": {
+        "2": 11,
+        "0": 4
+      },
+      "shots": {
+        "straight_drive": 2,
+        "defensive": 1,
+        "other": 5,
+        "cover_drive": 3,
+        "pull": 3,
+        "flick": 1
+      },
+      "contacts": {
+        "clean": 11,
+        "miscued": 1,
+        "miss": 3
+      }
+    }
+  },
+  "readiness_blockers": [],
+  "training_ready": true,
+  "cross_partition_duplicate_or_mirror_flags": []
+}

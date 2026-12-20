@@ -1,0 +1,20 @@
+{
+  "train": {
+    "actions": 92,
+    "players": 14,
+    "sessions": 41,
+    "videos": 92
+  },
+  "validation": {
+    "actions": 14,
+    "players": 3,
+    "sessions": 8,
+    "videos": 14
+  },
+  "test": {
+    "actions": 60,
+    "players": 1,
+    "sessions": 1,
+    "videos": 60
+  }
+}

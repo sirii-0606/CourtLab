@@ -3,166 +3,579 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Court Lab · AI Explainability & Shot Analytics</title>
+  <title>PitchLab · Pre-Contact Batting Prediction &amp; Video Analysis</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Crect width='40' height='40' rx='12' fill='%2300634e'/%3E%3Ccircle cx='21' cy='20' r='11' fill='%23c4fa79'/%3E%3Cpath d='M14 9Q25 19 27 31M18 8Q29 18 31 29' stroke='%2300634e' stroke-width='1.7'/%3E%3Cpath d='M5 13h6M3 18h5M5 23h3' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <div>Court Lab<small>SAM 3D · DINOv3 Telemetry</small></div>
+  <header class="site-bar">
+    <div class="site-inner">
+      <a class="brand" href="#analyze" aria-label="PitchLab home">
+        <svg viewBox="0 0 40 40" width="37" height="37" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#00634e"/>
+          <circle cx="21" cy="20" r="11" fill="#c4fa79"/>
+          <path d="M14 9Q25 19 27 31M18 8Q29 18 31 29" stroke="#00634e" stroke-width="1.7"/>
+          <path d="M5 13h6M3 18h5M5 23h3" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>Pitch<span>Lab</span>
+      </a>
+      <nav aria-label="Workspace">
+        <button class="nav active" data-page="analyze" aria-current="page"><i data-icon="play"></i>Analysis</button>
+        <button class="nav" data-page="evaluation"><i data-icon="chart"></i>Benchmarks</button>
+        <button class="nav" data-page="annotate"><i data-icon="edit"></i>Annotation</button>
+      </nav>
+      <div class="bar-end">
+        <span id="runtime-badge" class="runtime-pill">Connecting…</span>
+        <button class="icon-button" id="help" aria-label="Recording guide" title="Recording guide"><i data-icon="help"></i></button>
+      </div>
     </div>
-    <nav aria-label="Dashboard sections">
-      <button class="nav active" data-page="evaluation" aria-current="page"><span aria-hidden="true">▦</span> Held-out results</button>
-      <button class="nav" data-page="placement"><span aria-hidden="true">⊕</span> Test a new clip</button>
-    </nav>
-    <div class="sidebar-legend">
-      <div class="sidebar-title">Model Provenance</div>
-      <div class="model-chip"><span class="dot cyan"></span>SAM 3D Body (MHR70 + Mesh)</div>
-      <div class="model-chip"><span class="dot violet"></span>DINOv3 (Mid-Spatial + CLS)</div>
-      <div class="model-chip"><span class="dot emerald"></span>128D NumPy Cosine Metric</div>
-    </div>
-    <div class="local" id="runtime-badge"><span aria-hidden="true"></span>Local runtime · Zero fabrication</div>
-  </aside>
-
+  </header>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="icon-button" aria-label="Close"><i data-icon="close"></i></button></form>
+    <h2 id="guide-title">Recording guide</h2>
+    <ol>
+      <li><b>Frame one delivery.</b> Keep the helmet, feet, ball and full bat visible. Record from a steady position with good lighting.</li>
+      <li><b>Leave time before contact.</b> Include at least a second of the setup and swing. A short follow-through helps locate impact.</li>
+      <li><b>Pair angles carefully.</b> Use the same delivery. The offset is added to the side camera clock. If impact appears at 900 ms in front and 800 ms on the side, enter +100 ms.</li>
+      <li><b>Impact is automatic.</b> Use one delivery per clip with the batter and bat clearly visible.</li>
+    </ol>
+    <p>MP4, MOV, AVI, MKV or WebM · Up to 200 MiB per video. Browser previews depend on codec support.</p>
+  </dialog>
   <main>
-    <header class="top">
-      <span id="breadcrumb">Held-out results</span>
-      <span class="top-meta">SAM 3D Body + DINOv3 Explainability Platform</span>
-    </header>
-
-    <section class="page" id="evaluation">
+    <span id="breadcrumb" hidden></span>
+    <!-- PAGE 1: MULTI-HORIZON HELD-OUT EVALUATION & ABLATIONS -->
+    <section class="page" id="evaluation" hidden>
       <header class="page-head">
         <div>
-          <h1>Held-out evaluation</h1>
-          <p id="test-set-summary">Explore the clips scored against the training set.</p>
+          <h1>Model benchmarks</h1>
+          <p id="eval-summary-line">Player-disjoint pre-contact predictions evaluated strictly before bat-ball contact.</p>
         </div>
-        <div class="page-actions">
-          <a class="secondary" id="test-manifest" download="test.jsonl" hidden>Test manifest</a>
-          <a class="secondary" id="download-report" download="evaluation.json" hidden>Download results</a>
-          <button class="primary" id="batch" aria-describedby="rerun-help" disabled>Rerun test set</button>
+        <div class="actions-row">
+          <div class="horizon-tabs" id="horizon-tabs" role="tablist" aria-label="Pre-contact prediction horizon"></div>
+          <a class="btn secondary" id="dl-manifest" href="/downloads/test.jsonl" download="test.jsonl">Test manifest</a>
+          <a class="btn secondary" id="dl-eval" href="/downloads/evaluation.json" download="evaluation.json">Evaluation JSON</a>
         </div>
       </header>
-      <p id="rerun-help" hidden></p>
-      <p class="message" id="batch-status" role="status" hidden></p>
 
-      <section class="panel live-analysis" id="batch-analysis" hidden aria-labelledby="batch-analysis-title">
-        <div>
-          <h2 id="batch-analysis-title">Live video analysis</h2>
-          <p id="batch-clip"></p>
-          <p id="batch-stage" role="status"></p>
-          <progress id="batch-progress" hidden aria-label="SAM pose inference progress"></progress>
-          <p id="batch-frame"></p>
-        </div>
-        <img id="batch-image" alt="SAM 3D pose overlay from the current test clip" hidden>
-      </section>
+      <p class="banner" id="eval-banner" role="status" hidden></p>
 
-      <div class="metrics" id="metrics" aria-label="Evaluation totals"></div>
+      <div class="kpi-grid" id="kpi-grid" aria-label="Primary metrics at selected horizon"></div>
 
-      <div class="workspace">
-        <article class="panel map-panel">
+      <div class="two-col">
+        <article class="panel">
           <header>
             <div>
-              <h2>128D Embedding Projection (UMAP 2D)</h2>
-              <p>Visualization only — scoring &amp; OOD use exact 128D cosines. Click a point to inspect.</p>
+              <h2>Performance vs Lead Time</h2>
+              <p>Technique, contact and shot classification at each forecast horizon</p>
             </div>
-            <a href="/media/map" id="saved-map" target="_blank" rel="noopener">Saved map</a>
+            <span class="mono tag" id="model-tag">—</span>
           </header>
-          <div class="plot" id="plot"><canvas id="map" tabindex="0" aria-label="UMAP plot. Use the clip table to select points with the keyboard."></canvas></div>
-          <div class="legend" id="legend"></div>
+          <div class="chart-box">
+            <canvas id="horizon-chart" aria-label="Macro F1 across pre-contact horizons"></canvas>
+          </div>
         </article>
-        <article class="panel detail" id="detail" aria-live="polite">
-          <h2>Clip summary</h2>
-          <p>Select a clip from the map or table.</p>
+
+        <article class="panel">
+          <header>
+            <div>
+              <h2>Movement similarity</h2>
+              <p>Visualization only — scoring &amp; OOD use exact 128D cosines. Click any dot to inspect.</p>
+            </div>
+          </header>
+          <div class="chart-box" id="umap-wrap">
+            <canvas id="umap-canvas" tabindex="0" aria-label="Interactive pre-contact UMAP plot"></canvas>
+          </div>
+          <div class="legend-row" id="umap-legend"></div>
         </article>
       </div>
 
-      <section class="studio-host" id="eval-studio" aria-label="AI Explainability Studio"></section>
-
-      <section class="panel clips-panel" aria-labelledby="clips-title">
+      <article class="panel" id="confusion-panel">
         <header>
-          <div><h2 id="clips-title">Test clips</h2><p id="matching"></p></div>
+          <div>
+            <h2>Ordinal Confusion &amp; Abstentions</h2>
+            <p id="confusion-sub">3-class execution grade confusion (Poor / Acceptable / Good) and explicit abstention list at the selected cutoff</p>
+          </div>
+          <span class="mono tag" id="good-vs-poor-disclosure">—</span>
+        </header>
+        <div class="two-col pad">
+          <div>
+            <h3 style="margin:0 0 8px;font-size:0.9rem">Technique Confusion Matrix (Truth × Predicted)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Truth \ Pred</th><th class="num">Poor (0)</th><th class="num">Acceptable (1)</th><th class="num">Good (2)</th></tr>
+                </thead>
+                <tbody id="confusion-table"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px;font-size:0.9rem">Abstained / Withheld Actions (<span id="abstention-count">0</span>)</h3>
+            <ul class="cue-list" id="abstentions-list"></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" id="movement-panel" hidden>
+        <header>
+          <div>
+            <h2>Within-Batter Movement Deviations vs. Execution Grade</h2>
+            <p id="movement-summary-note">Observational associations separating each batter’s baseline from per-delivery deviations. Unusual stances carry no penalty.</p>
+          </div>
+          <a class="btn secondary" href="/downloads/movement_analysis.json" download="movement_analysis.json">Movement JSON</a>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Movement Feature</th>
+                <th class="num">Shared Spearman ρ (95% CI)</th>
+                <th class="num">LOBO Range</th>
+                <th>Cross-Session</th>
+                <th class="num">Exceptions</th>
+              </tr>
+            </thead>
+            <tbody id="movement-rows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel" id="ablation-panel">
+        <header>
+          <div>
+            <h2>Model comparison</h2>
+            <p>Player-disjoint comparison isolating temporal modeling, SAM 3D pose, bat/ball tracking, and standalone DINOv3</p>
+          </div>
+          <a class="btn secondary" href="/downloads/ablations.json" download="ablations.json">Ablations JSON</a>
+        </header>
+        <div id="dino-comparison" class="dino-controls" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Experiment</th>
+                <th>Description</th>
+                <th>Encoder</th>
+                <th>DINOv3</th>
+                <th class="num" title="Technique Macro F1 at 500 ms pre-contact">Tech 500ms</th>
+                <th class="num" title="Technique Macro F1 at 300 ms pre-contact">Tech 300ms</th>
+                <th class="num" title="Technique Macro F1 at 200 ms pre-contact">Tech 200ms</th>
+                <th class="num" title="Technique Macro F1 at 100 ms pre-contact">Tech 100ms</th>
+                <th class="num" title="Contact Macro F1 at 200 ms pre-contact">Contact 200ms</th>
+              </tr>
+            </thead>
+            <tbody id="ablation-rows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <header>
+          <div>
+            <h2>Held-Out Batting Actions</h2>
+            <p id="action-count">Select any batting action to open synchronized Front + Side pre-contact video analysis.</p>
+          </div>
           <div class="filters">
-            <input id="search" type="search" placeholder="Search clips" aria-label="Search clips">
-            <select id="filter" aria-label="Filter by assigned region">
-              <option value="">All regions</option>
-              <option value="GOOD_SHOT">Good shot</option>
-              <option value="NOT_GOOD_SHOT">Not good shot</option>
+            <input id="search-actions" type="search" placeholder="Search action, player, shot…" aria-label="Search actions">
+            <select id="filter-verdict" aria-label="Filter by predicted verdict">
+              <option value="">All verdicts</option>
+              <option value="GOOD_TECHNIQUE">Good technique</option>
+              <option value="ACCEPTABLE_TECHNIQUE">Acceptable technique</option>
+              <option value="POOR_TECHNIQUE">Poor technique</option>
               <option value="OUT_OF_DISTRIBUTION">Out of distribution</option>
-              <option value="extraction_failure">No placement</option>
+              <option value="INSUFFICIENT_EVIDENCE">Insufficient evidence</option>
             </select>
           </div>
         </header>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Clip</th><th>Review</th><th>Assigned region</th><th>UMAP coordinates</th></tr></thead>
-            <tbody id="rows"></tbody>
+            <thead>
+              <tr>
+                <th>Action ID</th>
+                <th>Player</th>
+                <th>Shot</th>
+                <th>Ground Truth (Tech / Contact)</th>
+                <th>Pre-Contact Verdict</th>
+                <th class="num">Technique score</th>
+                <th class="num">Clean Contact P</th>
+              </tr>
+            </thead>
+            <tbody id="action-rows"></tbody>
           </table>
         </div>
-        <footer class="pager">
-          <button class="secondary" id="prev">Previous</button>
-          <span id="page-number"></span>
-          <button class="secondary" id="next">Next</button>
-        </footer>
-      </section>
+      </article>
+
+      <!-- MOUNTED VIDEO ANALYSIS STUDIO FOR SELECTED HELD-OUT ACTION -->
+      <section class="studio-host" id="eval-studio" aria-label="Pre-Contact Video Analysis Studio"></section>
     </section>
 
-    <section class="page" id="placement" hidden>
+    <!-- PAGE 2: UPLOAD & ANALYZE NEW CRICKET VIDEO -->
+    <section class="page" id="analyze">
+      <header class="cover">
+        <div class="eyebrow"><i data-icon="pulse"></i>Pre-contact analysis</div>
+        <h1>Batting studio</h1>
+        <p>Upload a swing for a technique forecast, a replay check and a comparison with the batter’s usual movement.</p>
+        <div class="cover-actions">
+          <button class="btn example" id="open-example" disabled><i data-icon="play"></i>View sample analysis</button>
+          <span class="cover-note">Forecast only · t &lt; t<sub>contact</sub></span>
+        </div>
+      </header>
+      <div class="upload-grid">
+        <form class="panel upload-form" id="analyze-form">
+          <div class="section-heading"><h2>New analysis</h2><button type="button" class="text-link" id="guide-link"><i data-icon="book"></i>Recording guide</button></div>
+          <div class="drop-pair">
+            <div class="clip-slot">
+              <label class="dropzone" id="drop-side">
+                <span class="drop-icon"><i data-icon="upload"></i></span>
+                <strong id="side-filename">Upload batting video</strong>
+                <span class="drop-hint">Drag here or <u>browse files</u></span>
+                <input type="file" id="side-file" accept="video/*,.mp4,.mov,.avi,.mkv,.webm">
+              </label>
+              <video id="side-preview" muted controls playsinline hidden aria-label="Side clip preview"></video>
+              <div class="clip-tools" hidden><button type="button" data-remove="side">Remove</button></div>
+            </div>
+            <div class="clip-slot">
+              <label class="dropzone" id="drop-front">
+                <span class="drop-icon"><i data-icon="camera"></i></span>
+                <strong id="front-filename">Add front view</strong>
+                <span class="drop-hint">Optional second angle</span>
+                <input type="file" id="front-file" accept="video/*,.mp4,.mov,.avi,.mkv,.webm">
+              </label>
+              <video id="front-preview" muted controls playsinline hidden aria-label="Front clip preview"></video>
+              <div class="clip-tools" hidden><button type="button" data-remove="front">Remove</button></div>
+            </div>
+          </div>
+          <div class="file-note">MP4, MOV, AVI, MKV or WebM · 200 MiB max per clip · Either view works alone</div>
+          <details class="adv-details">
+            <summary><i data-icon="tune"></i>Batter ID &amp; optional details <span id="time-mode">Auto impact</span><i data-icon="down"></i></summary>
+            <div class="form-fields">
+              <label>Batter ID (optional)<input id="input-player" maxlength="40" placeholder="Reuse for this batter only" autocomplete="off"></label>
+              <label>Clip name<input type="text" id="input-name" placeholder="Use filename" maxlength="100"></label>
+              <label>Batter handedness<select id="input-handedness">
+                <option value="unknown">Unknown</option><option value="right">Right-handed</option><option value="left">Left-handed</option>
+              </select></label>
+              <label>Side offset for paired views (ms)<input type="number" id="input-offset" value="0" step="any"></label>
+            </div>
+          </details>
+          <button type="submit" class="btn primary" id="analyze-submit" disabled>Analyze shot <i data-icon="arrow"></i></button>
+          <progress id="job-progress" max="100" value="0" hidden></progress>
+          <span id="upload-status" role="status"></span>
+        </form>
+        <aside class="library">
+          <article class="panel recent">
+            <div class="section-heading"><h2>Recent analyses <span id="saved-jobs-count"></span></h2>
+              <button id="refresh-jobs" class="icon-button" title="Refresh analyses" aria-label="Refresh analyses"><i data-icon="refresh"></i></button>
+            </div>
+            <div id="saved-jobs-rows"></div>
+          </article>
+          <article class="panel signals">
+            <h2>What you’ll see</h2>
+            <div><i data-icon="pose"></i><span><b>Body mechanics</b>Head movement, stride and balance</span></div>
+            <div><i data-icon="track"></i><span><b>Bat &amp; ball tracking</b>Swing angle and ball trajectory</span></div>
+            <div><i data-icon="layers"></i><span><b>Visual features</b>DINOv3 patch maps on enabled models</span></div>
+          </article>
+        </aside>
+      </div>
+      <section class="studio-host" id="upload-studio" aria-label="Clip analysis" tabindex="-1"></section>
+    </section>
+
+    <!-- PAGE 3: MANUAL ANNOTATION STUDIO -->
+    <section class="page" id="annotate" hidden>
       <header class="page-head">
         <div>
-          <h1>Test a new clip</h1>
-          <p>Run SAM 3D Body + DINOv3 extraction, placement, and frame-by-frame visual telemetry on an MP4.</p>
+          <h1>Manual Annotation Studio</h1>
+          <p id="ann-subtitle">Mark nullable batting phase timestamps, contact time, technique rubric, and delivery context with strict pre-contact discipline.</p>
+        </div>
+        <div class="actions-row">
+          <form class="ann-manifest-form" id="ann-manifest-form">
+            <input type="text" id="ann-manifest-input" placeholder="Workspace manifest (.jsonl) or leave default" aria-label="Workspace manifest path">
+            <button type="submit" class="btn secondary" id="ann-load-manifest">Load Manifest</button>
+          </form>
+          <span class="mono tag" id="ann-agreement-summary" title="Multi-reviewer inter-rater agreement">Agreement: —</span>
         </div>
       </header>
 
-      <section class="panel live-analysis" id="live-analysis" hidden aria-labelledby="live-title">
-        <div>
-          <h2 id="live-title">Live video analysis</h2>
-          <p id="live-clip"></p>
-          <p id="live-stage" role="status"></p>
-          <progress id="live-progress" hidden aria-label="SAM pose inference progress"></progress>
-          <p id="live-frame"></p>
+      <p class="banner" id="ann-banner" role="status" hidden></p>
+
+      <div class="ann-progress-card panel">
+        <div class="ann-progress-head">
+          <div>
+            <strong id="ann-progress-text">0 / 0 clips approved</strong>
+            <span class="muted-note mono" id="ann-progress-detail">Pending: 0 · Unreviewed: 0</span>
+          </div>
+          <div class="ann-filter-row">
+            <label class="toggle" style="margin-right:6px" title="Hide prior grades, rationales, and match outcomes so independent reviewers score blindly">
+              <input type="checkbox" id="ann-blind-mode">Blinded pilot mode
+            </label>
+            <div class="horizon-tabs" id="ann-filter-tabs" role="tablist" aria-label="Filter annotation queue">
+              <button type="button" class="horizon-btn active" data-ann-filter="all">All</button>
+              <button type="button" class="horizon-btn" data-ann-filter="draft">AI drafts</button>
+              <button type="button" class="horizon-btn" data-ann-filter="pending">Pending</button>
+              <button type="button" class="horizon-btn" data-ann-filter="approved">Approved</button>
+            </div>
+            <input type="search" id="ann-search" placeholder="Filter action / player…" aria-label="Search annotation queue">
+          </div>
         </div>
-        <img id="live-image" alt="SAM 3D pose overlay from the current video" hidden>
-      </section>
-
-      <p class="message" id="heldout-progress" role="status" hidden></p>
-
-      <div class="upload-layout">
-        <form class="panel upload-panel" id="upload">
-          <h2>Upload your clip</h2>
-          <p>Choose an MP4 up to 200 MiB trimmed to one stroke with the hitter visible from preparation through follow-through.</p>
-          <label class="drop" id="drop">
-            <span class="upload-symbol" aria-hidden="true">+</span>
-            <strong id="filename">Choose an MP4</strong>
-            <span>or drop it here</span>
-            <input type="file" id="file" accept="video/mp4,.mp4">
-          </label>
-          <video id="preview" controls playsinline hidden></video>
-          <button class="primary" id="submit" disabled>Analyze &amp; explain clip</button>
-          <p class="message" id="job-status" role="status" hidden></p>
-        </form>
-        <article class="panel placement-result" id="placement-result" aria-live="polite">
-          <h2>Placement result</h2>
-          <p>The prediction, rationale, and UMAP embedding plot will appear here after analysis.</p>
-        </article>
+        <progress id="ann-progress-bar" max="100" value="0"></progress>
+        <details id="ann-pilot-report-box" style="margin-top:10px">
+          <summary style="cursor:pointer;font-size:0.86rem;font-weight:600">Stage 1 Pilot Reliability Gates &amp; Disagreement Table (<span id="ann-disagreement-count">0</span>)</summary>
+          <div id="ann-pilot-gates" class="pill-row" style="margin:8px 0"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Reviewers</th>
+                  <th>Technique</th>
+                  <th>Contact</th>
+                  <th>Shot</th>
+                  <th class="num">|Δ Contact|</th>
+                  <th>Fields</th>
+                </tr>
+              </thead>
+              <tbody id="ann-disagreement-rows"></tbody>
+            </table>
+          </div>
+        </details>
       </div>
 
-      <section class="studio-host" id="place-studio" aria-label="Uploaded Clip Explainability Studio"></section>
+      <div class="ann-layout">
+        <!-- LEFT RAIL: CLICKABLE CLIP QUEUE -->
+        <aside class="panel ann-queue-panel">
+          <header>
+            <div>
+              <h2>Clip Queue</h2>
+              <p id="ann-queue-count">Loading clips…</p>
+            </div>
+          </header>
+          <div class="ann-queue-list" id="ann-queue-list" role="listbox" aria-label="Clips to annotate"></div>
+        </aside>
 
-      <section class="panel clips-panel" aria-labelledby="uploads-title">
-        <header>
-          <div><h2 id="uploads-title">Saved uploads</h2><p id="upload-count">Reopen a local clip, prediction, and visual telemetry.</p></div>
-          <div class="filters"><input type="search" id="upload-search" placeholder="Search saved uploads" aria-label="Search saved uploads"></div>
-        </header>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Clip</th><th>Result</th></tr></thead>
-            <tbody id="uploads"></tbody>
-          </table>
+        <!-- RIGHT WORKSPACE: SYNCHRONIZED VIDEO + EVENTS + RUBRIC FORM -->
+        <div class="ann-workspace">
+          <article class="panel" id="ann-player-panel">
+            <header>
+              <div>
+                <h2 id="ann-clip-title">Select a clip from the queue</h2>
+                <p id="ann-clip-meta">Front + Side synchronized playback · Space Play/Pause · ←/→ Frame Step · C Mark Contact · Ctrl+Enter Save &amp; Next</p>
+              </div>
+              <span class="mono tag" id="ann-time-readout">0 ms / 0 ms</span>
+            </header>
+
+            <div class="dual-stage" id="ann-video-stage">
+              <div class="cam-card ann-cam-card" id="ann-front-card">
+                <video id="ann-video-front" preload="metadata" playsinline muted></video>
+                <span class="cam-tag">FRONT-ON VIEW</span>
+              </div>
+              <div class="cam-card ann-cam-card" id="ann-side-card">
+                <video id="ann-video-side" preload="metadata" playsinline muted></video>
+                <span class="cam-tag">SIDE-ON VIEW</span>
+              </div>
+            </div>
+
+            <div class="scrubber-bar ann-controls">
+              <button type="button" class="btn primary" id="ann-play-btn" title="Play / Pause (Space)">Play</button>
+              <button type="button" class="btn secondary" id="ann-step-back" title="Step back 1 frame (ArrowLeft)">◀ -1f</button>
+              <input type="range" id="ann-scrubber" min="0" max="1000" value="0" step="1" aria-label="Synchronized video scrubber">
+              <button type="button" class="btn secondary" id="ann-step-fwd" title="Step forward 1 frame (ArrowRight)">+1f ▶</button>
+              <div class="horizon-tabs" id="ann-speed-controls" role="group" aria-label="Playback speed">
+                <button type="button" class="horizon-btn" data-speed="0.25">0.25x</button>
+                <button type="button" class="horizon-btn active" data-speed="0.5">0.5x</button>
+                <button type="button" class="horizon-btn" data-speed="1">1x</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" id="ann-events-panel">
+            <header>
+              <div>
+                <h2>Temporal Phase Events (Nullable ms)</h2>
+                <p>Capture current video timestamp with one click. Click any timestamp chip to seek; click × to clear to null.</p>
+              </div>
+              <button type="button" class="btn contact-btn" id="ann-mark-contact" title="Shortcut: C">
+                ★ Mark Bat-Ball Contact <kbd>C</kbd>
+              </button>
+            </header>
+            <div class="pad">
+              <div class="ann-events-grid" id="ann-events-grid"></div>
+              <div class="ann-form-grid" style="margin-top:10px">
+                <label>Earliest Plausible Contact (ms)
+                  <input type="number" step="1" min="0" id="ann-contact-earliest" placeholder="e.g. 980">
+                </label>
+                <label>Latest Plausible Contact (ms)
+                  <input type="number" step="1" min="0" id="ann-contact-latest" placeholder="e.g. 1020">
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div>
+                <h2>Coach Rubric &amp; Delivery Labels</h2>
+                <p>Separate technique, contact, shot family, and delivery heads. Leave uncertain labels as Unknown (masked in training loss).</p>
+              </div>
+              <span class="mono tag" id="ann-status-badge">—</span>
+            </header>
+
+            <form class="pad ann-form" id="ann-form">
+              <div class="ann-form-grid">
+                <label>Technique Quality (Overall)
+                  <select id="ann-technique-overall" name="technique_overall">
+                    <option value="unknown">Unknown</option>
+                    <option value="0">0 — Poor</option>
+                    <option value="1">1 — Acceptable</option>
+                    <option value="2">2 — Good</option>
+                  </select>
+                </label>
+
+                <label>Contact Success
+                  <select id="ann-contact-class" name="contact_class">
+                    <option value="unknown">Unknown</option>
+                    <option value="clean">Clean</option>
+                    <option value="edge">Edge</option>
+                    <option value="miscued">Miscued</option>
+                    <option value="miss">Miss</option>
+                  </select>
+                </label>
+
+                <label>Shot Type
+                  <select id="ann-shot-type" name="shot_type">
+                    <option value="other">Other</option>
+                    <option value="cover_drive">Cover Drive</option>
+                    <option value="straight_drive">Straight Drive</option>
+                    <option value="cut">Cut</option>
+                    <option value="pull">Pull</option>
+                    <option value="defensive">Defensive</option>
+                    <option value="flick">Flick</option>
+                  </select>
+                </label>
+
+                <label>Outcome (Optional)
+                  <select id="ann-outcome-class" name="outcome_class">
+                    <option value="other_unknown">Other / Unknown</option>
+                    <option value="dot">Dot</option>
+                    <option value="1_3">1–3 Runs</option>
+                    <option value="four">Four</option>
+                    <option value="six">Six</option>
+                    <option value="wicket">Wicket</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="ann-subsection">
+                <h3>5 Technique Rubric Attributes</h3>
+                <div class="ann-attr-grid">
+                  <label>Head Stability
+                    <select id="ann-attr-head_stability" data-attr="head_stability">
+                      <option value="unknown">Unknown</option>
+                      <option value="0">0 — Poor</option>
+                      <option value="1">1 — Acceptable</option>
+                      <option value="2">2 — Good</option>
+                    </select>
+                  </label>
+                  <label>Footwork &amp; Stride
+                    <select id="ann-attr-footwork_stride" data-attr="footwork_stride">
+                      <option value="unknown">Unknown</option>
+                      <option value="0">0 — Poor</option>
+                      <option value="1">1 — Acceptable</option>
+                      <option value="2">2 — Good</option>
+                    </select>
+                  </label>
+                  <label>Balance &amp; Alignment
+                    <select id="ann-attr-balance_alignment" data-attr="balance_alignment">
+                      <option value="unknown">Unknown</option>
+                      <option value="0">0 — Poor</option>
+                      <option value="1">1 — Acceptable</option>
+                      <option value="2">2 — Good</option>
+                    </select>
+                  </label>
+                  <label>Backlift &amp; Bat Path
+                    <select id="ann-attr-backlift_bat_path" data-attr="backlift_bat_path">
+                      <option value="unknown">Unknown</option>
+                      <option value="0">0 — Poor</option>
+                      <option value="1">1 — Acceptable</option>
+                      <option value="2">2 — Good</option>
+                    </select>
+                  </label>
+                  <label>Body Rotation
+                    <select id="ann-attr-body_rotation" data-attr="body_rotation">
+                      <option value="unknown">Unknown</option>
+                      <option value="0">0 — Poor</option>
+                      <option value="1">1 — Acceptable</option>
+                      <option value="2">2 — Good</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="ann-subsection">
+                <h3>Delivery Context &amp; Review Metadata</h3>
+                <div class="ann-form-grid">
+                  <label>Line
+                    <select id="ann-delivery-line" name="delivery_line">
+                      <option value="unknown">Unknown</option>
+                      <option value="outside_off">Outside Off</option>
+                      <option value="off_stump">Off Stump</option>
+                      <option value="middle">Middle</option>
+                      <option value="leg_stump">Leg Stump</option>
+                      <option value="down_leg">Down Leg</option>
+                    </select>
+                  </label>
+                  <label>Length
+                    <select id="ann-delivery-length" name="delivery_length">
+                      <option value="unknown">Unknown</option>
+                      <option value="yorker">Yorker</option>
+                      <option value="full">Full</option>
+                      <option value="good">Good</option>
+                      <option value="short">Short</option>
+                      <option value="bouncer">Bouncer</option>
+                    </select>
+                  </label>
+                  <label>Pace Category
+                    <select id="ann-delivery-pace" name="delivery_pace">
+                      <option value="unknown">Unknown</option>
+                      <option value="spin">Spin</option>
+                      <option value="medium">Medium</option>
+                      <option value="fast">Fast</option>
+                      <option value="machine">Bowling Machine</option>
+                    </select>
+                  </label>
+                  <label>Review Status
+                    <select id="ann-review-status" name="review_status">
+                      <option value="approved">Approved</option>
+                      <option value="pending">Pending</option>
+                      <option value="adjudicated">Adjudicated</option>
+                      <option value="rejected">Rejected</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="ann-rationale-row">
+                <label>Reviewer ID
+                  <input type="text" id="ann-reviewer-id" name="reviewer_id" value="coach_01" required>
+                </label>
+                <label class="ann-rationale-label">Coaching Rationale (stored in ActionRecord + versioned review_audit.jsonl)
+                  <textarea id="ann-rationale" name="rationale" rows="2" placeholder="e.g. Stable head over off stump; compact stride; clean bat path into contact."></textarea>
+                </label>
+              </div>
+
+              <div class="ann-action-bar">
+                <button type="submit" class="btn primary" id="ann-save-next">Save &amp; Next (Ctrl+Enter)</button>
+                <button type="button" class="btn secondary" id="ann-save">Save Only</button>
+                <button type="button" class="btn secondary" id="ann-skip">Skip →</button>
+                <span class="mono muted-note" id="ann-save-status" role="status"></span>
+              </div>
+
+              <details class="ann-audit-box" id="ann-audit-details">
+                <summary>Versioned Review Audit History (<span id="ann-audit-count">0</span>)</summary>
+                <ul class="cue-list" id="ann-audit-history"></ul>
+              </details>
+            </form>
+          </article>
         </div>
-      </section>
+      </div>
     </section>
   </main>
 </body>

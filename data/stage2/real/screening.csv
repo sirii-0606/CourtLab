@@ -1,0 +1,53 @@
+id,source,member,match,player,runs_before,over_before,provisional_shot,provisional_grade,visual_note
+IPL14,ipl,cut/13_rr_rcb_cut_1.mp4,1304059,ba607b88,60,7.4,cut,1,Short swing with little space between gloves and body
+IPL41,ipl,cut/18_mi_rcb_cut_4.mp4,1304064,ba607b88,55,9.3,cut,2,Extends into space and finishes balanced
+IPL43,ipl,cut/18_mi_rcb_cut_6.mp4,1304064,b681e71e,148,18.2,cut,1,Compact late redirection with limited finish visible
+IPL56,ipl,cut/22_csk_rcb_cut_3.mp4,1304068,b681e71e,42,6.0,cut,2,Creates width and swings freely through the line
+IPL114,ipl,cut/36_rcb_srh_cut_1.mp4,1304082,b681e71e,6,1.4,cut,1,Reaches high and stretches arms away from body
+IPL409,ipl,drive/36_rcb_srh_drive_2.mp4,1304082,ba607b88,5,1.2,drive,0,Bat angles away from front pad with hands reaching outside the line
+IPL411,ipl,drive/36_rcb_srh_drive_4.mp4,1304082,b681e71e,15,3.3,drive,2,Head stays over stride through full extension
+IPL672,ipl,flick/39_rr_rcb_flick_2.mp4,1304085,ba607b88,0,0.2,flick,1,Closes face early and ends bent forward
+IPL673,ipl,flick/39_rr_rcb_flick_3.mp4,1304085,ba607b88,0,0.3,flick,2,Transfers forward with controlled wrist turn
+IPL794,ipl,misc/18_mi_rcb_misc_14.mp4,1304064,ba607b88,129,16.4,other,unknown,Compact push with impact obscured
+IPL795,ipl,misc/18_mi_rcb_misc_15.mp4,1304064,ba607b88,144,18.0,defensive,unknown,Front pad obscures bat and ball
+IPL796,ipl,misc/18_mi_rcb_misc_16.mp4,1304064,b681e71e,144,18.1,reverse sweep,2,Stable low base through reversed swing
+IPL901,ipl,misc/27_rcb_dc_misc_2.mp4,1304073,b681e71e,13,2.5,other,1,Late angled bat with abrupt short finish
+IPL944,ipl,misc/31_rcb_lsg_misc_1.mp4,1304077,ba607b88,7,0.5,cut,0,Reaches at elevated ball with hands separated from body and face open
+IPL1017,ipl,misc/39_rr_rcb_misc_6.mp4,1304085,ba607b88,4,0.4,other,1,Leans back and across during high finish
+IPL1154,ipl,pull/18_mi_rcb_pull_2.mp4,1304064,ba607b88,95,13.3,pull,2,Rotates through horizontal swing with steady head
+IPL1155,ipl,pull/18_mi_rcb_pull_3.mp4,1304064,ba607b88,102,14.0,pull,2,Maintains base through full rotation
+IPL1194,ipl,pull/22_csk_rcb_pull_10.mp4,1304068,b681e71e,22,4.4,pull,2,Arms extend smoothly through turn
+IPL1195,ipl,pull/22_csk_rcb_pull_11.mp4,1304068,b681e71e,35,5.3,pull,2,Clears front side and rotates through the ball
+IPL1208,ipl,pull/22_csk_rcb_pull_9.mp4,1304068,ba607b88,20,4.0,pull,0,Cramped downswing with hands close to chest and steep rising finish
+IPL1278,ipl,pull/31_rcb_lsg_pull_1.mp4,1304077,b681e71e,23,2.5,pull,2,Early turn into full high finish
+IPL1576,ipl,slog/27_rcb_dc_slog_1.mp4,1304073,b681e71e,53,8.2,slog sweep,2,Stable knee position through long arc
+IPL786,ipl,misc/17_csk_srh_misc_7.mp4,1304063,d027ba9f,23,4.2,defensive,1,Compact angled bat and short checked finish
+CDV169,delivery,videos/video169.mp4,1385700,30a45b23,30,5.0,drive,2,Full extension from stable forward stride
+CDV173,delivery,videos/video173.mp4,1385700,30a45b23,54,7.5,pull,1,High contact with torso leaning away
+CDV176,delivery,videos/video176.mp4,1385700,30a45b23,71,10.5,pull,2,Short backswing into clear rotation
+CDV178,delivery,videos/video178.mp4,1385700,30a45b23,96,15.2,drive,0,Checked swing with face opening and apparent pop up
+CDV244,delivery,videos/video244.mp4,1327507,ba607b88,121,12.5,cover drive,2,Stride into ball with long diagonal extension
+CDV245,delivery,videos/video245.mp4,1327507,ba607b88,129,13.5,cut,1,Elevated swing close to shoulder with limited room
+CDV252,delivery,videos/video252.mp4,1327507,ba607b88,179,16.1,lofted drive,2,Free upward extension from planted base
+CDV253,delivery,videos/video253.mp4,1327507,ba607b88,189,16.4,flick,2,Controlled wrist rotation over front leg
+CDV255,delivery,videos/video255.mp4,1327507,ba607b88,209,18.0,cut,1,Reaching contact away from trunk
+CDV256,delivery,videos/video256.mp4,1327507,ba607b88,211,18.3,late cut,1,Low reach with narrow clearance above surface
+CDV257,delivery,videos/video257.mp4,1327507,ba607b88,215,18.4,flick,2,Smooth turn through leg side from balanced base
+IPL37,ipl,cut/17_csk_srh_cut_5.mp4,1304063,d027ba9f,2,1.3,cut,1,Compact cross bat redirection with little extension
+IPL236,ipl,drive/17_csk_srh_drive_7.mp4,1304063,d027ba9f,46,7.4,drive,2,Long stable stride and flowing extension
+IPL237,ipl,drive/17_csk_srh_drive_8.mp4,1304063,d027ba9f,89,12.0,drive,2,Straight swing and steady head over planted foot
+IPL328,ipl,drive/28_pbks_srh_drive_4.mp4,1304074,d027ba9f,14,3.0,drive,2,Elbow rises smoothly with stable trunk
+IPL467,ipl,drive/40_srh_gt_drive_1.mp4,1304086,d027ba9f,26,2.4,drive,0,Gap between downswing and pad with ball passing inside bat
+IPL678,ipl,flick/40_srh_gt_flick_1.mp4,1304086,d027ba9f,22,2.1,flick,1,Quick closed face with short follow through
+IPL730,ipl,misc/12_lsg_srh_misc_4.mp4,1304058,d027ba9f,14,2.3,sweep,2,Long stride and controlled arc from low position
+IPL731,ipl,misc/12_lsg_srh_misc_5.mp4,1304058,d027ba9f,25,3.2,sweep,1,Reaches down and across with shortened finish
+IPL833,ipl,misc/21_gt_srh_misc_10.mp4,1304067,d027ba9f,3,0.3,defensive,1,Tight hands with limited bat movement
+IPL835,ipl,misc/21_gt_srh_misc_12.mp4,1304067,d027ba9f,117,15.2,sweep,1,Reaches well across with weight falling forward
+IPL1054,ipl,misc/5_rr_srh_misc_5.mp4,1304051,d027ba9f,3,1.3,other,0,Stiff hands away from body with face angled outward
+IPL1186,ipl,pull/21_gt_srh_pull_3.mp4,1304067,d027ba9f,15,4.1,pull,1,Leans away from high ball through rotation
+IPL1188,ipl,pull/21_gt_srh_pull_5.mp4,1304067,d027ba9f,82,12.1,pull,2,Opens stance with continuous high arc
+IPL1189,ipl,pull/21_gt_srh_pull_6.mp4,1304067,d027ba9f,88,12.2,pull,2,Full rotation and extension with front leg clearing
+IPL1231,ipl,pull/25_kkr_srh_pull_5.mp4,1304071,d027ba9f,29,4.2,pull,2,Swings freely with weight transfer
+IPL1232,ipl,pull/25_kkr_srh_pull_6.mp4,1304071,d027ba9f,35,5.0,pull,2,Straightens through the ball into full rotation
+IPL1233,ipl,pull/25_kkr_srh_pull_7.mp4,1304071,d027ba9f,39,5.1,pull,0,Swing crosses above low ball with substantial visible separation
+IPL1514,ipl,slog/21_gt_srh_slog_5.mp4,1304067,d027ba9f,129,16.0,slog sweep,2,Low base and extended arc through leg side

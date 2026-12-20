@@ -1,0 +1,65 @@
+action_id,video,match_id,league,player_id,player_name,bowler_name,outcome,hf_shot
+S2T_CDV001,video001.mp4,1327507,t20s,CS_9ffd1ac1,T Bavuma,Arshdeep Singh,wicket,Lofted Drive
+S2T_CDV003,video003.mp4,1327507,t20s,CS_372455c4,Q de Kock,Arshdeep Singh,4 runs,Forward Defense
+S2T_CDV009,video009.mp4,1327507,t20s,CS_372455c4,Q de Kock,,4 runs,Reverse Sweep
+S2T_CDV014,video014.mp4,1327507,t20s,CS_372455c4,Q de Kock,,2 runs,Lofted Drive
+S2T_CDV016,video016.mp4,1327507,t20s,CS_d67d5f00,DA Miller,Arshdeep Singh,1 run,Pull Shot
+S2T_CDV034,video034.mp4,1339615,t20s,CS_2f26ac1a,Mohammad Rizwan,HB Shipley,6 runs,Slog
+S2T_CDV035,video035.mp4,1339615,t20s,CS_2f26ac1a,Mohammad Rizwan,BG Lister,4 runs,Square Drive
+S2T_CDV039,video039.mp4,1339615,t20s,CS_2f26ac1a,Mohammad Rizwan,R Ravindra,1 run,Forward Defense
+S2T_CDV040,video040.mp4,1339615,t20s,CS_2f26ac1a,Mohammad Rizwan,MJ Henry,wicket,Lofted Drive
+S2T_CDV041,video041.mp4,1339615,t20s,CS_1777c020,Fakhar Zaman,MJ Henry,wicket,Cut
+S2T_CDV042,video042.mp4,1339615,t20s,CS_33609a8c,Saim Ayub,R Ravindra,wicket,Slog Sweep
+S2T_CDV043,video043.mp4,1339615,t20s,CS_9cb8d7a6,Imad Wasim,JDS Neesham,wicket,Lofted Drive
+S2T_CDV049,video049.mp4,1339615,t20s,CS_45df0e72,CJ Bowes,Haris Rauf,4 runs,Pull Shot
+S2T_CDV051,video051.mp4,1339615,t20s,CS_e824e6ee,TWM Latham,Shadab Khan,wicket,Backward Defense
+S2T_CDV052,video052.mp4,1339615,t20s,CS_45df0e72,CJ Bowes,Shadab Khan,4 runs,Reverse Sweep
+S2T_CDV053,video053.mp4,1339615,t20s,CS_45df0e72,CJ Bowes,Imad Wasim,wicket,Sweep
+S2T_CDV060,video060.mp4,1339615,t20s,CS_eade4650,DJ Mitchell,Haris Rauf,wicket,Lofted Drive
+S2T_CDV061,video061.mp4,1339615,t20s,CS_9219eff0,JDS Neesham,Haris Rauf,wicket,Upper Cut
+S2T_CDV062,video062.mp4,1339615,t20s,CS_ba5e1069,R Ravindra,Faheem Ashraf,2 runs,Pull Shot
+S2T_CDV064,video064.mp4,1339615,t20s,CS_ba5e1069,R Ravindra,Haris Rauf,wicket,Slog
+S2T_CDV076,video076.mp4,1451816,t20s,CS_7fca84b7,BA King,M Theekshana,wicket,Lofted Drive
+S2T_CDV077,video077.mp4,1451816,t20s,CS_3feda4fa,RL Chase,M Theekshana,dot ball,Back-foot Punch
+S2T_CDV080,video080.mp4,1451816,t20s,CS_d014d5ac,SE Rutherford,KIC Asalanka,wicket,Cut
+S2T_CDV081,video081.mp4,1451816,t20s,CS_650d5e49,R Powell,,6 runs,Slog
+S2T_CDV082,video082.mp4,1451816,t20s,CS_650d5e49,R Powell,KIC Asalanka,6 runs,Slog Sweep
+S2T_CDV089,video089.mp4,1451816,t20s,CS_97bdec3d,G Motie,,dot ball,Slog Sweep
+S2T_CDV092,video092.mp4,1451816,t20s,CS_650d5e49,R Powell,M Pathirana,wicket,Flick
+S2T_CDV095,video095.mp4,1451816,t20s,CS_c5aef772,R Shepherd,N Thushara,wicket,Slog
+S2T_CDV100,video100.mp4,1502048,t20s,CS_3d5d51a5,T Marumani,Salman Mirza,4 runs,Pull Shot
+S2T_CDV104,video104.mp4,1502048,t20s,CS_3d5d51a5,T Marumani,Saim Ayub,6 runs,Slog Sweep
+S2T_CDV108,video108.mp4,1502048,t20s,CS_3d5d51a5,T Marumani,Mohammad Nawaz,wicket,Sweep
+S2T_CDV110,video110.mp4,1502048,t20s,CS_53597be1,BRM Taylor,Abrar Ahmed,4 runs,Reverse Sweep
+S2T_CDV111,video111.mp4,1502048,t20s,CS_53597be1,BRM Taylor,Saim Ayub,"1 run, wicket",Sweep
+S2T_CDV136,video136.mp4,1385700,odis,CS_5f26f677,BM Duckett,SA Abbott,4 runs,Square Cut
+S2T_CDV137,video137.mp4,1385700,odis,CS_3d284ca3,PD Salt,BJ Dwarshuis,4 runs,Pull Shot
+S2T_CDV138,video138.mp4,1385700,odis,CS_5f26f677,BM Duckett,,4 runs,Straight Drive
+S2T_CDV142,video142.mp4,1385700,odis,CS_3d284ca3,PD Salt,BJ Dwarshuis,wicket,Back-foot Punch
+S2T_CDV145,video145.mp4,1385700,odis,CS_5f26f677,BM Duckett,C Green,2 runs,Late Cut
+S2T_CDV147,video147.mp4,1385700,odis,CS_9caf69a1,WG Jacks,A Zampa,wicket,Lofted Drive
+S2T_CDV150,video150.mp4,1385700,odis,CS_5f26f677,BM Duckett,M Labuschagne,wicket,Backward Defense
+S2T_CDV154,video154.mp4,1385700,odis,CS_c834c290,JL Smith,MW Short,wicket,Pull Shot
+S2T_CDV158,video158.mp4,1385700,odis,CS_3c55c703,JG Bethell,TM Head,6 runs,Slog Sweep
+S2T_CDV159,video159.mp4,1385700,odis,CS_3c55c703,JG Bethell,TM Head,4 runs,Slog Sweep
+S2T_CDV160,video160.mp4,1385700,odis,CS_3c55c703,JG Bethell,TM Head,wicket,Lofted Drive
+S2T_CDV163,video163.mp4,1385700,odis,CS_3d8feaf8,MR Marsh,JC Archer,4 runs,Cut
+S2T_CDV164,video164.mp4,1385700,odis,CS_3d8feaf8,MR Marsh,MJ Potts,4 runs,Straight Drive
+S2T_CDV165,video165.mp4,1385700,odis,CS_3d8feaf8,MR Marsh,MJ Potts,wicket,Pull Shot
+S2T_CDV194,video194.mp4,1502048,t20s,CS_eaa36b2a,BJ Bennett,Saim Ayub,wicket,Straight Drive
+S2T_CDV196,video196.mp4,1502048,t20s,CS_b08252b8,RP Burl,Mohammad Nawaz,wicket,Slog
+S2T_CDV197,video197.mp4,1502048,t20s,CS_fbcfa528,T Munyonga,Saim Ayub,wicket,Sweep
+S2T_CDV198,video198.mp4,1502048,t20s,CS_26d041c4,Sikandar Raza,Saim Ayub,4 runs,Lofted Drive
+S2T_CDV200,video200.mp4,1502048,t20s,CS_e7e86505,B Evans,Shaheen Shah Afridi,wicket,Flick
+S2T_CDV201,video201.mp4,1502048,t20s,CS_5feead83,TT Maposa,Salman Mirza,wicket,Pull Shot
+S2T_CDV202,video202.mp4,1502048,t20s,CS_26d041c4,Sikandar Raza,Salman Mirza,4 runs,Lofted Drive
+S2T_CDV205,video205.mp4,1502048,t20s,CS_26d041c4,Sikandar Raza,Shaheen Shah Afridi,dot ball,Pull Shot
+S2T_CDV209,video209.mp4,1502048,t20s,CS_33609a8c,Saim Ayub,R Ngarava,6 runs,Flick
+S2T_CDV211,video211.mp4,1502048,t20s,CS_8a75e999,Babar Azam,B Evans,wicket,Flick
+S2T_CDV212,video212.mp4,1502048,t20s,CS_89c16049,Agha Salman,TT Maposa,wicket,Forward Defense
+S2T_CDV213,video213.mp4,1502048,t20s,CS_33609a8c,Saim Ayub,Sikandar Raza,4 runs,Pull Shot
+S2T_CDV217,video217.mp4,1502048,t20s,CS_1777c020,Fakhar Zaman,TT Maposa,6 runs,Lofted Drive
+S2T_CDV218,video218.mp4,1502048,t20s,CS_1777c020,Fakhar Zaman,,6 runs,Slog
+S2T_CDV222,video222.mp4,1502048,t20s,CS_3086f7a4,Mohammad Nawaz,B Evans,6 runs,Slog
+S2T_CDV223,video223.mp4,1502048,t20s,CS_3086f7a4,Mohammad Nawaz,B Evans,2 runs,Slog
+S2T_CDV242,video242.mp4,1327507,t20s,CS_b17e2f24,KL Rahul,KA Maharaj,wicket,Sweep

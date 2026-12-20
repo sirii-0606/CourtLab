@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "ReviewStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "adjudicated"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "audit_id": {
+      "minLength": 1,
+      "title": "Audit Id",
+      "type": "string"
+    },
+    "action_id": {
+      "minLength": 1,
+      "title": "Action Id",
+      "type": "string"
+    },
+    "reviewer_id": {
+      "minLength": 1,
+      "title": "Reviewer Id",
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "title": "Timestamp Utc",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ReviewStatus",
+      "default": "approved"
+    },
+    "annotation_version": {
+      "default": "1.0",
+      "title": "Annotation Version",
+      "type": "string"
+    },
+    "original_labels": {
+      "additionalProperties": true,
+      "title": "Original Labels",
+      "type": "object"
+    },
+    "updated_labels": {
+      "additionalProperties": true,
+      "title": "Updated Labels",
+      "type": "object"
+    },
+    "disagreement": {
+      "default": false,
+      "title": "Disagreement",
+      "type": "boolean"
+    },
+    "rationale": {
+      "default": "",
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "audit_id",
+    "action_id",
+    "reviewer_id"
+  ],
+  "title": "ReviewAudit",
+  "type": "object"
+}

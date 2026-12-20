@@ -1,7 +1,7 @@
 {
-  "name": "court-lab",
+  "name": "pitchlab",
   "private": true,
-  "description": "Court Lab — SAM 3D Body + DINOv3 Tennis Shot Quality & Explainability Dashboard",
+  "description": "PitchLab — Pre-Contact Multimodal Cricket Batting Prediction & Synchronized Video Analysis",
   "engines": {
     "node": ">=20"
   },

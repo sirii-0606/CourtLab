@@ -1,0 +1,592 @@
+{
+  "$defs": {
+    "ActionLabels": {
+      "additionalProperties": false,
+      "properties": {
+        "technique": {
+          "$ref": "#/$defs/TechniqueAssessment"
+        },
+        "contact": {
+          "$ref": "#/$defs/ContactLabel"
+        },
+        "outcome": {
+          "$ref": "#/$defs/OutcomeLabel"
+        },
+        "shot_type": {
+          "default": "other",
+          "title": "Shot Type",
+          "type": "string"
+        },
+        "switch_stance": {
+          "default": false,
+          "title": "Switch Stance",
+          "type": "boolean"
+        }
+      },
+      "title": "ActionLabels",
+      "type": "object"
+    },
+    "CameraAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "video_id": {
+          "minLength": 1,
+          "title": "Video Id",
+          "type": "string"
+        },
+        "camera_view": {
+          "$ref": "#/$defs/CameraView"
+        },
+        "camera_angle": {
+          "default": "unknown",
+          "enum": [
+            "front_on",
+            "side_on",
+            "oblique",
+            "unknown"
+          ],
+          "title": "Camera Angle",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "fps": {
+          "exclusiveMinimum": 0,
+          "title": "Fps",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "frame_count": {
+          "minimum": 6,
+          "title": "Frame Count",
+          "type": "integer"
+        },
+        "codec": {
+          "default": "mp4v",
+          "title": "Codec",
+          "type": "string"
+        },
+        "start_timestamp_ms": {
+          "default": 0.0,
+          "title": "Start Timestamp Ms",
+          "type": "number"
+        },
+        "dropped_frames": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Dropped Frames",
+          "type": "integer"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Id"
+        },
+        "sha256": {
+          "minLength": 8,
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "video_id",
+        "camera_view",
+        "path",
+        "fps",
+        "width",
+        "height",
+        "frame_count",
+        "sha256"
+      ],
+      "title": "CameraAsset",
+      "type": "object"
+    },
+    "CameraView": {
+      "enum": [
+        "front",
+        "side"
+      ],
+      "title": "CameraView",
+      "type": "string"
+    },
+    "ContactLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "contact_class": {
+          "default": "unknown",
+          "enum": [
+            "miss",
+            "edge",
+            "miscued",
+            "clean",
+            "unknown"
+          ],
+          "title": "Contact Class",
+          "type": "string"
+        },
+        "evidence_source": {
+          "default": "dual_camera_video",
+          "title": "Evidence Source",
+          "type": "string"
+        },
+        "timestamp_interval_ms": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp Interval Ms"
+        }
+      },
+      "title": "ContactLabel",
+      "type": "object"
+    },
+    "DeliveryContext": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "default": "unknown",
+          "enum": [
+            "outside_off",
+            "off_stump",
+            "middle",
+            "leg_stump",
+            "down_leg",
+            "unknown"
+          ],
+          "title": "Line",
+          "type": "string"
+        },
+        "length": {
+          "default": "unknown",
+          "enum": [
+            "yorker",
+            "full",
+            "good",
+            "short",
+            "bouncer",
+            "unknown"
+          ],
+          "title": "Length",
+          "type": "string"
+        },
+        "pace_category": {
+          "default": "unknown",
+          "enum": [
+            "spin",
+            "medium",
+            "fast",
+            "machine",
+            "unknown"
+          ],
+          "title": "Pace Category",
+          "type": "string"
+        },
+        "swing_or_spin": {
+          "default": "unknown",
+          "title": "Swing Or Spin",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.8,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "title": "DeliveryContext",
+      "type": "object"
+    },
+    "Handedness": {
+      "enum": [
+        "right",
+        "left",
+        "unknown"
+      ],
+      "title": "Handedness",
+      "type": "string"
+    },
+    "OutcomeLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "outcome_class": {
+          "default": "other_unknown",
+          "enum": [
+            "wicket",
+            "dot",
+            "1_3",
+            "four",
+            "six",
+            "other_unknown"
+          ],
+          "title": "Outcome Class",
+          "type": "string"
+        },
+        "runs": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runs"
+        },
+        "wicket": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wicket"
+        },
+        "scorer_verified": {
+          "default": false,
+          "title": "Scorer Verified",
+          "type": "boolean"
+        }
+      },
+      "title": "OutcomeLabel",
+      "type": "object"
+    },
+    "Player": {
+      "additionalProperties": false,
+      "properties": {
+        "player_id": {
+          "minLength": 1,
+          "title": "Player Id",
+          "type": "string"
+        },
+        "handedness": {
+          "$ref": "#/$defs/Handedness",
+          "default": "right"
+        },
+        "skill_band": {
+          "$ref": "#/$defs/SkillBand",
+          "default": "intermediate"
+        },
+        "consent_status": {
+          "default": "consented",
+          "enum": [
+            "consented",
+            "restricted",
+            "withdrawn"
+          ],
+          "title": "Consent Status",
+          "type": "string"
+        },
+        "permitted_use": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Permitted Use",
+          "type": "array"
+        }
+      },
+      "required": [
+        "player_id"
+      ],
+      "title": "Player",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "adjudicated"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "SkillBand": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "professional",
+        "unknown"
+      ],
+      "title": "SkillBand",
+      "type": "string"
+    },
+    "SyncRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "offset_ms": {
+          "default": 0.0,
+          "title": "Offset Ms",
+          "type": "number"
+        },
+        "uncertainty_ms": {
+          "default": 4.0,
+          "minimum": 0.0,
+          "title": "Uncertainty Ms",
+          "type": "number"
+        },
+        "method": {
+          "default": "visible_flash",
+          "title": "Method",
+          "type": "string"
+        },
+        "verified": {
+          "default": true,
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "drift_ms_per_sec": {
+          "default": 0.0,
+          "title": "Drift Ms Per Sec",
+          "type": "number"
+        }
+      },
+      "title": "SyncRecord",
+      "type": "object"
+    },
+    "TechniqueAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "overall": {
+          "default": "unknown",
+          "enum": [
+            0,
+            1,
+            2,
+            "unknown"
+          ],
+          "title": "Overall"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "enum": [
+              0,
+              1,
+              2,
+              "unknown"
+            ]
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "rubric_version": {
+          "default": "1.0",
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "coach_id": {
+          "default": "coach_01",
+          "title": "Coach Id",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.85,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "title": "TechniqueAssessment",
+      "type": "object"
+    },
+    "TemporalEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_name": {
+          "title": "Event Name",
+          "type": "string"
+        },
+        "timestamp_ms": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp Ms"
+        },
+        "frame_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Index"
+        },
+        "uncertainty_ms": {
+          "default": 8.0,
+          "minimum": 0.0,
+          "title": "Uncertainty Ms",
+          "type": "number"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility",
+          "default": "visible"
+        },
+        "annotator_id": {
+          "default": "annotator_01",
+          "title": "Annotator Id",
+          "type": "string"
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus",
+          "default": "approved"
+        }
+      },
+      "required": [
+        "event_name"
+      ],
+      "title": "TemporalEvent",
+      "type": "object"
+    },
+    "Visibility": {
+      "enum": [
+        "visible",
+        "partial",
+        "occluded",
+        "not_applicable"
+      ],
+      "title": "Visibility",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Atomic supervised unit linking synchronized front/side views and versioned labels.",
+  "properties": {
+    "action_id": {
+      "minLength": 1,
+      "title": "Action Id",
+      "type": "string"
+    },
+    "player": {
+      "$ref": "#/$defs/Player"
+    },
+    "session_id": {
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "split": {
+      "default": "unassigned",
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        "unassigned"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "cameras": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CameraAsset"
+      },
+      "propertyNames": {
+        "enum": [
+          "front",
+          "side"
+        ]
+      },
+      "title": "Cameras",
+      "type": "object"
+    },
+    "synchronization": {
+      "$ref": "#/$defs/SyncRecord"
+    },
+    "delivery": {
+      "$ref": "#/$defs/DeliveryContext"
+    },
+    "events": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TemporalEvent"
+      },
+      "title": "Events",
+      "type": "object"
+    },
+    "labels": {
+      "$ref": "#/$defs/ActionLabels"
+    },
+    "rubric_version": {
+      "default": "1.0",
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "annotation_version": {
+      "default": "1.0",
+      "title": "Annotation Version",
+      "type": "string"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus",
+      "default": "approved"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "action_id",
+    "player",
+    "session_id",
+    "cameras"
+  ],
+  "title": "ActionRecord",
+  "type": "object"
+}

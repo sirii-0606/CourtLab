@@ -1,0 +1,5 @@
+action_id,player_id,session_id,camera_view,source_video,start_sec,end_sec,contact_sec,offset_ms,shot_type,handedness,skill_band,source_url,license_note
+BAT_ONLINE_001,P_BATTER_01,S_MATCH_01,side,data/raw_downloads/match_01.mp4,12.40,14.20,13.65,0.0,cover_drive,right,professional,https://example.com/match_01,CC-BY-SA
+BAT_ONLINE_002,P_BATTER_01,S_MATCH_01,side,data/raw_downloads/match_01.mp4,48.10,49.90,49.30,0.0,pull,right,professional,https://example.com/match_01,CC-BY-SA
+BAT_DUAL_001,P_NETS_01,S_NETS_01,front,data/raw_downloads/nets01_front.mp4,5.00,6.80,6.20,0.0,straight_drive,right,intermediate,local_capture,consented_first_party
+BAT_DUAL_001,P_NETS_01,S_NETS_01,side,data/raw_downloads/nets01_side.mp4,5.00,6.80,6.20,12.0,straight_drive,right,intermediate,local_capture,consented_first_party

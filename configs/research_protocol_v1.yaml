@@ -1,0 +1,76 @@
+# PitchLab Pre-Impact Execution Quality — Frozen Research Protocol (v1.1)
+# Aligns with docs/RESEARCH_PLAN.md (19 December 2026)
+
+protocol_version: "1.1"
+rubric_version: "1.0"
+
+horizons_ms: [500, 300, 200, 100]
+primary_horizon_ms: 200
+
+prediction_boundary:
+  use_earliest_plausible_contact: true
+  exclude_unreferenced_misses: true
+  require_strict_less_than_cutoff: true
+  timestamp_reference: "frame_end_ms"   # (idx + 1) * (1000 / fps) < cutoff_ms
+  min_fps_for_200ms_plus_horizons: 25
+  min_fps_for_100ms_horizon: 50
+
+stage1_pilot_gates:
+  min_technique_weighted_kappa: 0.70
+  min_contact_kappa: 0.75
+  min_shot_type_kappa: 0.85
+  max_median_contact_delta_ms: 33.0
+  max_unknown_grade_rate: 0.15
+
+stage2_split_governance:
+  disjoint_keys:
+    - player_id
+    - session_id
+    - action_id
+    - video_id
+    - sha256
+  check_reencoded_duplicates: true
+  check_mirrored_duplicates: true       # catches horizontally flipped clips
+  reencode_similarity_threshold: 0.96
+  require_consistent_handedness_per_player: true
+  seal_test_until_validation_frozen: true
+
+stage3_training_ablations:
+  validation_baseline_floor:
+    - "Baseline 0: class_frequency_prior"
+    - "Baseline 0m: training_grade_median"
+    - "Baseline 0b: shot_type_marginal_prior"
+    - "Baseline 1: pooled_pose_mlp"
+    - "Baseline 2: causal_pose_tcn"
+    - "Baseline 5: causal_pose_bat_ball_tcn"
+  candidates:
+    - "Full Model: multimodal_gated_tcn_dino"
+    - "Full Model + Aux Dynamics: precontact_tcn_with_full_video_dynamics_target"
+
+stage4_rq1_decision_criteria:
+  primary_metric: "expected_grade_mae"  # |y - (P(1) + 2*P(2))| on 0-2 scale
+  secondary_metrics:
+    - "argmax_mae"
+    - "aurc"
+    - "weighted_kappa"
+    - "macro_f1"
+    - "brier"
+    - "ece"
+  min_useful_mae_improvement: 0.10      # reduction vs strongest validation-selected baseline
+  min_prediction_coverage: 0.75         # non-abstained share of usable test actions
+  require_ci95_excludes_zero: true      # 95% player-cluster bootstrap CI upper bound < 0 for (model - baseline) MAE
+  compare_on_common_actions: true
+  evaluate_baselines_on_model_covered_subset: true
+  report_aurc: true                     # Area Under Risk-Coverage curve
+  report_camera_view_breakdown: true    # front_on / side_on / oblique / dual_view
+  keep_acceptable_as_own_class: true
+
+stage4_rq2_movement_criteria:
+  min_actions_per_batter_shot: 5
+  min_distinct_grades_per_batter_shot: 2
+  min_qualifying_batters_per_shot_type: 5
+  representation_metric: "pre_cutoff_latent_dtw"
+  require_cross_session_check: true
+  require_leave_one_batter_out: true
+  causal_interpretation_allowed: false
+  penalize_unusual_stance: false

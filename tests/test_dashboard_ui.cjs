@@ -1,121 +1,229 @@
+const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const test = require('node:test');
-const vm = require('node:vm');
 
-test('missing video response keeps the rerun button disabled', async () => {
-  const elements = new Map();
-  const handlers = new Map();
-  const document = {
-    hidden: true,
-    querySelectorAll: () => [],
-    getElementById(id) {
-      if (!elements.has(id)) {
-        elements.set(id, {
-          value: '',
-          classList: { toggle() {} },
-          addEventListener: (event, handler) => handlers.set(`${id}:${event}`, handler),
-        });
-      }
-      return elements.get(id);
-    },
-  };
-  const pending = new Promise(() => {});
-  const context = vm.createContext({
-    document,
-    window: { addEventListener() {} },
-    ResizeObserver: class { observe() {} },
-    setTimeout() {},
-    fetch: (url) => url === '/api/batch'
-      ? Promise.resolve({ ok: false, json: async () => ({ missing_videos: 3, error: 'Restore test videos' }) })
-      : pending,
-  });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/app.js'), 'utf8'), context);
-  await handlers.get('batch:click')();
-  assert.equal(elements.get('batch').disabled, true);
-  assert.match(elements.get('rerun-help').textContent, /3 missing videos/);
-  assert.match(vm.runInContext("badge({ status: 'unexpected' })", context), /No placement/);
-  assert.match(vm.runInContext("buildCourtSvgNotice('No court homography')", context), /UNAVAILABLE IN CURRENT PIPELINE/);
-  const lockedCourtHtml = vm.runInContext(
-    "buildCourtModule({ court: { detected: true, hitter_side: 'near', contact_pos_m: [4.2, 22.1], distance_covered_m: 3.45, locked_frames: 6, total_frames: 8 } }, 'fallback')",
-    context,
-  );
-  assert.match(lockedCourtHtml, /<canvas class="court-canvas"/);
-  assert.match(lockedCourtHtml, /Locks: 6\/8/);
-  assert.match(lockedCourtHtml, /Ball tracking: Unavailable/);
-  assert.match(
-    vm.runInContext("buildCourtModule({ court: { detected: false, reason: 'Non-broadcast angle' } }, 'fallback')", context),
-    /UNAVAILABLE IN CURRENT PIPELINE/,
-  );
-  assert.match(vm.runInContext("buildNarrativeCards({ status: 'ok', region: 'GOOD_SHOT', class_probabilities: { good: 0.8, not_good: 0.2 }, centroid_cosine_similarities: { good: 0.7, not_good: -0.6 }, ood_distance: 0.1, ood_threshold: 0.3, ood_k: 3, neighbors: [] }, null)", context), /Unavailable \(archive\)/);
-  assert.match(vm.runInContext(`buildNarrativeCards(
-    { status: 'ok', region: 'NOT_GOOD_SHOT', class_probabilities: { good: 0.2, not_good: 0.8 }, not_good_probability_threshold: 0.5, centroid_cosine_similarities: { good: -0.4, not_good: 0.6 }, ood_distance: 0.12, ood_threshold: 0.35, ood_k: 3, neighbors: [{ clip_id: 'ref01', label: 'not_good', cosine: 0.88 }] },
-    { phases: { sample_positions: { contact: 0 }, frame_numbers: { preparation: 0, load: 3, contact: 6, follow_through: 9 }, method: 'sustained_torso_normalized_wrist_motion', swing_score: 3.4, arm_excursion: 1.1, hitter_image_motion: 2.3 },
-      dinov3_similarity: { matrix: [[1.0, 0.91], [0.91, 1.0]] },
-      frames: [{ frame_number: 6, interpolated_box: false, hitter_bbox_xyxy: [10, 10, 40, 60], hitter_mesh_coverage_ratio: 0.02, other_person_bboxes: [{ track_id: 1 }],
-                 pose_mhr70: { wrist_speed_l: 1.2, wrist_speed_r: 4.5, torso_twist_cos: 0.72 },
-                 dino: { layer: 6, grid_hw: [14, 14], pooled_2x2_norms: [[1.1, 2.4], [0.9, 1.3]], patch_l2_norms: [[1.0, 2.0]] } }] }
-  )`, context), /Right wrist \(4\.50 torso\/s\)/);
+const app = require('../web/app.js');
+
+test('PitchLab UI formatting and verdict badges', () => {
+  assert.equal(app.techLabel(2), 'Good');
+  assert.equal(app.techLabel(1), 'Acceptable');
+  assert.equal(app.techLabel(0), 'Poor');
+  assert.equal(app.formatAttributeLabel('head_stability'), 'Head stability');
+  assert.equal(app.formatAttributeLabel('footwork_stride'), 'Footwork & stride');
+  assert.equal(app.formatAttributeLabel('backlift_bat_path'), 'Backlift & bat path');
+  assert.equal(app.formatShotLabel('cover_drive'), 'Cover drive');
+  assert.equal(app.formatShotLabel(''), '—');
+  assert.equal(app.pct(0.845), '84.5%');
+  assert.equal(app.fmt(0.12345, 3), '0.123');
+  const badge = app.verdictBadge('GOOD_TECHNIQUE');
+  assert.match(badge, /Good technique/i);
+  assert.match(badge, /badge good/);
 });
 
-test('vercel runtime and proxy handlers support archive fallback and cloud redirects', async () => {
-  const runtimeHandler = require('../api/runtime.js');
-  const proxyHandler = require('../api/proxy.js');
-
-  const callHandler = (handler, { method = 'GET', url = '/', query = {}, headers = {} } = {}) =>
-    new Promise((resolve) => {
-      const resHeaders = {};
-      const chunks = [];
-      const req = { method, url, query, headers, async *[Symbol.asyncIterator]() {} };
-      const res = {
-        statusCode: 200,
-        setHeader: (k, v) => { resHeaders[k.toLowerCase()] = String(v); },
-        end: (data) => {
-          if (data) chunks.push(Buffer.isBuffer(data) ? data : Buffer.from(data));
-          resolve({ status: res.statusCode, headers: resHeaders, body: Buffer.concat(chunks) });
-        },
-        write: (data) => { chunks.push(Buffer.isBuffer(data) ? data : Buffer.from(data)); },
-        on: () => {},
-        once: () => {},
-        emit: () => {},
-      };
-      Promise.resolve(handler(req, res)).catch((err) => resolve({ status: 500, headers: {}, body: Buffer.from(err.message) }));
-    });
-
-  const prevBackend = process.env.COURT_LAB_BACKEND_URL;
-  try {
-    delete process.env.COURT_LAB_BACKEND_URL;
-    const rtArchive = await callHandler(runtimeHandler, { url: '/api/runtime' });
-    assert.equal(rtArchive.status, 200);
-    assert.deepEqual(JSON.parse(rtArchive.body.toString('utf8')), {
-      mode: 'archive',
-      backendUrl: null,
-      maxUploadBytes: 200 * 1024 * 1024,
-    });
-
-    const evalRes = await callHandler(proxyHandler, { url: '/api/proxy?path=/api/evaluation', query: { path: '/api/evaluation' } });
-    assert.equal(evalRes.status, 200);
-    const evalData = JSON.parse(evalRes.body.toString('utf8'));
-    assert.equal(evalData.clips.length, 132);
-    assert.equal(evalData.test_manifest, '/downloads/test.jsonl');
-
-    const postBlocked = await callHandler(proxyHandler, { method: 'POST', url: '/api/proxy?path=/api/place', query: { path: '/api/place' } });
-    assert.equal(postBlocked.status, 503);
-
-    process.env.COURT_LAB_BACKEND_URL = 'https://example--court-lab-web.modal.run/';
-    const rtCloud = await callHandler(runtimeHandler, { url: '/api/runtime' });
-    assert.equal(JSON.parse(rtCloud.body.toString('utf8')).mode, 'cloud');
-    assert.equal(JSON.parse(rtCloud.body.toString('utf8')).backendUrl, 'https://example--court-lab-web.modal.run');
-
-    const redirectRes = await callHandler(proxyHandler, {
-      url: '/api/proxy?path=/media/0/playback',
-      query: { path: '/media/0/playback' },
-    });
-    assert.equal(redirectRes.status, 307);
-    assert.equal(redirectRes.headers.location, 'https://example--court-lab-web.modal.run/media/0/playback');
-  } finally {
-    if (prevBackend === undefined) delete process.env.COURT_LAB_BACKEND_URL;
-    else process.env.COURT_LAB_BACKEND_URL = prevBackend;
+test('PitchLab HTML includes multi-horizon, ablation, dual-camera upload, and studio containers', () => {
+  const html = fs.readFileSync(path.resolve(__dirname, '../web/index.html'), 'utf8');
+  for (const id of ['horizon-tabs', 'horizon-chart', 'umap-canvas', 'ablation-rows', 'eval-studio', 'front-file', 'side-file', 'upload-studio']) {
+    assert.ok(html.includes(`id="${id}"`), `Missing element #${id} in web/index.html`);
   }
+});
+
+test('PitchLab HTML includes Annotation nav tab and Manual Annotation Studio elements', () => {
+  const html = fs.readFileSync(path.resolve(__dirname, '../web/index.html'), 'utf8');
+  assert.ok(html.includes('data-page="annotate"'), 'Missing sidebar nav tab data-page="annotate"');
+  const requiredIds = [
+    'annotate',
+    'ann-manifest-form',
+    'ann-manifest-input',
+    'ann-agreement-summary',
+    'ann-progress-bar',
+    'ann-progress-text',
+    'ann-filter-tabs',
+    'ann-search',
+    'ann-queue-list',
+    'ann-video-stage',
+    'ann-video-front',
+    'ann-video-side',
+    'ann-play-btn',
+    'ann-step-back',
+    'ann-step-fwd',
+    'ann-scrubber',
+    'ann-speed-controls',
+    'ann-time-readout',
+    'ann-mark-contact',
+    'ann-events-grid',
+    'ann-form',
+    'ann-technique-overall',
+    'ann-attr-head_stability',
+    'ann-attr-footwork_stride',
+    'ann-attr-balance_alignment',
+    'ann-attr-backlift_bat_path',
+    'ann-attr-body_rotation',
+    'ann-rationale',
+    'ann-contact-class',
+    'ann-shot-type',
+    'ann-delivery-line',
+    'ann-delivery-length',
+    'ann-delivery-pace',
+    'ann-outcome-class',
+    'ann-reviewer-id',
+    'ann-save-next',
+    'ann-skip',
+  ];
+  for (const id of requiredIds) {
+    assert.ok(html.includes(`id="${id}"`), `Missing annotation studio element #${id} in web/index.html`);
+  }
+});
+
+test('Manual Annotation Studio helpers preserve unknown labels and nullable events', () => {
+  assert.equal(app.formatMs(null), 'unset');
+  assert.equal(app.formatMs(undefined), 'unset');
+  assert.equal(app.formatMs(582.4), '582 ms');
+  assert.equal(app.parseTechScore('2'), 2);
+  assert.equal(app.parseTechScore('0'), 0);
+  assert.equal(app.parseTechScore('unknown'), 'unknown');
+  assert.equal(app.parseTechScore(''), 'unknown');
+
+  const queue = [
+    { action_id: 'ACT_1', player_id: 'P01', review_status: 'pending', labels: { shot_type: 'cover_drive' } },
+    { action_id: 'ACT_2', player_id: 'P02', review_status: 'approved', labels: { shot_type: 'pull' } },
+    { action_id: 'ACT_3', player_id: 'P03', review_status: 'adjudicated', labels: { shot_type: 'cut' } },
+  ];
+  assert.equal(app.filterAnnotationQueue(queue, 'all', '').length, 3);
+  assert.deepEqual(app.filterAnnotationQueue(queue, 'pending', '').map((x) => x.action_id), ['ACT_1']);
+  assert.deepEqual(app.filterAnnotationQueue(queue, 'approved', '').map((x) => x.action_id), ['ACT_2', 'ACT_3']);
+  assert.deepEqual(app.filterAnnotationQueue(queue, 'all', 'pull').map((x) => x.action_id), ['ACT_2']);
+
+  const payload = app.buildAnnotationPayload(
+    {
+      reviewer_id: 'coach_02',
+      review_status: 'approved',
+      technique_overall: 'unknown',
+      technique_attributes: {
+        head_stability: '2',
+        footwork_stride: '1',
+        balance_alignment: '0',
+        backlift_bat_path: 'unknown',
+        body_rotation: '',
+      },
+      rationale: 'Clean alignment',
+      contact_class: 'clean',
+      shot_type: 'cover_drive',
+      outcome_class: 'four',
+      delivery_line: 'off_stump',
+      delivery_length: 'full',
+      delivery_pace: 'fast',
+    },
+    { stance: 100, bat_ball_contact: 615.4, trigger: null },
+  );
+
+  assert.equal(payload.technique_overall, 'unknown');
+  assert.equal(payload.technique_attributes.head_stability, 2);
+  assert.equal(payload.technique_attributes.balance_alignment, 0);
+  assert.equal(payload.technique_attributes.backlift_bat_path, 'unknown');
+  assert.equal(payload.technique_attributes.body_rotation, 'unknown');
+  assert.equal(payload.events.stance, 100);
+  assert.equal(payload.events.bat_ball_contact, 615.4);
+  assert.equal(payload.events.trigger, null);
+  assert.equal(payload.events.action_end, null);
+  assert.equal(payload.delivery.line, 'off_stump');
+});
+
+test('Withhold scores when a prediction abstains or is unavailable', () => {
+  assert.equal(app.isGraded({shot_verdict:'GOOD_TECHNIQUE',status:'prediction_available'}), true);
+  assert.equal(app.isGraded({shot_verdict:'POOR_TECHNIQUE',status:'out_of_distribution'}), false);
+  assert.equal(app.isGraded({shot_verdict:'INSUFFICIENT_EVIDENCE'}), false);
+  assert.equal(app.isGraded(null), false);
+});
+test('Batting result handles legacy scores and respects abstention', () => {
+  const pred = {shot_verdict:'ACCEPTABLE_TECHNIQUE',good_vs_bad_score:0.5};
+  assert.equal(app.shotLabel(pred), 'Good shot');
+  assert.equal(app.shotLabel({...pred,good_vs_bad_score:0.49}), 'Bad shot');
+  assert.equal(app.shotLabel({...pred,status:'out_of_distribution'}), 'Unable to grade');
+  assert.equal(app.shotLabel({shot_verdict:'INSUFFICIENT_EVIDENCE'}), 'Unable to grade');
+});
+
+test('Coach approval counts exclude the automated draft reviewer', () => {
+  const entries = ['coach_01', 'auto_sam3d_v1'].map(coach_id => ({review_status:'approved',coach_id}));
+  assert.deepEqual(app.filterAnnotationQueue(entries,'approved'), [entries[0]]);
+  assert.deepEqual(app.filterAnnotationQueue(entries,'draft'), [entries[1]]);
+});
+
+test('PitchLab dashboard branding and overlay contracts remain consistent', () => {
+  const html = fs.readFileSync(path.resolve(__dirname, '../web/index.html'), 'utf8');
+  const css = fs.readFileSync(path.resolve(__dirname, '../web/styles.css'), 'utf8');
+  const js = fs.readFileSync(path.resolve(__dirname, '../web/app.js'), 'utf8');
+
+  assert.match(html, /<title>PitchLab\b/);
+  assert.ok(html.includes('rel="icon"'), 'Missing inline PitchLab favicon in web/index.html');
+  for (const page of ['analyze', 'evaluation', 'annotate']) {
+    assert.ok(html.includes(`data-page="${page}"`), `Missing nav tab for ${page}`);
+  }
+  for (const stale of [/cricketlab/i, /court\s*lab/i, /tennis/i]) {
+    assert.doesNotMatch(html, stale, `Stale branding ${stale} found in web/index.html`);
+    assert.doesNotMatch(css, stale, `Stale branding ${stale} found in web/styles.css`);
+  }
+  assert.doesNotMatch(js, /court\s*lab|tennis/i, 'Stale branding found in web/app.js');
+  for (const ctl of ['showCrop', 'showPose', 'showBat', 'showBall', 'showDino']) {
+    assert.ok(js.includes(`data-ctl="${ctl}"`), `Missing overlay toggle ${ctl} in web/app.js`);
+  }
+  assert.ok(js.includes("'pitchlab'") && js.includes("'-forecast.json'"), 'Export filename should default to PitchLab');
+});
+
+test('Low support or near ties leave the forecast open', () => {
+  assert.equal(app.forecastName({cover_drive:.2882,straight_drive:.0761,cut:.2929,pull:.0921,defensive:.0859,flick:.0592,other:.1056}),null);
+  assert.equal(app.forecastName({cut:.293,cover_drive:.28,pull:.23,other:.197}),null);
+  assert.equal(app.forecastName({cut:.51,cover_drive:.49}),null);
+  assert.equal(app.forecastName({cut:.23,cover_drive:.77}),'Cover drive');
+});
+
+test('Research prototype UI preserves acceptable grade, blinded review, intervals, and benchmark containers', () => {
+  assert.equal(app.executionGradeLabel({ shot_verdict: 'ACCEPTABLE_TECHNIQUE', status: 'prediction_available' }), 'Acceptable execution');
+  assert.equal(app.executionGradeLabel({ shot_verdict: 'GOOD_TECHNIQUE', status: 'prediction_available' }), 'Good execution');
+  assert.equal(app.executionGradeLabel({ shot_verdict: 'POOR_TECHNIQUE', status: 'prediction_available' }), 'Poor execution');
+  assert.equal(app.executionGradeLabel({ shot_verdict: 'OUT_OF_DISTRIBUTION', status: 'out_of_distribution' }), 'Unable to grade');
+
+  const payload = app.buildAnnotationPayload(
+    {
+      reviewer_id: 'rev_pilot_1',
+      blind_mode: true,
+      contact_earliest_ms: '980',
+      contact_latest_ms: '1020',
+      technique_overall: '1',
+      contact_class: 'clean',
+      shot_type: 'defensive',
+    },
+    { bat_ball_contact: 1000 },
+  );
+  assert.equal(payload.blind_mode, true);
+  assert.deepEqual(payload.contact_interval_ms, [980, 1020]);
+
+  const html = fs.readFileSync(path.resolve(__dirname, '../web/index.html'), 'utf8');
+  for (const id of [
+    'confusion-table',
+    'abstentions-list',
+    'good-vs-poor-disclosure',
+    'movement-panel',
+    'movement-rows',
+    'ann-blind-mode',
+    'ann-contact-earliest',
+    'ann-contact-latest',
+    'ann-pilot-gates',
+    'ann-disagreement-rows',
+  ]) {
+    assert.ok(html.includes(`id="${id}"`), `Missing research-plan UI element #${id} in web/index.html`);
+  }
+});
+
+test('selected horizon hides later frames and rolling grades', () => {
+  const telemetry = {
+    frames: [100, 200, 300].map(timestamp_ms => ({timestamp_ms})),
+    prediction_timeline: [1, 2, 3], pre_contact_last_step: 2
+  };
+  const early = app.forecastWindow(telemetry, {prediction_time_ms: 200}, 300);
+  assert.equal(early.frames.length, 2);
+  assert.deepEqual(early.timeline, [1, 2]);
+  assert.equal(early.preLast, 1);
+  assert.equal(app.forecastWindow(telemetry, {}, 500).frames.length, 0);
+  assert.equal(app.forecastWindow(telemetry, {}, null).frames.length, 3);
 });

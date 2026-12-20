@@ -1,0 +1,22 @@
+# Rows from the previous.jpg contact sheet, for overlap reporting only.
+0 21 0 3.1 Fakhar 13 odis
+3 50 1 4.5 Hafeez 16 psl
+4 7 0 * Sohail 0 psl
+9 150 3 28.4 Williamson 63 odis
+10 26 0 5.3 Tamim 15 odis
+11 244 2 41.1 Pant 0 odis
+22 206 3 38.2 Tamim 103 odis
+28 39 0 5.4 Fakhar 24 psl
+29 19 1 2.0 Rahane 0 ipl
+32 169 2 18.2 Kohli 25 ipl
+35 67 2 11.2 Kohli 9 ipl
+42 101 2 33.4 Smith 1 tests
+50 146 3 26.5 Hafeez 46 odis
+54 50 1 11.0 Sarkar 22 odis
+63 113 1 * Tamim 52 odis
+67 17 0 * Finch 1 t20s
+69 121 1 * Tamim 62 odis
+75 213 3 68.0 Rahane 13 tests
+80 115 0 21.0 Tamim 48 odis
+83 291 3 * Kohli 110 odis
+98 60 4 * Maxwell 5 odis

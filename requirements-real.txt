@@ -3,6 +3,7 @@ torchvision>=0.21,<1
 transformers==4.56.2
 huggingface-hub>=0.34,<1
 pytorch-lightning>=2.5,<3
+ultralytics>=8.3,<9
 braceexpand
 einops
 ftfy

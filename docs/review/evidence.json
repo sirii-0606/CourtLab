@@ -1,0 +1,273 @@
+{
+  "study": "Historical research_v2 before review fixes",
+  "splits": {
+    "train": {
+      "actions": 64,
+      "players": 11,
+      "sessions": 29,
+      "grades": {
+        "2": 50,
+        "0": 7,
+        "1": 7
+      },
+      "shots": {
+        "cut": 5,
+        "flick": 6,
+        "defensive": 13,
+        "other": 14,
+        "straight_drive": 5,
+        "cover_drive": 14,
+        "pull": 7
+      },
+      "contacts": {
+        "clean": 54,
+        "unknown": 4,
+        "miss": 4,
+        "miscued": 1,
+        "edge": 1
+      }
+    },
+    "validation": {
+      "actions": 16,
+      "players": 11,
+      "sessions": 2,
+      "grades": {
+        "1": 2,
+        "2": 10,
+        "0": 4
+      },
+      "shots": {
+        "other": 4,
+        "cover_drive": 4,
+        "flick": 2,
+        "straight_drive": 2,
+        "pull": 2,
+        "defensive": 2
+      },
+      "contacts": {
+        "clean": 11,
+        "unknown": 3,
+        "miss": 2
+      }
+    },
+    "test": {
+      "actions": 15,
+      "players": 10,
+      "sessions": 2,
+      "grades": {
+        "2": 11,
+        "0": 4
+      },
+      "shots": {
+        "straight_drive": 2,
+        "defensive": 1,
+        "other": 5,
+        "cover_drive": 3,
+        "pull": 3,
+        "flick": 1
+      },
+      "contacts": {
+        "clean": 11,
+        "miscued": 1,
+        "miss": 3
+      }
+    }
+  },
+  "review": {
+    "total_audits": 232,
+    "overlap_actions": 116,
+    "gates": {
+      "technique_kappa": {
+        "value": 0.8254,
+        "threshold": 0.7,
+        "passed": true
+      },
+      "contact_kappa": {
+        "value": 0.7633,
+        "threshold": 0.75,
+        "passed": true
+      },
+      "shot_type_kappa": {
+        "value": 0.6877,
+        "threshold": 0.85,
+        "passed": false
+      },
+      "contact_timing_median_delta_ms": {
+        "value": 0.0,
+        "threshold": 33.0,
+        "passed": true
+      },
+      "unknown_grade_rate": {
+        "value": 0.1336,
+        "threshold": 0.15,
+        "passed": true
+      }
+    },
+    "pilot_passed": false
+  },
+  "selection": {
+    "validation_candidate": "Full Model + Aux Dynamics",
+    "primary_horizon_ms": 200,
+    "strongest_validation_baseline": "Baseline 0m",
+    "seed": 42,
+    "backend": "real"
+  },
+  "primary": {
+    "labeled_actions": 15,
+    "common_actions": 13,
+    "common_players": 10,
+    "model_coverage": 0.8667,
+    "baseline_coverage": 1.0,
+    "expected_grade_mae": {
+      "model": 0.7425,
+      "baseline": 0.4615,
+      "baseline_on_model_covered_subset": 0.4615,
+      "baseline_on_full_coverage": 0.5333,
+      "diff_model_minus_baseline": 0.2809,
+      "improvement": -0.2809,
+      "diff_ci95": {
+        "low": -0.0536,
+        "high": 0.5625
+      }
+    },
+    "criteria": {
+      "min_useful_mae_improvement": 0.1,
+      "min_coverage": 0.75,
+      "ci95_excludes_zero": false
+    },
+    "meets_evidence_criteria": false
+  },
+  "validation_audit": {
+    "enable_dino": false,
+    "total_actions": 16,
+    "succeeded_actions": 16,
+    "pose_coverage": {
+      "overall_mean": 0.9869,
+      "front_mean": null,
+      "side_mean": 0.987
+    },
+    "bat_track_coverage": {
+      "overall_mean": 0.9714,
+      "front_mean": null,
+      "side_mean": 0.9714
+    },
+    "ball_track_coverage": {
+      "overall_mean": 0.6746,
+      "front_mean": null,
+      "side_mean": 0.6745
+    },
+    "track_continuity": {
+      "bat": {
+        "clips_measured": 16,
+        "clips_with_gap": 6,
+        "median_longest_gap": 0.0,
+        "max_longest_gap": 2
+      },
+      "ball": {
+        "clips_measured": 16,
+        "clips_with_gap": 15,
+        "median_longest_gap": 4.5,
+        "max_longest_gap": 11
+      }
+    },
+    "sync_summary": {
+      "dual_camera_actions": 0,
+      "single_camera_actions": 16,
+      "sync_ok_count": 0,
+      "actions_with_sync_warnings": 16,
+      "max_uncertainty_ms": 0.0
+    },
+    "latency_ms": {
+      "p50": 12498.12,
+      "p95": 28056.43,
+      "mean": 15976.72,
+      "max": 68876.41
+    }
+  },
+  "movement": {
+    "total_records": 64,
+    "players": 11,
+    "qualifying_batters": 1,
+    "meets_shared_batter_gate": false,
+    "sessions": 29,
+    "shot_types": [
+      "cover_drive",
+      "cut",
+      "defensive",
+      "flick",
+      "other",
+      "pull",
+      "straight_drive"
+    ],
+    "views": [
+      "oblique"
+    ],
+    "estimated_player_cells": 1,
+    "inconclusive_player_cells": 33
+  },
+  "horizons": {
+    "500": {
+      "count": 15,
+      "available_count": 14,
+      "coverage": 0.9333,
+      "ood_rejection_rate": 0.0,
+      "extraction_failures": 1,
+      "technique": {
+        "expected_grade_mae": 0.8001,
+        "macro_f1": 0.254,
+        "secondary_good_vs_poor": {
+          "evaluated_count": 14,
+          "omitted_acceptable_count": 0,
+          "omitted_acceptable_rate": 0.0,
+          "accuracy": 0.7857
+        }
+      }
+    },
+    "300": {
+      "count": 15,
+      "available_count": 14,
+      "coverage": 0.9333,
+      "ood_rejection_rate": 0.0667,
+      "extraction_failures": 0,
+      "technique": {
+        "expected_grade_mae": 0.7484,
+        "macro_f1": 0.2727,
+        "secondary_good_vs_poor": {
+          "evaluated_count": 14,
+          "omitted_acceptable_count": 0,
+          "omitted_acceptable_rate": 0.0,
+          "accuracy": 0.8571
+        }
+      }
+    },
+    "200": {
+      "count": 15,
+      "available_count": 13,
+      "coverage": 0.8667,
+      "ood_rejection_rate": 0.1333,
+      "extraction_failures": 0,
+      "technique": {
+        "expected_grade_mae": 0.7425,
+        "macro_f1": 0.2667,
+        "secondary_good_vs_poor": {
+          "evaluated_count": 13,
+          "omitted_acceptable_count": 0,
+          "omitted_acceptable_rate": 0.0,
+          "accuracy": 0.8462
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "runs/stage3-real-v2/ablations/ablations.json": "9d2270ca259a0295e5f8b2c58e00a89b88fe4d10dd6b978cd6cc6342422ffc66",
+    "runs/stage4-holdout-final/ablations/ablations.json": "c486dbadb934f4e28b0e09709c5d79a38b8147fa2f3627874947c9ebb116395f",
+    "runs/stage4-holdout-final/ablations/validation_selection.json": "8597af2d3736fe72108ce6b5722089372e5b30fbf125328f3ea52bbf9c2e49cf",
+    "runs/stage4-holdout-final/dashboard/evaluation.json": "2dc9b8a3219c80a4a7c360539883f29b214e5bc54e957ec18614ccbbb2849d16",
+    "runs/stage3-real-v2/audit_val/audit_report.json": "20051df994ba19f03d876a7cd4161ff58a99b67299a9e4ddaa5ca8a3bb47f66a",
+    "runs/stage2-review/stage2_reliability_report.json": "c4d1d48c20e7df0892b5766c981c1060ed666122fa8271c0826abd5b6695d252",
+    "data/stage2/research_v2/dataset_summary.json": "1800b1f407433d5050af0decb8413851d7544b3aec52632c8bc2a5a6a2759b2c",
+    "runs/stage4-holdout-final/dashboard/movement_analysis.json": "fb737a737095bc1ec0c2b29a91ef7d473bf017b982d98f1c9a54bbfe51fb2205",
+    "runs/stage4-holdout-final/ablations/holdout_duplicates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "runs/stage4-holdout-final/ablations/development_duplicates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

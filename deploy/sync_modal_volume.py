@@ -1,4 +1,6 @@
-"""Upload local videos, saved uploads, and cached evaluation runs to the Modal Volume."""
+"""Sync local PitchLab pilot artifacts, bundles, and jobs to the Modal Volume."""
+
+from __future__ import annotations
 
 import argparse
 import os
@@ -8,10 +10,10 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_VOLUME = os.environ.get("COURT_LAB_MODAL_VOLUME", "court-lab-data")
+DEFAULT_VOLUME = os.environ.get("PITCHLAB_MODAL_VOLUME") or os.environ.get("CRICKETLAB_MODAL_VOLUME") or "pitch-lab-data"
 
 
-def modal_put(volume_name: str, local_path: Path, remote_path: str):
+def modal_put(volume_name: str, local_path: Path, remote_path: str) -> None:
     if not local_path.exists():
         print(f"Skipping missing {local_path}", flush=True)
         return
@@ -20,21 +22,18 @@ def modal_put(volume_name: str, local_path: Path, remote_path: str):
     subprocess.run(cmd, cwd=ROOT, check=True)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--volume", default=DEFAULT_VOLUME, help="Modal Volume name (default: court-lab-data)")
-    parser.add_argument("--skip-videos", action="store_true", help="Skip uploading data/testing/videos")
-    parser.add_argument("--skip-uploads", action="store_true", help="Skip uploading runs/dashboard")
-    parser.add_argument("--skip-eval", action="store_true", help="Skip uploading runs/my-v42-test")
+    parser.add_argument("--volume", default=DEFAULT_VOLUME)
+    parser.add_argument("--skip-pilot", action="store_true")
+    parser.add_argument("--skip-jobs", action="store_true")
     args = parser.parse_args()
 
-    if not args.skip_videos:
-        modal_put(args.volume, ROOT / "data" / "testing" / "videos", "/testing-videos")
-    if not args.skip_uploads:
-        modal_put(args.volume, ROOT / "runs" / "dashboard", "/jobs")
-    if not args.skip_eval:
-        modal_put(args.volume, ROOT / "runs" / "my-v42-test", "/my-v42-test")
-    print("Modal volume sync complete.", flush=True)
+    if not args.skip_pilot:
+        modal_put(args.volume, ROOT / "artifacts" / "cricket-pilot", "/cricket-pilot")
+    if not args.skip_jobs:
+        modal_put(args.volume, ROOT / "runs" / "cricket-jobs", "/jobs")
+    print("PitchLab Modal volume sync complete.", flush=True)
 
 
 if __name__ == "__main__":

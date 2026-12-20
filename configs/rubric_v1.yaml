@@ -1,0 +1,70 @@
+# PitchLab Coach Rubric & Task Configuration (v1.0)
+rubric_version: "1.0"
+annotation_version: "1.0"
+
+horizons_ms: [500, 300, 200, 100]
+
+shot_types:
+  - cover_drive
+  - straight_drive
+  - cut
+  - pull
+  - defensive
+  - flick
+  - other
+
+technique_levels:
+  0: poor
+  1: acceptable
+  2: good
+
+technique_attributes:
+  - name: head_stability
+    description: "Head remains level and steady over the line of the ball without falling away."
+  - name: footwork_stride
+    description: "Intentional stride length and direction toward pitch of the ball or back-foot transfer."
+  - name: balance_alignment
+    description: "Weight transfer and base of support stability through front-foot plant and pre-contact."
+  - name: backlift_bat_path
+    description: "Controlled backlift angle and clean bat swing plane approaching the delivery."
+  - name: body_rotation
+    description: "Coordinated shoulder-hip coil and alignment matching the intended shot family."
+
+contact_classes:
+  - miss
+  - edge
+  - miscued
+  - clean
+
+outcome_classes:
+  - wicket
+  - dot
+  - "1_3"
+  - four
+  - six
+  - other_unknown
+
+events:
+  - stance
+  - trigger
+  - backlift_start
+  - backlift_peak
+  - stride_start
+  - front_foot_plant
+  - bat_ball_contact
+  - followthrough_end
+  - action_end
+
+loss_weights:
+  technique: 1.0
+  attributes: 0.4
+  contact: 1.0
+  shot_type: 0.5
+  outcome: 0.0
+  contrastive: 0.25
+
+quality_gates:
+  min_pose_coverage: 0.5
+  max_sync_uncertainty_ms: 40.0
+  ood_percentile: 95.0
+  ood_k: 3
