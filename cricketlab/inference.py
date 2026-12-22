@@ -88,6 +88,24 @@ def _derive_cues(
     return cues, counter
 
 
+def _summarize_dino_prefix(vecs: np.ndarray, masks: np.ndarray) -> np.ndarray | None:
+    """Strictly causal L2-block-normalized DINOv3 prefix summary matching `shot_specialist` v1."""
+    arr = np.asarray(vecs, dtype=np.float32)
+    valid = np.asarray(masks, dtype=np.float32) > 0.05
+    if arr.ndim != 2 or arr.shape[1] != 3840 or not valid.any():
+        return None
+    sub = arr[valid]
+
+    def _l2(x: np.ndarray) -> np.ndarray:
+        n = float(np.linalg.norm(x))
+        return (x / n).astype(np.float32) if n > 1e-8 else np.zeros_like(x, dtype=np.float32)
+
+    mean_v = _l2(sub.mean(axis=0))
+    last_v = _l2(sub[-1])
+    delta_cls = _l2(sub[-1, -768:] - sub[0, -768:])
+    return np.concatenate([mean_v, last_v, delta_cls], axis=0)
+
+
 class CricketPredictor:
     """Loads a frozen PitchLab bundle and runs strictly causal pre-contact video analysis."""
 
@@ -95,10 +113,11 @@ class CricketPredictor:
         self.bundle_path = Path(bundle_path)
         self.bundle = load_bundle(self.bundle_path)
         self.net, self.scaler = reconstruct_network(self.bundle)
+        self.shot_specialist: dict[str, Any] | None = self.bundle.get("shot_specialist")
         ext_cfg = self.bundle["extractor_settings"]
         self.extractor = CricketFeatureExtractor(
             backend=ext_cfg["backend"],
-            enable_dino=bool(ext_cfg.get("enable_dino", False)),
+            enable_dino=bool(ext_cfg.get("enable_dino", False)) or (self.shot_specialist is not None),
             sample_fps=float(ext_cfg.get("sample_fps", 30.0)),
             max_prefix_frames=int(ext_cfg.get("max_prefix_frames", 24)),
             dino_size=ext_cfg.get("dino_size") or "vitb16",
@@ -131,6 +150,42 @@ class CricketPredictor:
             "embedding": out["embedding"][0].numpy(),
             "modality_weights": {k: v[0].numpy() for k, v in out["modality_weights"].items()},
         }
+
+    def _predict_shot_specialist(
+        self,
+        sequence: MultimodalSequence,
+        step_index: int,
+    ) -> tuple[dict[str, float], np.ndarray] | None:
+        spec = self.shot_specialist
+        if not isinstance(spec, dict) or spec.get("model") is None:
+            return None
+        feat = None
+        for mod_key in ("side_dino", "front_dino"):
+            if mod_key in sequence.modalities and mod_key in sequence.masks:
+                feat = _summarize_dino_prefix(
+                    sequence.modalities[mod_key][: step_index + 1],
+                    sequence.masks[mod_key][: step_index + 1],
+                )
+                if feat is not None:
+                    break
+        if feat is None:
+            return None
+        X = feat[None, :]
+        if spec.get("uses_pca"):
+            if spec.get("scaler") is not None:
+                X = spec["scaler"].transform(X)
+            if spec.get("pca") is not None:
+                X = spec["pca"].transform(X)
+        model = spec["model"]
+        if hasattr(model, "decision_function"):
+            logits = np.asarray(model.decision_function(X)[0], dtype=np.float32)
+        else:
+            probs_raw = np.clip(np.asarray(model.predict_proba(X)[0], dtype=np.float32), 1e-6, 1.0)
+            logits = np.log(probs_raw).astype(np.float32)
+        temp = float(spec.get("temperature", 1.0))
+        probs = _soft_probs(logits, temp)
+        labels = tuple(spec.get("shot_types") or SHOT_TYPES)
+        return dict(zip(labels, [round(float(v), 4) for v in probs], strict=True)), logits
 
     def _build_record_at_step(
         self,
@@ -165,7 +220,11 @@ class CricketPredictor:
             for name in TECHNIQUE_ATTRIBUTES
         }
         contact_probs = dict(zip(CONTACT_CLASSES, [round(float(v), 4) for v in _soft_probs(contact_raw, temps["contact"])], strict=True))
-        shot_probs = dict(zip(SHOT_TYPES, [round(float(v), 4) for v in _soft_probs(shot_raw, temps["shot_type"])], strict=True))
+        sp_result = self._predict_shot_specialist(sequence, step_index)
+        if sp_result is not None:
+            shot_probs, shot_raw = sp_result
+        else:
+            shot_probs = dict(zip(SHOT_TYPES, [round(float(v), 4) for v in _soft_probs(shot_raw, temps["shot_type"])], strict=True))
         outcome_probs = (
             dict(zip(OUTCOME_CLASSES, [round(float(v), 4) for v in _soft_probs(outcome_raw, temps["outcome"])], strict=True))
             if outcome_raw is not None

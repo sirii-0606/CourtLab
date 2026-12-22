@@ -491,11 +491,40 @@ function bindEvents() {
   bindAnnotationEvents();
 }
 
+function resolveDefaultReviewerId() {
+  const configured = String(appState.runtime?.defaultReviewerId || '').trim();
+  if (configured) return configured;
+  try {
+    const saved = String(window.localStorage?.getItem('pitchlab.reviewer_id') || '').trim();
+    if (saved) return saved;
+  } catch (_) {
+    // Ignore storage access restrictions
+  }
+  return 'coach_01';
+}
+
+function applyAutoReviewerId() {
+  const input = $('ann-reviewer-id');
+  if (!input) return;
+  const configured = String(appState.runtime?.defaultReviewerId || '').trim();
+  const resolved = resolveDefaultReviewerId();
+  input.value = resolved;
+  input.readOnly = Boolean(configured);
+  const tag = $('ann-reviewer-auto-tag');
+  if (tag) {
+    tag.textContent = configured ? '(auto · single reviewer)' : '(saved)';
+  }
+}
+
 async function loadRuntime() {
   try {
     const info = await fetchJson('/api/runtime');
     if (info.mode) appState.runtime.mode = info.mode;
     if (info.backendUrl) appState.runtime.backendUrl = String(info.backendUrl).replace(/\/+$/, '');
+    if (info.defaultReviewerId) {
+      appState.runtime.defaultReviewerId = String(info.defaultReviewerId).trim();
+    }
+    applyAutoReviewerId();
     const badge = $('runtime-badge');
     if (badge) {
       appState.runtime.exampleReady = Boolean(info.exampleReady);
@@ -2064,8 +2093,9 @@ function readAnnotationFormValues() {
   for (const attr of TECHNIQUE_ATTRIBUTES) {
     technique_attributes[attr] = $(`ann-attr-${attr}`)?.value ?? 'unknown';
   }
+  const fallbackReviewer = resolveDefaultReviewerId();
   return {
-    reviewer_id: $('ann-reviewer-id')?.value || 'coach_01',
+    reviewer_id: String($('ann-reviewer-id')?.value || '').trim() || fallbackReviewer,
     review_status: $('ann-review-status')?.value || 'approved',
     blind_mode: Boolean($('ann-blind-mode')?.checked),
     contact_earliest_ms: $('ann-contact-earliest')?.value ?? '',
@@ -2367,6 +2397,15 @@ function bindAnnotationEvents() {
     const clearBtn = e.target.closest('[data-clear-event]');
     if (clearBtn) {
       clearAnnotationEvent(clearBtn.dataset.clearEvent);
+    }
+  });
+
+  $('ann-reviewer-id')?.addEventListener('change', (e) => {
+    const val = String(e.target?.value || '').trim();
+    if (val) {
+      try { window.localStorage?.setItem('pitchlab.reviewer_id', val); } catch (_) {}
+    } else {
+      applyAutoReviewerId();
     }
   });
 

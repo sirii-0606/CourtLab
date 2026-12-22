@@ -1,0 +1,200 @@
+{
+  "source_queue": "data/human_v1/queue.jsonl",
+  "total_queue_clips": 220,
+  "usable_clips": 213,
+  "excluded_count": 7,
+  "excluded": [
+    {
+      "action_id": "S2_CDV252",
+      "reason": "unknown_technique_grade"
+    },
+    {
+      "action_id": "S2_CDV245",
+      "reason": "missing_bat_ball_contact_ms"
+    },
+    {
+      "action_id": "S2T_CDV165",
+      "reason": "unknown_technique_grade"
+    },
+    {
+      "action_id": "S2_CDV178",
+      "reason": "missing_bat_ball_contact_ms"
+    },
+    {
+      "action_id": "S2_CDV253",
+      "reason": "missing_bat_ball_contact_ms"
+    },
+    {
+      "action_id": "S2_IPL835",
+      "reason": "review_status=pending"
+    },
+    {
+      "action_id": "S2T_CDV194",
+      "reason": "contact_too_early_ms=0.0"
+    }
+  ],
+  "splits": {
+    "train": {
+      "clips": 139,
+      "players": 19,
+      "sessions": 48,
+      "grades": {
+        "0_poor": 21,
+        "1_acceptable": 50,
+        "2_good": 68
+      },
+      "contacts": {
+        "clean": 99,
+        "edge": 24,
+        "miscued": 8,
+        "miss": 8
+      },
+      "shots": {
+        "cover_drive": 23,
+        "pull": 28,
+        "other": 20,
+        "cut": 21,
+        "defensive": 21,
+        "straight_drive": 9,
+        "flick": 17
+      }
+    },
+    "validation": {
+      "clips": 33,
+      "players": 12,
+      "sessions": 12,
+      "grades": {
+        "0_poor": 10,
+        "1_acceptable": 8,
+        "2_good": 15
+      },
+      "contacts": {
+        "clean": 26,
+        "edge": 3,
+        "unknown": 1,
+        "miss": 3
+      },
+      "shots": {
+        "cover_drive": 8,
+        "defensive": 3,
+        "pull": 7,
+        "cut": 6,
+        "other": 6,
+        "straight_drive": 1,
+        "flick": 2
+      }
+    },
+    "test": {
+      "clips": 41,
+      "players": 20,
+      "sessions": 5,
+      "grades": {
+        "0_poor": 10,
+        "1_acceptable": 11,
+        "2_good": 20
+      },
+      "contacts": {
+        "clean": 25,
+        "miscued": 5,
+        "edge": 6,
+        "miss": 5
+      },
+      "shots": {
+        "cut": 2,
+        "cover_drive": 1,
+        "other": 16,
+        "flick": 1,
+        "pull": 11,
+        "defensive": 4,
+        "straight_drive": 6
+      }
+    }
+  },
+  "readiness": {
+    "training_ready": true,
+    "blockers": [],
+    "splits": {
+      "train": {
+        "actions": 139,
+        "players": 19,
+        "sessions": 48,
+        "videos": 139
+      },
+      "validation": {
+        "actions": 33,
+        "players": 12,
+        "sessions": 12,
+        "videos": 33
+      },
+      "test": {
+        "actions": 41,
+        "players": 20,
+        "sessions": 5,
+        "videos": 41
+      }
+    },
+    "technique_counts": {
+      "2": 68,
+      "1": 50,
+      "0": 21
+    },
+    "contact_counts": {
+      "clean": 99,
+      "edge": 24,
+      "miscued": 8,
+      "miss": 8
+    },
+    "shot_type_counts": {
+      "cover_drive": 23,
+      "pull": 28,
+      "other": 20,
+      "cut": 21,
+      "defensive": 21,
+      "straight_drive": 9,
+      "flick": 17
+    },
+    "dual_camera_rate": 0.0,
+    "view_balance": {
+      "train": {
+        "side_only": 139
+      },
+      "validation": {
+        "side_only": 33
+      },
+      "test": {
+        "side_only": 41
+      }
+    },
+    "camera_angle_balance": {
+      "train": {
+        "side_on": 58,
+        "oblique": 81
+      },
+      "validation": {
+        "side_on": 25,
+        "oblique": 8
+      },
+      "test": {
+        "side_on": 6,
+        "oblique": 35
+      }
+    },
+    "handedness_conflicts": {},
+    "fps_eligibility": {
+      "below_25fps_count": 0,
+      "below_50fps_for_100ms_count": 198,
+      "below_25fps_action_ids": []
+    },
+    "usable_technique_actions": 139,
+    "usable_contact_actions": 139,
+    "excluded_unreferenced_misses": {
+      "total": 0,
+      "by_split": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "action_ids": []
+    }
+  }
+}

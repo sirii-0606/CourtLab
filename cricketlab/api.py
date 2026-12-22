@@ -453,6 +453,12 @@ def create_app(
             raise HTTPException(status_code=404, detail="Unknown frame")
         return _file_response(example / "frames" / view / filename, request, "image/jpeg")
 
+    default_reviewer_id = (
+        os.environ.get("PITCHLAB_DEFAULT_REVIEWER_ID")
+        or os.environ.get("CRICKETLAB_DEFAULT_REVIEWER_ID")
+        or ""
+    ).strip() or None
+
     @api.get("/api/runtime")
     def runtime_info():
         return JSONResponse(
@@ -465,6 +471,7 @@ def create_app(
                 "backendUrl": None,
                 "maxUploadBytes": MAX_VIDEO_BYTES,
                 "bundle_ready": resolved_bundle.is_file(),
+                "defaultReviewerId": default_reviewer_id,
                 "rubric": load_rubric(),
             },
             headers={"Cache-Control": "no-store"},
@@ -785,13 +792,16 @@ def create_app(
         if not SAFE_NAME_RE.fullmatch(action_id):
             raise HTTPException(status_code=400, detail="Invalid action ID.")
         manifest_path = _resolve_manifest_path(manifest)
+        payload_dict = payload.model_dump(exclude_unset=True)
+        if default_reviewer_id and not str(payload_dict.get("reviewer_id") or "").strip():
+            payload_dict["reviewer_id"] = default_reviewer_id
         with annotation_lock:
             try:
                 updated_action, audit_entry = save_action_annotation(
                     manifest_path,
                     audits_path,
                     action_id,
-                    payload.model_dump(exclude_unset=True),
+                    payload_dict,
                 )
             except KeyError as error:
                 raise HTTPException(status_code=404, detail=str(error)) from error
